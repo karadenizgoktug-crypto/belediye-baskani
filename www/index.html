@@ -306,6 +306,14 @@
     box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .35s cubic-bezier(.2,.9,.3,1.3);z-index:120;font-size:14px;max-width:92vw;text-align:center}
   .toast.show{transform:translateX(-50%) translateY(0)}
   .toast.err{border-color:var(--bad)}
+  .tile.empty.pg{box-shadow:inset 0 0 0 2px rgba(52,211,153,.85);background:rgba(52,211,153,.14)}
+  .tile.empty.pn{opacity:.4}
+  .tile.empty.pb{box-shadow:inset 0 0 0 2px rgba(248,113,113,.8);background:rgba(248,113,113,.12)}
+  .tool.nudge{animation:nudge 1.4s ease-in-out infinite;border-color:var(--pur)}
+  @keyframes nudge{0%,100%{box-shadow:0 0 0 0 rgba(168,85,247,.0)}50%{box-shadow:0 0 0 4px rgba(168,85,247,.45)}}
+  .logl{display:flex;flex-direction:column;gap:6px;max-height:320px;overflow:auto}
+  .logi{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;padding:7px 9px;border-radius:10px;background:rgba(255,255,255,.04);font-size:13px}
+  .logi .d{color:var(--muted);font-size:11px;white-space:nowrap}
   .floater{position:fixed;pointer-events:none;font-weight:800;font-size:15px;z-index:90;animation:fl 1.1s ease-out forwards;transform:translate(-50%,0);white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.6)}
   @keyframes fl{to{transform:translate(-50%,-55px);opacity:0}}
 
@@ -571,7 +579,8 @@
         <div id="finance"></div></section>
       <section class="panel"><h2><span>📊 Anket & Vaatler</span><button class="mini" id="pressBtn" title="Yılda bir kez basın toplantısı düzenle">🎙️ Basın Toplantısı</button></h2><div id="poll"></div><div id="promises" style="margin-top:12px"></div></section>
       <section class="panel"><h2>🌦️ Mevsim & Kayıtlar</h2><div id="seasonInfo"></div></section>
-      <section class="panel" style="grid-column:1 / -1"><h2>🏆 Başarımlar & Unvan</h2><div id="achv"></div></section>
+      <section class="panel" style="grid-column:1 / -1"><h2>📖 Belediye Günlüğü <span class="mut" style="font-size:12px;font-weight:500">son 20 olay</span></h2><div class="logl" id="logList"></div></section>
+      <section class="panel" style="grid-column:1 / -1"><h2><span>🏆 Başarımlar & Unvan</span><button class="mini" id="karneBtn" title="Şehrinin özet kartını paylaş">📤 Başkanlık Karnesi</button></h2><div id="achv"></div></section>
       <section class="panel" style="grid-column:1 / -1"><h2>📈 Şehir Geçmişi</h2>
         <div class="chart-tabs" id="chartTabs">
           <button data-k="pop" class="active">👥 Nüfus</button><button data-k="happy">😊 Mutluluk</button><button data-k="money">💰 Bütçe</button><button data-k="air">🌫️ Hava Kalitesi</button>
@@ -614,7 +623,7 @@
    SABİTLER
    ===================================================================== */
 const SAVE_KEY = 'belediye_baskani_v2_save';
-const SAVE_VERSION = 4;
+const SAVE_VERSION = 5;
 const MAXG = 20;                // ızgaranın en büyük boyutu (17 + 3 arazi genişletmesi)
 const OLD_MAXG = 9;             // v1.3 ve öncesi kayıtların ızgara genişliği
 const LAND_COST = [2500, 6000, 12000]; // arazi satın alma (+1 satır/sütun)
@@ -665,6 +674,9 @@ const B = {
   metro:     { n:'Metro İstasyonu',    i:'🚇', tier:2, cost:5000,  up:45, en:-8,  jobs:25, transport:3, hp:2, clean:0.8, c:'#3a3a6e', tags:[['Ulaşım ↑↑','p'],['Mutluluk ↑','p']] },
   stadium:   { n:'Stadyum',            i:'🏟️', tier:3, cost:11000, up:90, en:-20, jobs:60, inc:250, hp:9, com:true, c:'#2d5a1e', tags:[['Mutluluk ↑↑↑','p'],['+₺250/ay','p']] },
   geo:       { n:'Jeotermal Santral',  i:'🌋', tier:3, cost:12000, up:70, en:220, jobs:30, pol:0.5, c:'#6b3410', tags:[['+220 MW','p'],['Temiz enerji','p']] },
+  lm_rail:   { n:'Raylı Sistem Merkez İstasyonu', i:'🚆', tier:9, landmark:'rail',     cost:0, up:0, en:0, hp:2, jobs:20, c:'#1e3a8a', tags:[['Mega proje anıtı','p']] },
+  lm_hosp:   { n:'Şehir Hastanesi Kampüsü',       i:'⚕️', tier:9, landmark:'cityhosp', cost:0, up:0, en:0, hp:3, jobs:40, c:'#7f1d1d', tags:[['Mega proje anıtı','p']] },
+  lm_port:   { n:'Liman ve Lojistik Merkezi',     i:'⚓', tier:9, landmark:'port',     cost:0, up:0, en:0, hp:1, jobs:60, c:'#0c4a6e', tags:[['Mega proje anıtı','p']] },
   finance:   { n:'Finans Merkezi',     i:'🏦', tier:3, cost:15000, up:80, en:-30, jobs:150, inc:1600, com:true, c:'#4a4a12', tags:[['+₺1.600/ay','p'],['150 iş','p'],['-30 MW','n']] },
 };
 const B_ORDER = Object.keys(B);
@@ -691,6 +703,9 @@ const ART = {
   wind: SVG(`<rect x="22.5" y="20" width="3" height="37" fill="#e2e8f0"/><g transform="translate(24 20)"><path d="M0 0 L-2 -16 L2 -16 Z" fill="#f8fafc"/><path d="M0 0 L-2 -16 L2 -16 Z" fill="#f8fafc" transform="rotate(120)"/><path d="M0 0 L-2 -16 L2 -16 Z" fill="#f8fafc" transform="rotate(240)"/><circle r="2.5" fill="#94a3b8"/></g><rect x="43" y="30" width="2.5" height="27" fill="#e2e8f0"/><g transform="translate(44.2 30)"><path d="M0 0 L-1.6 -11 L1.6 -11 Z" fill="#f8fafc" transform="rotate(40)"/><path d="M0 0 L-1.6 -11 L1.6 -11 Z" fill="#f8fafc" transform="rotate(160)"/><path d="M0 0 L-1.6 -11 L1.6 -11 Z" fill="#f8fafc" transform="rotate(280)"/><circle r="2" fill="#94a3b8"/></g>`),
   school: SVG(`<rect x="10" y="30" width="44" height="26" fill="#fcd34d"/><polygon points="8,31 32,16 56,31" fill="#b45309"/><circle cx="32" cy="26" r="4" fill="#fff"/><path d="M32 23.5 V26 H34" stroke="#334155" stroke-width="1.2" fill="none"/>${win(14, 36, 7, 7, '#7dd3fc')}${win(43, 36, 7, 7, '#7dd3fc')}<rect x="27" y="40" width="10" height="16" fill="#92400e"/><rect x="51" y="6" width="1.5" height="14" fill="#e5e7eb"/><rect x="52.5" y="6" width="8" height="5" fill="#ef4444"/>`),
   mall: SVG(`<rect x="7" y="24" width="50" height="32" rx="2" fill="#c084fc"/><rect x="7" y="20" width="50" height="7" rx="2" fill="#7e22ce"/><text x="32" y="26" font-family="Arial,sans-serif" font-size="6" font-weight="700" fill="#fff" text-anchor="middle">AVM</text><path d="M7 30 h50 v4 h-50z" fill="#fff"/><path d="M7 30 h6 v4 h-6z M19 30 h6 v4 h-6z M31 30 h6 v4 h-6z M43 30 h6 v4 h-6z" fill="#f472b6"/><rect x="12" y="38" width="40" height="12" fill="#e9d5ff"/><rect x="27" y="42" width="10" height="14" fill="#6b21a8"/>`),
+  lm_rail: SVG(`<rect x="6" y="30" width="52" height="26" rx="3" fill="#e2e8f0"/><path d="M4 32 Q32 8 60 32 Z" fill="#1d4ed8"/><rect x="10" y="40" width="44" height="10" rx="5" fill="#dc2626"/>${win(14, 42, 6, 5, '#bfdbfe')}${win(24, 42, 6, 5, '#bfdbfe')}${win(34, 42, 6, 5, '#bfdbfe')}${win(44, 42, 6, 5, '#bfdbfe')}<rect x="6" y="53" width="52" height="3" fill="#475569"/><circle cx="32" cy="23" r="5" fill="#fde68a"/>`),
+  lm_hosp: SVG(`<rect x="6" y="24" width="20" height="32" fill="#f1f5f9"/><rect x="38" y="24" width="20" height="32" fill="#f1f5f9"/><rect x="20" y="10" width="24" height="46" rx="2" fill="#ffffff"/><rect x="29" y="15" width="6" height="16" fill="#ef4444"/><rect x="24" y="20" width="16" height="6" fill="#ef4444"/>${win(9, 30, 5, 4, '#93c5fd')}${win(17, 30, 5, 4, '#93c5fd')}${win(42, 30, 5, 4, '#93c5fd')}${win(50, 30, 5, 4, '#93c5fd')}${win(9, 40, 5, 4, '#93c5fd')}${win(50, 40, 5, 4, '#93c5fd')}<rect x="28" y="44" width="8" height="12" fill="#64748b"/><circle cx="52" cy="14" r="5" fill="#22c55e"/>`),
+  lm_port: SVG(`<rect x="4" y="46" width="56" height="10" fill="#0ea5e9"/><rect x="6" y="38" width="30" height="9" fill="#1e293b"/><rect x="8" y="32" width="8" height="6" fill="#ef4444"/><rect x="17" y="32" width="8" height="6" fill="#f59e0b"/><rect x="26" y="32" width="8" height="6" fill="#22c55e"/><rect x="44" y="10" width="4" height="36" fill="#f59e0b"/><rect x="30" y="10" width="26" height="4" fill="#f59e0b"/><path d="M34 14 V24" stroke="#334155" stroke-width="1.5"/><rect x="31" y="24" width="6" height="5" fill="#64748b"/>`),
   hospital: SVG(`<rect x="12" y="16" width="40" height="40" rx="2" fill="#f8fafc"/><rect x="12" y="16" width="40" height="5" fill="#cbd5e1"/><rect x="28" y="24" width="8" height="20" rx="1" fill="#ef4444"/><rect x="22" y="30" width="20" height="8" rx="1" fill="#ef4444"/>${win(15, 47, 6, 5, '#93c5fd')}${win(43, 47, 6, 5, '#93c5fd')}<rect x="28" y="48" width="8" height="8" fill="#64748b"/>`),
   techpark: SVG(`<path d="M10 56 V36 Q32 14 54 36 V56 Z" fill="#0e7490"/><path d="M14 56 V38 Q32 22 50 38 V56 Z" fill="#22d3ee" opacity=".55"/><path d="M20 44 h8 v6 h6 v-10 h8" stroke="#ecfeff" stroke-width="1.6" fill="none"/><circle cx="20" cy="44" r="1.8" fill="#ecfeff"/><circle cx="42" cy="40" r="1.8" fill="#ecfeff"/><path d="M44 14 a8 8 0 0 1 10 10 Z" fill="#e2e8f0"/><rect x="48" y="20" width="2" height="10" fill="#94a3b8"/>`),
   metro: SVG(`<rect x="10" y="34" width="44" height="22" rx="3" fill="#334155"/><path d="M18 56 V42 Q32 30 46 42 V56 Z" fill="#0f172a"/><rect x="26" y="10" width="12" height="18" rx="2" fill="#1d4ed8"/><text x="32" y="23.5" font-family="Arial,sans-serif" font-size="12" font-weight="900" fill="#fff" text-anchor="middle">M</text><rect x="31" y="28" width="2" height="6" fill="#94a3b8"/><rect x="22" y="46" width="20" height="2" fill="#475569"/><rect x="22" y="51" width="20" height="2" fill="#475569"/>`),
@@ -847,6 +862,60 @@ const PROMISES = [
   { id:'school', i:'🏫', cond:s => s.tier >= 1, mk:(s, r) => { const n = (r.cnt.school || 0) + 2; return { n, text:`${n} okula ulaş` }; },        st:(s, p, r) => ({ prog:(r.cnt.school || 0) / p.n }) },
 ];
 const PROMISE_DONE = 4, PROMISE_FAIL = -3;
+// v1.5: Seçmen grupları — her grup kararlara ve şehrin durumuna farklı tepki verir
+const BLOCS = {
+  isci:   { i:'👷', n:'İşçiler',    w:0.30, d:'İş imkânı, işsizlik ve konut vergisine bakar' },
+  esnaf:  { i:'🧺', n:'Esnaf',      w:0.25, d:'Ticaret vergisi, pazar/AVM ve enerji kesintilerine bakar' },
+  emekli: { i:'👵', n:'Emekliler',  w:0.25, d:'Hastane, park, çözülmeyen şikayetler ve huzura bakar' },
+  cevre:  { i:'🌳', n:'Çevreciler', w:0.20, d:'Hava kalitesi, parklar, temiz enerji ve fabrikalara bakar' },
+};
+const BLOC_KEYS = Object.keys(BLOCS);
+// Karar seçeneklerinin gruplara özel etkisi (seçenek sırasına göre)
+const BLOC_FX = {
+  b_green:   [{ cevre:-9, emekli:-3, esnaf:2 }, { cevre:3 }, { cevre:4, emekli:3 }],
+  b_ced:     [{ cevre:-10, isci:3 }, { isci:2 }, { cevre:5, isci:-2 }],
+  b_amnesty: [{ emekli:-5, esnaf:3 }, { esnaf:-4, emekli:3, cevre:1 }, { esnaf:1 }],
+  b_tender:  [{ esnaf:-2, emekli:-3 }, { esnaf:2 }],
+  b_coast:   [{ cevre:-9, isci:-2, esnaf:3 }, { cevre:5, emekli:2 }, { esnaf:2, cevre:-2 }],
+  b_nephew:  [{ isci:-4, emekli:-2 }, { isci:2 }],
+  d_transport:[{ isci:5, emekli:5, esnaf:-1 }, { emekli:7, isci:1 }, { isci:-6, emekli:-6 }],
+  d_festival:[{ esnaf:7, isci:2 }, { esnaf:3 }, { esnaf:-4 }],
+  d_strike:  [{ isci:12, esnaf:-3 }, { isci:3 }, { isci:-14, esnaf:2 }],
+  d_grant:   [{ esnaf:2 }, { emekli:6, isci:4 }, { cevre:7 }],
+  d_migration:[{ isci:-3, esnaf:3 }, { esnaf:1 }, { isci:2, esnaf:-2 }],
+};
+function blocShock(ev, idx) {
+  const sp = BLOC_FX[ev.id] && BLOC_FX[ev.id][idx];
+  if (sp) return sp;
+  const fx = (ev.c[idx] || {}).fx || {}, o = {};
+  if (fx.corr) { o.emekli = -3; o.isci = -2; o.cevre = -2; o.esnaf = 1; }
+  else if (ev.kind === 'bribe' && (fx.mood || 0) > 0) { o.emekli = 2; o.isci = 1; }
+  if ((fx.mood || 0) >= 6) o.emekli = (o.emekli || 0) + 2;
+  if ((fx.mood || 0) <= -6) o.isci = (o.isci || 0) - 2;
+  if (fx.build === 'factory') o.cevre = (o.cevre || 0) - 4;
+  if (fx.build === 'park') o.cevre = (o.cevre || 0) + 4;
+  return o;
+}
+function applyBlocs(o) {
+  if (!o) return; S.blocs = S.blocs || {};
+  BLOC_KEYS.forEach(k => {
+    if (!o[k]) return; const before = S.blocs[k] ?? 55;
+    S.blocs[k] = clamp(before + o[k], 0, 100);
+    if (before >= 30 && S.blocs[k] < 30) toast(`⚠️ ${BLOCS[k].i} ${BLOCS[k].n} sana küsmeye başladı (%${Math.round(S.blocs[k])})`, true);
+  });
+}
+const blocTags = o => BLOC_KEYS.filter(k => o && o[k]).map(k => `<span class="tag ${o[k] > 0 ? 'p' : 'n'}">${BLOCS[k].i} ${BLOCS[k].n} ${o[k] > 0 ? '↑' : '↓'}</span>`).join('');
+// Grupların oy etkisi: ağırlıklı ortalamanın 50'den sapması ×0,2 (≈ ±10 oy)
+const blocVote = s => { const b = s.blocs || {}; return Math.round(BLOC_KEYS.reduce((a, k) => a + BLOCS[k].w * ((b[k] ?? 55) - 50), 0) * 0.2 * 10) / 10; };
+function blocTargets(s, r) {
+  const c = r.cnt, tx = s.taxes, h = s.happiness;
+  return {
+    isci:   60 - r.unemp * 120 - (tx.res - 10) * 1.5 + (s.headline && s.headline.id === 'grev' ? -8 : 0),
+    esnaf:  48 + (10 - tx.com) * 3 + Math.min(15, ((c.market || 0) + (c.mall || 0)) * 3) + (h - 50) * 0.3 - (1 - r.eff) * 20,
+    emekli: 42 + (h - 50) * 0.5 + (c.hospital ? 8 : 0) + Math.min(8, (c.park || 0) * 2) - r.pending * 3 - (tx.res - 10) * 1.5,
+    cevre:  32 + (r.air - 60) * 0.9 + Math.min(20, (c.park || 0) * 3) - (c.factory || 0) * 1.5 + (c.wind ? 5 : 0) + (c.geo ? 5 : 0),
+  };
+}
 
 const PLACES = ['Çiçek Mah.','Cumhuriyet Mah.','Yıldız Mah.','Bahçelievler','Kültür Mah.','Atatürk Mah.','Yeşiltepe','Liman Mah.','Fatih Mah.','Gazi Mah.','Çarşı Mah.','Merkez Mah.','Sahil Mah.','Gül Mah.'];
 const FIRST = ['Ayşe','Mehmet','Zeynep','Ahmet','Fatma','Emre','Elif','Hasan','Selin','Murat','Hatice','Burak','Derya','Kemal','Ece','Can','Deniz','Oğuz','Büşra','Yusuf','Melis','Serkan','Gizem','Kaan','Nur','Efe'];
@@ -899,8 +968,8 @@ function freshState() {
     corruption:0, rivals:genRivals(), poll:null, pendingElection:false,
     stats:{ resolved:0, expired:0, crisesSolved:0, crisesFailed:0, bribes:0, refused:0, bestPop:50, elections:[] },
     feed:[], usedDecisions:[], speed:1, over:false, seenIntro:false, wasDeficit:false,
-    taxes:{ res:10, com:10, ind:10 }, promises:null, termBase:null, history:[], delayed:[], pressYear:-1,
-    tut:0, land:0, zoom:0, fbDone:false, fbAsked:false, lvl:{}, mega:{}, perks:[], debate:0, megaDone:0, built:{}, quests:[], qid:1, ach:{}, headline:null, cmpTotal:0, saveVersion:SAVE_VERSION
+    taxes:{ res:10, com:10, ind:10 }, blocs:{ isci:55, esnaf:55, emekli:55, cevre:55 }, chal:[], promises:null, termBase:null, history:[], delayed:[], pressYear:-1,
+    tut:0, land:0, zoom:0, log:[], fbDone:false, fbAsked:false, lvl:{}, mega:{}, perks:[], debate:0, megaDone:0, built:{}, quests:[], qid:1, ach:{}, headline:null, cmpTotal:0, saveVersion:SAVE_VERSION
   };
 }
 let S = freshState();
@@ -911,6 +980,7 @@ let tool = null, pollView = false;
    ===================================================================== */
 const modalQ = []; let modalOpen = false;
 const busy = () => modalOpen || modalQ.length > 0;
+function logEv(i, t) { if (!Array.isArray(S.log)) S.log = []; S.log.unshift({ m:S.m, i, t }); if (S.log.length > 20) S.log.length = 20; }
 function queueModal(fn) { modalQ.push(fn); if (!modalOpen) nextModal(); }
 function nextModal() {
   const fn = modalQ.shift();
@@ -941,7 +1011,20 @@ function neighbors8(i, sz) {
   }
   return out;
 }
-const connected = (s, i) => neighbors(i, TIERS[s.tier].size).some(n => s.grid[n] === 'road');
+const connected = (s, i) => neighbors(i, sizeOf(s)).some(n => s.grid[n] === 'road');
+// v1.5: kare çevresinde (Chebyshev yarıçapı) belirli türde bağlı yapı var mı?
+function nearAny(s, i, pred, rad, sz = sizeOf(s)) {
+  const x0 = i % MAXG, y0 = Math.floor(i / MAXG);
+  for (let dy = -rad; dy <= rad; dy++) for (let dx = -rad; dx <= rad; dx++) {
+    if (!dx && !dy) continue; const x = x0 + dx, y = y0 + dy;
+    if (x < 0 || y < 0 || x >= sz || y >= sz) continue;
+    const j = y * MAXG + x, t = s.grid[j];
+    if (t && t !== 'road' && pred(t) && connected(s, j)) return true;
+  }
+  return false;
+}
+const RAD = { school:2, hospital:3, market:2 }; // hizmet etki alanları
+const isRes = t => !!B[t].res, isPoll = t => t === 'factory' || t === 'power';
 const activeIdx = () => { const sz = size(), a = []; for (let y = 0; y < sz; y++) for (let x = 0; x < sz; x++) a.push(y * MAXG + x); return a; };
 const costOf = t => Math.round(B[t].cost * (S.managers.fen ? (t === 'road' ? 0.5 : 0.85) : 1) * (1 - (S.perm.buildDisc || 0)) * headlineCost(t));
 const teamTotal = () => TEAM_ORDER.reduce((a, k) => a + S.teams[k], 0);
@@ -977,7 +1060,7 @@ function compute(s) {
   const se = SEASONS[seasonOf(s.m)];
   const tx = s.taxes;
   const P = pollutionMap(s);
-  let expo = 0, resCap = 0, parkCap = 0, propTax = 0;
+  let expo = 0, resCap = 0, parkCap = 0, propTax = 0, schCap = 0, hosCap = 0, noiseCap = 0, mktNear = 0;
   const sz = sizeOf(s);
   const cnt = {};
   let prod = 0, consRaw = 0, cap = 0, jobs = 0, up = 0, inc = 0, pos = 0, neg = 0, disc = 0, conn = 0, metro = 0, grow = 0;
@@ -992,12 +1075,16 @@ function compute(s) {
     cap += (b.cap || 0) * L.k * (s.perm.cap || 1);
     if (b.res) propTax += (PROP_TAX[t] || 0) * L.k;
     jobs += (b.jobs || 0) * L.k * (t === 'factory' ? clamp(1 - (tx.ind - 10) * 0.04, 0.6, 1.25) : 1);
-    if (b.res) { expo += b.cap * L.k * P[i]; resCap += b.cap * L.k; if (neighbors8(i, sz).some(n => s.grid[n] === 'park' && connected(s, n))) parkCap += b.cap; }
+    if (b.res) { const rc = b.cap * L.k; expo += rc * P[i]; resCap += rc; if (neighbors8(i, sz).some(n => s.grid[n] === 'park' && connected(s, n))) parkCap += b.cap;
+      if (nearAny(s, i, t2 => t2 === 'school', RAD.school, sz)) schCap += rc;
+      if (nearAny(s, i, t2 => t2 === 'hospital', RAD.hospital, sz)) hosCap += rc;
+      if (nearAny(s, i, isPoll, 1, sz)) noiseCap += rc; }
+    const mk = t === 'market' && nearAny(s, i, isRes, RAD.market, sz) ? 1.25 : 1; if (t === 'market' && mk > 1) mktNear++;
     let hp = (b.hp || 0) * (b.hp > 0 ? 1 + (L.k - 1) * 0.6 : L.u);
     if (b.park) hp *= se.park * hl(s, 'park', 1);
     if (b.poll) hp *= s.perm.poll;
     if (hp > 0) pos += hp; else neg -= hp;
-    if (b.inc) inc += L.k * (b.inc + (t === 'factory' ? (s.perm.facBonus || 0) : 0)) * (t === 'factory' ? hl(s, 'factory', 1) : 1) * (t === 'mall' ? (0.6 + 0.4 * s.happiness / 100) : 1) * (b.com ? 0.5 + tx.com / 20 : 0.5 + tx.ind / 20);
+    if (b.inc) inc += mk * L.k * (b.inc + (t === 'factory' ? (s.perm.facBonus || 0) : 0)) * (t === 'factory' ? hl(s, 'factory', 1) : 1) * (t === 'mall' ? (0.6 + 0.4 * s.happiness / 100) : 1) * (b.com ? 0.5 + tx.com / 20 : 0.5 + tx.ind / 20);
     metro += b.transport || 0; grow += b.grow || 0;
   }
   const cons = consRaw * se.energy * (s.managers.enerji ? 0.85 : 1);
@@ -1019,7 +1106,7 @@ function compute(s) {
   const eb = earlyBoost(s), dr = diffRamp(s);
   const upkeep = up * se.upkeep * (1 + 0.25 * dr) * (s.perm.upk || 1);
   const megaInc = s.perm.megaInc || 0;
-  const support = (tax + property + business) * 0.6 * eb;
+  const support = (tax + property + business) * 0.6 * eb * ((s.chal || []).includes('kemer') ? 0.5 : 1);
   const services = s.pop * (0.5 + 2.0 * dr); // kentsel hizmetler: şehir büyüdükçe pahalanır
   const heating = s.pop * se.heat;
   const net = tax + property + business + megaInc + support - upkeep - salaries - heating - services;
@@ -1032,10 +1119,12 @@ function compute(s) {
   const F = [];
   const add = (l, v) => { if (Math.abs(v) >= 0.05) F.push([l, v]); };
   add('Temel', 50);
-  add('Halkın beklentisi', -(dr * 8 + s.tier * 1.5));
+  add('Halkın beklentisi', -(dr * 8 + s.tier * 1.5) - ((s.chal || []).includes('talep') ? 6 : 0));
   add('Yaşam kalitesi (park, okul, hastane…)', Math.min(32, pos / units * 4));
   add('Sanayi & gürültü', -Math.min(25, neg / units * 4));
   add('Konutlarda hava kirliliği', -Math.min(25, exposure * 4));
+  add('Okul & hastane yakınlığı', resCap ? 3 * schCap / resCap + 3 * hosCap / resCap : 0);
+  add('Fabrika/santral dibindeki konutlar', resCap ? -6 * noiseCap / resCap : 0);
   add('Vergi politikası', -(tx.res - 10) * 1.4 - (tx.com - 10) * 0.4);
   add('Ulaşım ağı', nonRoad ? 8 * conn / nonRoad + Math.min(10, metro) + s.perm.transport - disc * 3 : 0);
   add('Enerji kesintileri', -(1 - eff) * 30);
@@ -1048,7 +1137,7 @@ function compute(s) {
   add('Son gelişmeler', s.mood);
   const target = clamp(F.reduce((a, f) => a + f[1], 0), 0, 100);
 
-  return { megaInc, property, services, support, eb, dr, parkSyn, P, exposure, air, se, cnt, prod, cons, eff, cap, jobs, up, upkeep, salaries, mgrSal, teamN, unemp, tax, business, heating, net, F, target, disc, pending, pos, neg, units };
+  return { mktNear, megaInc, property, services, support, eb, dr, parkSyn, P, exposure, air, se, cnt, prod, cons, eff, cap, jobs, up, upkeep, salaries, mgrSal, teamN, unemp, tax, business, heating, net, F, target, disc, pending, pos, neg, units };
 }
 
 function moodChange(v) {
@@ -1082,7 +1171,7 @@ function tick(dt) {
   }
   T.crisis -= dt;
   if (T.crisis <= 0) {
-    T.crisis = rand(55, 95) * 1.6 * (1.25 - 0.45 * diffRamp(S));
+    T.crisis = rand(55, 95) * 1.6 * (1.25 - 0.45 * diffRamp(S)) / (hasChal('kriz') ? 1.4 : 1);
     if (S.crises.length < MAX_CRISES) { spawnCrisis(); changed = true; }
   }
   T.tweet -= dt;
@@ -1101,8 +1190,12 @@ function simulateMonth() {
   const prevSeason = seasonOf(S.m - 1), season = seasonOf(S.m);
   const r = compute(S);
   S.money += r.net;
+  const h0 = S.happiness;
   S.happiness = clamp(S.happiness + (r.target - S.happiness) * 0.15, 0, 100);
+  if (Math.abs(r.net) >= 1) floatStat('sMoney', `${r.net >= 0 ? '+' : '−'}${fmtMoney(Math.abs(r.net))}`, r.net >= 0 ? 'var(--good)' : 'var(--bad)');
+  { const dh = S.happiness - h0; if (Math.abs(dh) >= 0.5) setTimeout(() => floatStat('sHappy', `${dh > 0 ? '😊 +' : '😟 −'}${Math.abs(dh).toFixed(1).replace('.', ',')}`, dh > 0 ? 'var(--good)' : 'var(--bad)'), 350); }
   S.mood *= 0.9; if (Math.abs(S.mood) < 0.1) S.mood = 0;
+  { const bt = blocTargets(S, r); S.blocs = S.blocs || {}; BLOC_KEYS.forEach(k => { const v = S.blocs[k] ?? 55; S.blocs[k] = clamp(v + (clamp(bt[k], 5, 95) - v) * 0.12, 0, 100); }); }
 
   const gm = r.se.growth * (1 + (r.cnt.school ? Math.min(0.6, r.cnt.school * 0.15) : 0)) * clamp(1 - (S.taxes.res - 10) * 0.04, 0.5, 1.25);
   if (S.pop > r.cap) S.pop -= Math.max(1, (S.pop - r.cap) * 0.15);
@@ -1125,7 +1218,7 @@ function simulateMonth() {
     const ids = Object.keys(HEADLINES).filter(k => !S.headline || k !== S.headline.id);
     S.headline = { id: pick(ids), until: S.m + 12 };
     const h = HEADLINES[S.headline.id];
-    pressTweet(`📰 YILIN MANŞETİ | ${h.t} #${ascii(S.city)}Gündem`);
+    pressTweet(`📰 YILIN MANŞETİ | ${h.t} #${ascii(S.city)}Gündem`); logEv('📰', `Yılın manşeti: ${h.t}`);
   }
   const leftM = TERM - (S.m % TERM);
   if ([6, 3, 1].includes(leftM) && !S.over) {
@@ -1153,10 +1246,11 @@ function simulateMonth() {
 
   // Kademe atlama
   const nx = TIERS[S.tier + 1];
-  if (nx && S.pop >= nx.req.pop && S.money >= nx.req.money) { S.tier++; buildMap(true); queueModal(tierModal); }
+  if (nx && S.pop >= nx.req.pop && S.money >= nx.req.money) { S.tier++; logEv(nx.icon, `${S.city} artık bir ${nx.name}`); buildMap(true); queueModal(tierModal); }
 
   if (S.money <= BANKRUPT) return gameOver('Belediye İflas Etti', '💸', 'Kasada para kalmadı, maaşlar ödenemedi. Bakanlık belediyeye kayyum atadı.');
   tickMega();
+  Object.keys(S.mega || {}).forEach(k => { if (S.mega[k].st >= 3) placeLandmark(k, true); });
   if (S.m > 0 && S.m % TERM === TERM - 3 && !S.over) queueModal(debateModal);
   if (S.m > 0 && S.m % TERM === 0) { S.pendingElection = true; queueModal(electionModal); }
   if (showHeadline && !S.over) queueModal(headlineModal); // seçim gecesinden sonra gösterilir
@@ -1253,14 +1347,14 @@ function resolveCrisis(c, how) {
   S.crises = S.crises.filter(x => x !== c);
   S.stats.crisesSolved++;
   moodChange(how === 'team' ? 5 : 2);
-  toast(`✅ Kriz kontrol altında: ${c.t}`); sfx('ok');
+  toast(`✅ Kriz kontrol altında: ${c.t}`); sfx('ok'); logEv('✅', `Kriz çözüldü: ${c.t}`);
   pressTweet(`✅ ${c.t} sonrası çalışmalar tamamlandı. ${how === 'team' ? 'Belediye acil ekiplerinin hızlı müdahalesi takdir topladı.' : 'Belediyenin anlaştığı özel firma bölgede çalışmaları bitirdi.'} ${c.tag}`);
   if (how === 'team') citizenTweet(`Acil müdahale ekipleri gece gündüz çalıştı, hepsine minnettarız 🚒❤️ ${c.tag}`, 'pos');
 }
 function failCrisis(c) {
   S.crises = S.crises.filter(x => x !== c);
   S.stats.crisesFailed++;
-  moodChange(-c.pen.happy); S.money -= c.pen.money; sfx('bad'); haptic(150);
+  moodChange(-c.pen.happy); S.money -= c.pen.money; sfx('bad'); haptic(150); logEv('💥', `Kriz büyüdü: ${c.t}`);
   toast(`💥 Kriz büyüdü: ${c.t}! -${c.pen.happy} mutluluk, -${fmtMoney(c.pen.money)} hasar`, true);
   pressTweet(`⚠️ ${c.t} sonrası belediyeye tepki yağıyor: müdahale çok geç kaldı, hasar ${fmtMoney(c.pen.money)} olarak tahmin ediliyor. ${c.tag}`);
   for (let i = 0; i < 2; i++) citizenTweet(pick([`Bu şehri yönetemiyorlar! ${c.tag} #İstifa`, `Kriz anında belediye ortada yok 😡 ${c.tag}`, `Vergi ödüyoruz, karşılığında bu mu? ${c.tag}`]), 'neg');
@@ -1300,11 +1394,11 @@ function showDecision(ev) {
       <div class="choices">${ev.c.map((c, i) => {
         const cost = (c.fx.money || 0) * TIER_MULT[S.tier];
         const cant = cost < 0 && S.money + cost < BANKRUPT;
-        return `<button class="choice" data-i="${i}" ${cant ? 'disabled' : ''}><div class="ct">${c.t}</div><div class="ce">${fxTags(c.fx)}</div></button>`;
+        return `<button class="choice" data-i="${i}" ${cant ? 'disabled' : ''}><div class="ct">${c.t}</div><div class="ce">${fxTags(c.fx)}${blocTags(blocShock(ev, i))}</div></button>`;
       }).join('')}</div>`;
     m.querySelectorAll('.choice').forEach(b => b.addEventListener('click', () => {
       const c = ev.c[+b.dataset.i];
-      applyFx(c.fx);
+      applyFx(c.fx); applyBlocs(blocShock(ev, +b.dataset.i)); logEv(ev.i, `${ev.t} → ${c.t}`);
       if (c.later) S.delayed.push({ at: S.m + Math.round(rand(12, 36)), id: c.later });
       if (ev.kind === 'bribe') {
         if (c.fx.corr) { S.stats.bribes++; setTimeout(() => citizenTweet(pick([`Belediyede bazı imar izinleri konuşuluyor... 👀 #Şeffaflık`, `${pick(PLACES)}'ndeki o inşaat nasıl ruhsat aldı acaba? 🤔 #İmarRantı`, `Duyduklarım doğruysa ortalık karışır 🙊`]), 'neg'), 4000); }
@@ -1359,11 +1453,11 @@ function headlineModal(m) {
 }
 
 const TUTORIAL = [
-  { t:'İlk Adım',        d:'Şehrin temellerini atma vakti. <b>Yönetim</b> sekmesinden 1 Konut seç ve yola bitişik bir arsaya kur.', ok:s => (s.built.house || 0) + (s.built.apartment || 0) >= 1, money:500 },
-  { t:'Enerji Şart',     d:'Binaların çalışması için elektrik gerekiyor. 1 Enerji Santrali kur.',                                ok:s => (s.built.power || 0) + (s.built.wind || 0) + (s.built.geo || 0) >= 1, money:600 },
-  { t:'Bütçe Dengesi',   d:'Belediye kasasına gelir lazım. 1 Fabrika kur (ama konutların dibine değil!).',                      ok:s => (s.built.factory || 0) >= 1, money:800 },
-  { t:'Yeşil Dokunuş',   d:'Fabrikalar havayı kirletir. Halkı mutlu etmek için 1 Park kur.',                                      ok:s => (s.built.park || 0) >= 1, money:400 },
-  { t:'Halkın Sesi',     d:'<b>Olaylar</b> sekmesindeki bir şikayete doğru ekibi gönder ve çöz.',                                 ok:s => s.stats.resolved >= 1, money:500, mood:3 },
+  { t:'İlk Adım',        d:'<b>Konut</b> seç ve <b style="color:var(--good)">yeşil</b> yanan, yola bitişik bir arsaya kur. Konutlar vergi getirir.', ok:s => (s.built.house || 0) + (s.built.apartment || 0) >= 1, money:500 },
+  { t:'Halkın Sesi',     d:'Haritada ❗ çıkan şikayete <b>Olaylar</b> bölümünden doğru ekibi gönder.',                         ok:s => s.stats.resolved >= 1, money:500, mood:3 },
+  { t:'Yeşil Dokunuş',   d:'Konutların yanına 1 <b>Park</b> kur: mutluluk ve vergi geliri artar.',                                  ok:s => (s.built.park || 0) >= 1, money:400 },
+  { t:'Bütçe Dengesi',   d:'1 <b>Fabrika</b> kur. Konutlardan uzakta <b style="color:var(--good)">yeşil</b> kareler en iyisi.',    ok:s => (s.built.factory || 0) >= 1, money:800 },
+  { t:'Büyüt ve Güçlendir', d:'Bir konuta dokun ve <b>Seviye 2</b>\'ye yükselt: daha çok nüfus ve vergi.',                          ok:s => (s.upgrades || 0) >= 1, money:600 },
   { t:'Büyüyen Şehir',   d:'Nüfusu 220\'ye çıkar ve bütçeyi ₺3.000\'de tutarak <b>Kasaba</b> kademesine ulaş.',                   ok:s => s.tier >= 1, money:1500 },
 ];
 
@@ -1413,6 +1507,7 @@ const ACH = [
   { id:'megaci',  i:'🏗️', n:'Dev Yatırımcı',     d:'Bir mega projeyi tamamla',               b:'Seçimlerde +2 oy',                ok:s => (s.megaDone || 0) >= 1, fx:s => s.perm.vote = (s.perm.vote || 0) + 2 },
   { id:'yukselt', i:'⬆️', n:'Kentsel Dönüşüm',   d:'5 binayı yükselt',                       b:'İnşaat maliyetleri -%3',          ok:s => (s.upgrades || 0) >= 5, fx:s => s.perm.buildDisc = (s.perm.buildDisc || 0) + 0.03 },
   { id:'cozucu',  i:'📢', n:'Sorun Çözücü',      d:'20 vatandaş şikayeti çöz',               b:'Ekip maaşları -%10',              ok:s => s.stats.resolved >= 20, fx:s => s.perm.salary = (s.perm.salary || 1) * 0.9 },
+  { id:'zorlu',   i:'🔥', n:'Zorlu Başkan',      d:'En az bir zorlukla seçim kazan',          b:'Anında +₺5.000',                  ok:() => false, fx:s => s.money += 5000 },
   { id:'yenilmez',i:'🏆', n:'Yenilmeyen',        d:'Bir seçimi %75 üstü oyla kazan',         b:'Anında +₺3.000',                  ok:() => false, fx:s => s.money += 3000 },
 ];
 const TITLES = [
@@ -1432,7 +1527,7 @@ function threeParks(s) {
 function unlockAch(id) {
   if (S.ach[id]) return;
   const a = ACH.find(x => x.id === id); if (!a) return;
-  S.ach[id] = true; a.fx(S);
+  S.ach[id] = true; a.fx(S); logEv('🏆', `Başarım: ${a.n}`);
   toast(`🏆 Başarım: ${a.i} ${a.n} — ${a.b}`); sfx('fanfare'); haptic(40);
   pressTweet(`🏆 Başkan ${S.name} "${a.n}" başarımını kazandı! #${ascii(S.city)}`);
 }
@@ -1451,7 +1546,7 @@ function checkProgress() {
   if (S.tut < TUTORIAL.length) {
     const st = TUTORIAL[S.tut];
     if (st.ok(S)) {
-      S.money += st.money; if (st.mood) moodChange(st.mood);
+      S.money += st.money; if (st.mood) moodChange(st.mood); floatStat('sMoney', '🎯 +' + fmtMoney(st.money), 'var(--good)');
       toast(`🎯 Görev tamam: ${st.t} (+${fmtMoney(st.money)})`); sfx('coin');
       S.tut++;
       if (S.tut >= TUTORIAL.length) { toast('🎓 Öğretici bitti! Artık her zaman 3 ödüllü görevin var.'); }
@@ -1460,7 +1555,7 @@ function checkProgress() {
     while (S.quests.length < 3) S.quests.push(newQuest());
     for (const q of [...S.quests]) {
       if (questProgress(q, r) >= 1) {
-        S.money += q.reward; S.quests = S.quests.filter(x => x !== q);
+        S.money += q.reward; S.quests = S.quests.filter(x => x !== q); floatStat('sMoney', '🎯 +' + fmtMoney(q.reward), 'var(--good)');
         toast(`🎯 Görev tamam: ${q.text} (+${fmtMoney(q.reward)})`); sfx('coin'); haptic(20);
         S.quests.push(newQuest());
       }
@@ -1654,6 +1749,8 @@ function scandalModal(m) {
     </div>`;
   m.querySelectorAll('.choice').forEach(b => b.addEventListener('click', () => {
     const c = b.dataset.c;
+    applyBlocs({ emekli:-6, isci:-5, cevre:-4, esnaf:-3 });
+    logEv('📰', 'Rüşvet skandalı → ' + (c === 'sorry' ? 'özür dilendi' : c === 'deny' ? 'inkâr edildi' : 'müdür görevden alındı'));
     if (c === 'sorry') { applyFx({ money:-1200, mood:-Math.round(base * 0.6) }); S.corruption = 0; }
     if (c === 'deny')  { applyFx({ mood:-base }); S.corruption = Math.floor(S.corruption / 2); }
     if (c === 'scape') { applyFx({ money:-400, mood:-Math.round(base * 0.8) }); S.corruption = Math.floor(S.corruption / 3); }
@@ -1684,7 +1781,7 @@ function tierModal(m) {
 
 /* ---------- Seçim ---------- */
 function updatePoll() {
-  const you = clamp(S.happiness + promiseBonus() + rand(-3, 3), 3, 97);
+  const you = clamp(S.happiness + promiseBonus() + blocVote(S) + rand(-3, 3), 3, 97);
   const rest = 100 - you;
   const w0 = clamp(S.rivals[0].weight + rand(-0.05, 0.05), 0.3, 0.8);
   S.poll = { you, r:[rest * w0, rest * (1 - w0)], m:S.m };
@@ -1694,7 +1791,8 @@ function electionModal(m) {
   const pres = (S.promises || []).map(p => ({ p, st:promiseStatus(p, er) }));
   const pb = pres.reduce((a, x) => a + (x.st.done ? PROMISE_DONE : PROMISE_FAIL), 0);
   const db = S.debate || 0;
-  const vote = Math.round(clamp(S.happiness + pb + db + (S.perm.vote || 0), 1, 99) * 10) / 10;
+  const bv = blocVote(S);
+  const vote = Math.round(clamp(S.happiness + pb + db + bv + (S.perm.vote || 0), 1, 99) * 10) / 10;
   const tb = S.termBase || { resolved:0, expired:0, crisesSolved:0, crisesFailed:0, bribes:0, pop:S.pop, money:S.money };
   const rep = `<div class="report">
       <div><span>👥 Nüfus</span><b>${fmt(tb.pop)} → ${fmt(S.pop)}</b></div>
@@ -1705,16 +1803,17 @@ function electionModal(m) {
       <div><span>💥 Büyüyen kriz</span><b>${S.stats.crisesFailed - tb.crisesFailed}</b></div>
       <div><span>🌫️ Hava kalitesi</span><b>%${Math.round(er.air)}</b></div>
       <div><span>🤫 Rüşvet</span><b>${S.stats.bribes - tb.bribes}</b></div>
+      ${BLOC_KEYS.map(k => `<div><span>${BLOCS[k].i} ${BLOCS[k].n}</span><b class="${(S.blocs[k] ?? 55) >= 50 ? 'pos' : 'neg'}">%${Math.round(S.blocs[k] ?? 55)}</b></div>`).join('')}
     </div>
     ${pres.length ? `<div style="margin-bottom:12px">${pres.map(x => `<div class="promise ${x.st.done ? 'done' : 'fail'}"><div class="pt"><span>${x.p.i} ${x.p.text}</span><span class="${x.st.done ? 'pos' : 'neg'}">${x.st.done ? '✅ Tutuldu +' + PROMISE_DONE : '❌ Tutulmadı ' + PROMISE_FAIL}</span></div></div>`).join('')}</div>` : ''}
-    <div class="vote-calc">Mutluluk <b>%${Math.round(S.happiness)}</b> ${pb >= 0 ? '+' : '−'} Vaatler <b>${Math.abs(pb)}</b>${db ? ` ${db >= 0 ? '+' : '−'} Münazara <b>${Math.abs(db)}</b>` : ''}${S.perm.vote ? ` + Bonus <b>${S.perm.vote}</b>` : ''} = Oy oranın <b>%${String(vote).replace('.', ',')}</b></div>`;
+    <div class="vote-calc">Mutluluk <b>%${Math.round(S.happiness)}</b> ${pb >= 0 ? '+' : '−'} Vaatler <b>${Math.abs(pb)}</b>${db ? ` ${db >= 0 ? '+' : '−'} Münazara <b>${Math.abs(db)}</b>` : ''}${bv ? ` ${bv >= 0 ? '+' : '−'} Seçmen grupları <b>${String(Math.abs(bv)).replace('.', ',')}</b>` : ''}${S.perm.vote ? ` + Bonus <b>${S.perm.vote}</b>` : ''} = Oy oranın <b>%${String(vote).replace('.', ',')}</b></div>`;
   const win = vote >= 50;
   const rest = 100 - vote;
   const w0 = S.rivals[0].weight;
   let r0 = Math.round(rest * w0 * 10) / 10, r1 = Math.round((rest - r0) * 10) / 10;
   const final = [vote, r0, r1];
   const year = START_YEAR + S.m / 12;
-  const bonus = Math.round((1500 + S.term * 600) * TIER_MULT[S.tier]);
+  const bonus = Math.round((1500 + S.term * 600) * TIER_MULT[S.tier] * (1 + 0.25 * (S.chal || []).length));
   const cands = [{ name:S.name, party:'Kent İttifakı (Görevdeki Başkan)', color:'#5b8cff', emoji:'🔵', slogan:'"Hizmete Devam!"', me:true }, ...S.rivals.map(r => ({ ...r, slogan:`"${r.slogan}"` }))];
   m.innerHTML = `
     <div class="m-ic">🗳️</div>
@@ -1752,12 +1851,15 @@ function electionModal(m) {
     res.className = 'result ' + (win ? 'win' : 'lose'); sfx(win ? 'fanfare' : 'bad'); haptic(win ? 60 : 200);
     res.textContent = win ? `🎉 Tebrikler! %${String(vote).replace('.', ',')} oyla yeniden seçildin!` : `😞 %${String(vote).replace('.', ',')} oyda kaldın. Halk değişim istedi.`;
     const b = m.querySelector('#elecBtn'); b.style.display = 'block';
+    { const sh = document.createElement('button'); sh.className = 'choice'; sh.style.cssText = 'margin-top:8px;width:100%'; sh.innerHTML = '<div class="ct">📤 Seçim karneni paylaş</div>'; sh.addEventListener('click', () => shareKarne(vote)); b.after(sh); }
     b.textContent = win ? `${S.term + 1}. Döneme Başla (+${fmtMoney(bonus)} zafer bütçesi)` : 'Görevi Devret';
     b.addEventListener('click', () => {
       S.pendingElection = false;
       S.stats.elections.push({ year, vote, win }); S.debate = 0;
+      logEv('🗳️', `${year} seçimi: %${String(vote).replace('.', ',')} oy — ${win ? 'kazanıldı' : 'kaybedildi'}`);
       if (win) {
-        S.term++; S.money += bonus; moodChange(5);
+        S.term++; S.money += bonus; moodChange(5); metaSet({ wins:(metaGet().wins || 0) + 1 });
+        if ((S.chal || []).length) unlockAch('zorlu');
         if (S.stats.bribes === 0) unlockAch('durust');
         if (vote >= 75) unlockAch('yenilmez');
         if (S.tier >= 3) unlockTitle('efsane');
@@ -1779,7 +1881,7 @@ function electionModal(m) {
 
 
 /* ---------- Görüş Bildir (çevrimdışı: e-posta uygulaması + pano yedeği) ---------- */
-const APP_VERSION = '1.4.0';
+const APP_VERSION = '1.5.0';
 const FB_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzSp48OoijDwrSziwv064A3PGQTtXBssm6Ceg6rphHM2D6lQk8ZLk5QRAxEZ09OgSdg/exec'; // geliştiricinin Google Apps Script görüş servisi (gelen görüşü sahibine e-postalar)
 const FB_QKEY = 'belediye_baskani_fb_kuyruk';
 const fbReady = () => /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(FB_ENDPOINT);
@@ -1806,6 +1908,7 @@ function feedbackModal(m, preStars = 0) {
     <div class="m-ic">💬</div><div class="kick">Görüş Bildir · Sürüm ${APP_VERSION}</div>
     <h3>Oyunu birlikte geliştirelim</h3>
     <p style="margin-bottom:10px">Eksik gördüğün, istediğin ya da sevdiğin her şeyi yaz. Gönder'e bastığında mesajın doğrudan geliştiriciye ulaşır.</p>
+    <p class="pane-note" style="margin:-4px 0 10px">🔒 Mesajınla birlikte yalnızca oyun durumu (sürüm, nüfus, kasa, mutluluk) ve cihaz/tarayıcı türü gönderilir. Adın, şehrin adı veya kişisel bilgilerin gönderilmez.</p>
     <div class="fb-lbl">Konu</div>
     <div class="fb-chips" id="fbCat">${FB_CATS.map(([k, l]) => `<button class="fb-chip" data-c="${k}">${l}</button>`).join('')}</div>
     <div class="fb-lbl">Puanın</div>
@@ -1891,8 +1994,10 @@ function gameOver(title, icon, text, direct) {
         <li>En yüksek nüfus: <b>${fmt(S.stats.bestPop)}</b></li>
       </ul>
       <button class="btn-primary" id="restart">🏛️ Yeniden Aday Ol</button>
+      <button class="choice" id="goShare" style="margin-top:8px;width:100%"><div class="ct">📤 Başkanlık karneni paylaş</div></button>
       <button class="choice" id="goFb" style="margin-top:8px;width:100%"><div class="ct">💬 Oyun hakkında görüş bildir</div></button>`;
-    m.querySelector('#restart').addEventListener('click', () => newGame(true));
+    m.querySelector('#restart').addEventListener('click', () => (metaGet().wins ? challengeModal(m) : newGame(true)));
+    m.querySelector('#goShare').addEventListener('click', () => shareKarne(null));
     m.querySelector('#goFb').addEventListener('click', () => feedbackModal(m));
   };
   if (direct) { modalOpen = true; $('overlay').classList.add('show'); render($('modal')); }
@@ -2060,7 +2165,7 @@ function landModal(m) {
   const b = m.querySelector('#buyLand');
   b.addEventListener('click', () => {
     if (S.money < cost) return;
-    S.money -= cost; S.land = n + 1; sfx('build'); haptic(30);
+    S.money -= cost; S.land = n + 1; sfx('build'); haptic(30); logEv('🗺️', `Arazi alındı: harita ${size()}×${size()}`);
     pressTweet(`🗺️ ${S.city} Belediyesi hazine arazisini satın aldı; şehir ${size()}×${size()} alana genişledi. #${ascii(S.city)}`);
     toast(`🗺️ Harita ${size()}×${size()} oldu! Yeni arsalar sağda ve altta.`);
     closeModal(); buildMap(true); renderAll(); save();
@@ -2091,7 +2196,10 @@ function renderMap(popIndex = -1) {
         if (!connected(S, i)) el.classList.add('disc', 'off');
         else if (r.eff < 1 && B[t].en < 0) el.classList.add('off');
       }
-    } else { el.innerHTML = ''; el.title = 'Boş arsa'; }
+    } else {
+      el.innerHTML = ''; el.title = 'Boş arsa';
+      if (tool && tool !== 'demolish' && tool !== 'road') { const [c, why] = placeScore(i, tool, r); if (c) el.classList.add(c); el.title = why; }
+    }
     const c = S.complaints.find(x => x.tile === i);
     if (c) { el.setAttribute('data-mark', c.team ? TEAMS[c.team].i : '❗'); if (c.team) el.classList.add('working'); }
     if (S.crises.some(x => x.tile === i)) el.classList.add('crisis');
@@ -2105,6 +2213,23 @@ function renderMap(popIndex = -1) {
   });
 }
 
+// v1.5: seçili yapı için boş arsanın iyi / sorunlu olduğunu gösterir
+function placeScore(i, t, r) {
+  const sz = size();
+  if (!neighbors(i, sz).some(n => S.grid[n] === 'road')) return ['pn', 'Yol yok: önce yanına yol yap'];
+  const b = B[t];
+  if (b.res) {
+    if (nearAny(S, i, isPoll, 1, sz)) return ['pb', 'Fabrika/santral dibinde: gürültü ve kirlilik'];
+    if (r.P[i] >= 1) return ['pb', 'Havası kirli bölge'];
+    if (nearAny(S, i, t2 => t2 === 'park', 1, sz)) return ['pg', 'Park komşusu: vergi bonusu'];
+    if (nearAny(S, i, t2 => t2 === 'school', RAD.school, sz) || nearAny(S, i, t2 => t2 === 'hospital', RAD.hospital, sz)) return ['pg', 'Okul/hastane yakını: mutluluk'];
+    return ['', 'Uygun'];
+  }
+  if (isPoll(t)) return nearAny(S, i, isRes, 2, sz) ? ['pb', 'Konutlara çok yakın: kirletir'] : ['pg', 'Konutlardan uzak: iyi yer'];
+  if (t === 'park') return nearAny(S, i, isRes, 1, sz) || r.P[i] > 0.3 ? ['pg', 'Konutlara/kirliliğe yakın: çok etkili'] : ['', 'Uygun'];
+  if (RAD[t]) return nearAny(S, i, isRes, RAD[t], sz) ? ['pg', 'Konutlara hizmet eder'] : ['', 'Yakında konut yok'];
+  return ['pg', 'Yola bağlı'];
+}
 function selectTool(t) {
   tool = t;
   $('toolCancel').style.display = t ? '' : 'none';
@@ -2112,7 +2237,7 @@ function selectTool(t) {
   if (t && t !== 'demolish') mapEl.style.setProperty('--ghost', artURI(t));
   $('hint').innerHTML = !t ? 'Bir yapı seç ve boş arsaya tıkla. Yapılar <b>yola bitişik</b> olmalı.'
     : t === 'demolish' ? '🧨 <b>Yıkım modu:</b> kaldırmak istediğin yapıya tıkla (%50 iade).'
-    : `${B[t].i} <b>${B[t].n}</b> — boş arsaya yerleştir (${fmtMoney(costOf(t))})`;
+    : `${B[t].i} <b>${B[t].n}</b> — boş arsaya yerleştir (${fmtMoney(costOf(t))})${t !== 'road' ? ' · <span style="color:var(--good)">▢ iyi yer</span> <span style="color:var(--bad)">▢ sorunlu</span>' : ''}`;
   renderBuild(); renderMap();
 }
 
@@ -2122,6 +2247,7 @@ function onTile(i, e) {
   const el = tileEl(i);
   if (tool === 'demolish') {
     if (!cur) return;
+    if (B[cur].landmark) { shake(el); toast(`${B[cur].i} ${B[cur].n} bir şehir anıtıdır, yıkılamaz.`, true); return; }
     const refund = Math.round(costOf(cur) * 0.5);
     S.grid[i] = null; S.money += refund; if (S.lvl) delete S.lvl[i];
     S.complaints.forEach(c => { if (c.tile === i) c.tile = -1; });
@@ -2165,7 +2291,8 @@ function tileModal(m, i) {
   if (b.en > 0) rows.push(stat('⚡ Üretim', Math.round(b.en * L.k) + ' MW', Math.round(b.en * nk) + ' MW'));
   rows.push(stat('🔧 Bakım', fmtMoney(b.up * L.u) + '/ay', fmtMoney(b.up * (LVL_U[next - 1] || L.u)) + '/ay', 'neg'));
   let btn;
-  if (!can) btn = `<p style="font-size:13px;color:var(--muted);margin:10px 0">Bu yapı yükseltilemez.</p>`;
+  if (b.landmark) btn = `<p style="font-size:13px;color:var(--good);margin:10px 0">🏛️ Tamamlanan mega projenin anıtı. Yıkılamaz, bakım gideri yoktur.</p>`;
+  else if (!can) btn = `<p style="font-size:13px;color:var(--muted);margin:10px 0">Bu yapı yükseltilemez.</p>`;
   else if (L.lv >= 3) btn = `<p style="font-size:13px;color:var(--good);margin:10px 0">★★ En üst seviyede!</p>`;
   else if (next > maxLv) btn = `<p style="font-size:13px;color:var(--muted);margin:10px 0">🔒 Seviye 3 için şehrin <b>Kasaba</b> olması gerekir.</p>`;
   else btn = `<button class="btn-primary" id="upBtn" ${S.money < cost ? 'disabled style="opacity:.5"' : ''}>⬆️ Seviye ${next}'e yükselt · ${fmtMoney(cost)}</button>`;
@@ -2181,7 +2308,8 @@ function tileModal(m, i) {
     if (S.money < cost) { toast(`Yetersiz bütçe! ${fmtMoney(cost - S.money)} daha gerekli.`, true); return; }
     S.money -= cost; S.lvl = S.lvl || {}; S.lvl[i] = next; sfx('build'); haptic(20);
     scafAt = { i, until: Date.now() + 1500 }; setTimeout(() => renderMap(), 1550);
-    S.upgrades = (S.upgrades || 0) + 1; checkProgress();
+    S.upgrades = (S.upgrades || 0) + 1; logEv('⬆️', `${b.n} Seviye ${next} oldu`); checkProgress();
+    { const el = tileEl(i); if (el) { const rc = el.getBoundingClientRect(); floater(rc.left + rc.width / 2, rc.top, '⬆️ Seviye ' + next, 'var(--good)'); } }
     toast(`⬆️ ${b.n} Seviye ${next} oldu!`);
     closeModal(); renderMap(i); renderSide(); save();
   });
@@ -2194,9 +2322,11 @@ function renderBuild() {
   let html = '', lastTier = -1;
   B_ORDER.forEach(k => {
     const b = B[k];
+    if (b.landmark) return;
     if (b.tier !== lastTier) { lastTier = b.tier; html += `<div class="tier-head">${TIERS[b.tier].icon} ${TIERS[b.tier].name}</div>`; }
     const locked = b.tier > S.tier, cost = costOf(k), disc = cost < b.cost;
-    html += `<button class="tool ${locked ? 'locked' : ''} ${!locked && S.money < cost ? 'poor' : ''} ${tool === k ? 'active' : ''}" data-tool="${k}">
+    const nudge = S.tut === 0 && k === 'house' && tool !== 'house' ? 'nudge' : '';
+    html += `<button class="tool ${nudge} ${locked ? 'locked' : ''} ${!locked && S.money < cost ? 'poor' : ''} ${tool === k ? 'active' : ''}" data-tool="${k}">
       <div class="ti" style="background:${b.c}">${locked ? '🔒' : (k === 'road' ? b.i : `<span class="art">${ART[k]}</span>`)}</div>
       <div style="min-width:0"><div class="tn"><span>${b.n}</span><span class="price">${disc ? `<s>${fmtMoney(b.cost)}</s>` : ''}${fmtMoney(cost)}</span></div>
       <div class="tags">${locked ? `<span class="tag w">${TIERS[b.tier].name} kademesinde açılır</span>` : b.tags.map(([x, c]) => `<span class="tag ${c}">${x}</span>`).join('')}</div></div></button>`;
@@ -2263,21 +2393,21 @@ const PERKS = [
 ];
 const DEBATE = [
   { q:'Şehirdeki trafik ve otopark sorununu nasıl çözeceksiniz?', a:[
-    { t:'Toplu taşımayı bir yıl ücretsiz yapacağız.', v:4,  e:'Kasa -₺1.500', fx:s => { s.money -= 1500; } },
-    { t:'Mahallelere katlı otoparklar kuracağız.',    v:2,  e:'Ulaşım +1',    fx:s => { s.perm.transport += 1; } },
-    { t:'Şehir merkezine araç giriş ücreti getireceğiz.', v:-4, e:'Kirlilik -%5', fx:s => { s.perm.poll *= 0.95; } } ] },
+    { t:'Toplu taşımayı bir yıl ücretsiz yapacağız.', v:4, b:{ isci:5, emekli:5, esnaf:-2 },  e:'Kasa -₺1.500', fx:s => { s.money -= 1500; } },
+    { t:'Mahallelere katlı otoparklar kuracağız.',    v:2, b:{ esnaf:5 },  e:'Ulaşım +1',    fx:s => { s.perm.transport += 1; } },
+    { t:'Şehir merkezine araç giriş ücreti getireceğiz.', v:-4, b:{ cevre:8, esnaf:-6, isci:-3 }, e:'Kirlilik -%5', fx:s => { s.perm.poll *= 0.95; } } ] },
   { q:'Bütçe açığını kapatmak için vergileri artıracak mısınız?', a:[
-    { t:'Asla! İsrafı keseceğiz.',                    v:5,  e:'Kasa -%5',     fx:s => { s.money -= Math.max(0, Math.round(s.money * 0.05)); } },
-    { t:'Büyük şirketlerden daha çok vergi alacağız.', v:3, e:'İşletme gelirleri -%3', fx:s => { s.perm.income *= 0.97; } },
-    { t:'Hizmetlere genel bir zam kaçınılmaz.',       v:-5, e:'Vergi +%5',    fx:s => { s.perm.tax *= 1.05; } } ] },
+    { t:'Asla! İsrafı keseceğiz.',                    v:5, b:{ esnaf:4, emekli:3 },  e:'Kasa -%5',     fx:s => { s.money -= Math.max(0, Math.round(s.money * 0.05)); } },
+    { t:'Büyük şirketlerden daha çok vergi alacağız.', v:3, b:{ isci:6, esnaf:-3 }, e:'İşletme gelirleri -%3', fx:s => { s.perm.income *= 0.97; } },
+    { t:'Hizmetlere genel bir zam kaçınılmaz.',       v:-5, b:{ esnaf:-4, emekli:-5, isci:-4 }, e:'Vergi +%5',    fx:s => { s.perm.tax *= 1.05; } } ] },
   { q:'Sosyal yardımları artıracak mısınız?', a:[
-    { t:'Halk Pazarlarını ve gıda desteğini ikiye katlayacağız.', v:4, e:'Kasa -₺1.000', fx:s => { s.money -= 1000; } },
-    { t:'Yardım yerine herkese iş imkânı sağlayacağız.', v:2, e:'İşletme gelirleri +%2', fx:s => { s.perm.income *= 1.02; } },
-    { t:'Bütçemiz kısıtlı, mevcut yardımlar yeterli.',   v:-3, e:'Mutluluk -3', fx:s => { moodChange(-3); } } ] },
+    { t:'Halk Pazarlarını ve gıda desteğini ikiye katlayacağız.', v:4, b:{ emekli:7, isci:4 }, e:'Kasa -₺1.000', fx:s => { s.money -= 1000; } },
+    { t:'Yardım yerine herkese iş imkânı sağlayacağız.', v:2, b:{ isci:5, esnaf:2 }, e:'İşletme gelirleri +%2', fx:s => { s.perm.income *= 1.02; } },
+    { t:'Bütçemiz kısıtlı, mevcut yardımlar yeterli.',   v:-3, b:{ emekli:-7, isci:-3 }, e:'Mutluluk -3', fx:s => { moodChange(-3); } } ] },
   { q:'Rakibiniz sizi şehri betonlaştırmakla suçluyor. Cevabınız?', a:[
-    { t:'Her mahalleye yeni parklar ve yeşil alanlar yapıyoruz.', v:4, e:'Mutluluk +1', fx:s => { s.perm.happy += 1; } },
-    { t:'Beton değil, modern dönüşüm ve mega projeler!',          v:1, e:'İnşaat -%2', fx:s => { s.perm.buildDisc = Math.min(0.5, (s.perm.buildDisc || 0) + 0.02); } },
-    { t:'Rakibimin iddiaları tamamen iftiradır.',                 v:-2, e:'—',          fx:() => {} } ] },
+    { t:'Her mahalleye yeni parklar ve yeşil alanlar yapıyoruz.', v:4, b:{ cevre:7, emekli:2 }, e:'Mutluluk +1', fx:s => { s.perm.happy += 1; } },
+    { t:'Beton değil, modern dönüşüm ve mega projeler!',          v:1, b:{ esnaf:4, cevre:-5 }, e:'İnşaat -%2', fx:s => { s.perm.buildDisc = Math.min(0.5, (s.perm.buildDisc || 0) + 0.02); } },
+    { t:'Rakibimin iddiaları tamamen iftiradır.',                 v:-2, b:{}, e:'—',          fx:() => {} } ] },
 ];
 
 function renderMega() {
@@ -2298,16 +2428,25 @@ function renderMega() {
   }).join('');
   return `<div class="tier-head">🏗️ Mega Projeler · yıllara yayılan dev hedefler</div>${html}<div class="tier-head" style="margin-top:10px">📐 Tek seferlik projeler</div>`;
 }
+const LM_OF = { rail:'lm_rail', cityhosp:'lm_hosp', port:'lm_port' };
+function placeLandmark(k, quiet) {
+  const t = LM_OF[k]; if (!t || S.grid.includes(t)) return;
+  const sz = size(), mid = (sz - 1) / 2, empty = activeIdx().filter(i => !S.grid[i]);
+  const conn = empty.filter(i => connected(S, i)), list = conn.length ? conn : empty;
+  if (!list.length) { if (!quiet) toast(`${B[t].i} Anıt için boş arsa yok — bir arsa boşaltınca haritada yerini alacak.`, true); return; }
+  list.sort((a, b) => Math.hypot(a % MAXG - mid, Math.floor(a / MAXG) - mid) - Math.hypot(b % MAXG - mid, Math.floor(b / MAXG) - mid));
+  const i = list[0]; S.grid[i] = t; if (!quiet) { scafAt = { i, until: Date.now() + 1500 }; setTimeout(() => renderMap(), 1550); toast(`${B[t].i} ${B[t].n} haritada yükseldi!`); }
+}
 function tickMega() {
   Object.keys(S.mega).forEach(k => {
     const st = S.mega[k]; if (!st.busy) return;
     st.busy--;
     if (st.busy > 0) return;
     const p = MEGA[k], stg = p.stages[st.st];
-    stg.fx(S); st.st++;
+    stg.fx(S); st.st++; logEv(p.i, `${p.n}: “${stg.n}” tamamlandı`);
     sfx('fanfare'); toast(`${p.i} ${p.n}: “${stg.n}” tamamlandı! ${stg.r}`);
     if (st.st >= 3) {
-      S.megaDone = (S.megaDone || 0) + 1;
+      S.megaDone = (S.megaDone || 0) + 1; placeLandmark(k);
       pressTweet(`🎊 DEV AÇILIŞ | ${S.city} ${p.n} hizmete girdi! Başkan ${S.name}: “Bu şehir artık başka bir şehir.” #${ascii(p.n)}`, 'elec');
       citizenTweet(`${p.i} ${p.n} açıldı, inanamıyorum! 😍 #${ascii(S.city)}`, 'pos');
       moodChange(4);
@@ -2328,7 +2467,7 @@ function perkModal(m) {
     <div class="choices">${pickN.map(p => `<button class="choice" data-perk="${p.id}"><div class="ct">${p.i} ${p.n}</div><div class="cd">${p.d}</div></button>`).join('')}</div>`;
   m.querySelectorAll('[data-perk]').forEach(b => b.addEventListener('click', () => {
     const p = PERKS.find(x => x.id === b.dataset.perk);
-    S.perks = S.perks || []; S.perks.push(p.id); p.fx(S); sfx('ok'); haptic(30);
+    S.perks = S.perks || []; S.perks.push(p.id); p.fx(S); sfx('ok'); haptic(30); logEv(p.i, `Dönem vizyonu: ${p.n}`);
     toast(`${p.i} ${p.n} seçildi!`);
     pressTweet(`📣 Başkan ${S.name} yeni dönemin vizyonunu açıkladı: “${p.n}”. #${ascii(S.city)}`);
     closeModal(); renderAll(); save();
@@ -2356,9 +2495,9 @@ function debateModal(m) {
       <div class="kick">Seçim Münazarası · Soru ${qi + 1}/${qs.length}</div>
       <h3>${q.q}</h3>
       <p style="margin-bottom:12px">Karşında <b>${rival.name}</b> (${rival.party}). Stüdyo ışıkları sende, milyonlar izliyor.</p>
-      <div class="choices">${ans.map((a, j) => `<button class="choice" data-a="${j}"><div class="ct">“${a.t}”</div><div class="cd">Ek etki: ${a.e}</div></button>`).join('')}</div>`;
+      <div class="choices">${ans.map((a, j) => `<button class="choice" data-a="${j}"><div class="ct">“${a.t}”</div><div class="cd">Ek etki: ${a.e}</div><div class="ce" style="margin-top:4px">${blocTags(a.b)}</div></button>`).join('')}</div>`;
     m.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => {
-      const a = ans[+b.dataset.a]; a.fx(S); total += a.v;
+      const a = ans[+b.dataset.a]; a.fx(S); total += a.v; applyBlocs(a.b);
       sfx(a.v > 0 ? 'ok' : 'bad'); haptic(a.v > 0 ? 20 : 80);
       toast(`${a.v > 0 ? '👏 Seyirci alkışladı' : '😬 Stüdyoda uğultu'} · ${a.v >= 0 ? '+' : ''}${a.v} oy`, a.v < 0);
       qi++; m.scrollTop = 0; step();
@@ -2518,7 +2657,7 @@ function renderSide() {
     $('tBar').style.width = p * 100 + '%';
   } else { $('sTierNext').textContent = 'En üst kademe! 👑'; $('tBar').style.width = '100%'; }
   const ttl = currentTitle();
-  $('cityLine').textContent = `${T.icon} ${S.city} ${T.name} · ${ttl ? ttl.n + ' ' : 'Başkan '}${S.name} · ${S.term}. dönem`;
+  $('cityLine').textContent = `${T.icon} ${S.city} ${T.name} · ${ttl ? ttl.n + ' ' : 'Başkan '}${S.name} · ${S.term}. dönem${(S.chal || []).length ? ' · 🔥'.repeat(1) + S.chal.length : ''}`;
 
   setHTML($('factors'), r.F.map(([l, v]) => `<div class="row"><span class="l">${l}</span><span class="${l === 'Temel' ? '' : v >= 0 ? 'pos' : 'neg'}">${l === 'Temel' ? '' : sgn(v)}${v.toFixed(1).replace('.', ',')}</span></div>`).join('') +
     `<div class="row total"><span class="l">Hedef mutluluk</span><span class="${r.target >= 50 ? 'pos' : 'neg'}">%${Math.round(r.target)}</span></div>`);
@@ -2534,7 +2673,9 @@ function renderSide() {
   const pr = (name, sub, v, col, me) => `<div class="poll-row"><div class="pl"><span>${me ? '<b>' : ''}${name}${me ? '</b>' : ''} <span class="mut" style="font-size:12px">${sub}</span></span><b>%${Math.round(v)}</b></div><div class="bar"><i style="width:${v}%;background:${col}"></i></div></div>`;
   setHTML($('poll'), pr(`🏛️ ${S.name}`, 'Kent İttifakı', P.you, P.you >= 50 ? 'var(--ok)' : 'var(--accent)', true) +
     S.rivals.map((rv, i) => pr(`${rv.emoji} ${rv.name}`, rv.party, P.r[i], rv.color)).join('') +
-    `<div class="pane-note">Anket ${dateStr(P.m)} · ±3 hata payı · Oy oranın = mutluluk + vaat puanı; kazanmak için <b>%50</b> gerekir.${S.corruption > 0 ? ` <span class="mid">⚠️ Skandal riski: %${Math.round(Math.min(100, S.corruption * 1.2))}/ay</span>` : ''}</div>`);
+    `<div class="tier-head" style="margin-top:10px">👥 Seçmen grupları · <span class="${blocVote(S) >= 0 ? 'pos' : 'neg'}">${blocVote(S) >= 0 ? '+' : ''}${String(blocVote(S)).replace('.', ',')} oy</span></div>` +
+    BLOC_KEYS.map(k => { const v = Math.round(S.blocs[k] ?? 55); return `<div class="poll-row" title="${BLOCS[k].d}"><div class="pl"><span>${BLOCS[k].i} ${BLOCS[k].n} <span class="mut" style="font-size:11px">%${Math.round(BLOCS[k].w * 100)} seçmen</span></span><b class="${v >= 50 ? 'pos' : v >= 35 ? 'mid' : 'neg'}">%${v}</b></div><div class="bar"><i style="width:${v}%;background:${v >= 50 ? 'var(--ok)' : v >= 35 ? 'var(--warn)' : 'var(--bad)'}"></i></div></div>`; }).join('') +
+    `<div class="pane-note">Anket ${dateStr(P.m)} · ±3 hata payı · Oy oranın = mutluluk + vaat puanı + seçmen grupları; kazanmak için <b>%50</b> gerekir.${S.corruption > 0 ? ` <span class="mid">⚠️ Skandal riski: %${Math.round(Math.min(100, S.corruption * 1.2))}/ay</span>` : ''}</div>`);
 
   if (S.promises) {
     const pb = promiseBonus(r);
@@ -2564,6 +2705,8 @@ function renderSide() {
     <div class="row"><span class="l">💥 Büyüyen kriz</span><span class="neg">${S.stats.crisesFailed}</span></div>
     <div class="row"><span class="l">🤫 Rüşvet kabul / ret</span><span>${S.stats.bribes} / ${S.stats.refused}</span></div>`);
 
+  setHTML($('logList'), (S.log && S.log.length) ? S.log.map(e => `<div class="logi"><span>${e.i}</span><span>${e.t}</span><span class="d">${dateStr(e.m)}</span></div>`).join('')
+    : '<div class="pane-note">Henüz kayda geçen bir olay yok. Kararların, krizler, seçimler ve büyük projeler burada birikir.</div>');
   renderBuild(); renderTeams(); renderManagers(); renderProjects(); renderQuests(); renderAch();
   updateBars(); updateNavBadges();
 }
@@ -2573,6 +2716,66 @@ let toastT;
 function toast(m, err = false) {
   const t = $('toast'); t.textContent = m; t.classList.toggle('err', err); t.classList.add('show');
   clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2800);
+}
+let quietFx = false; // yıl atlarken uçan simge gösterme
+const STORE_URL = 'https://play.google.com/store/apps/details?id=com.yilmazcreative.belediyebaskani';
+function karneCanvas(vote) {
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d'); if (!g) return null;
+  const r = compute(S), T = TIERS[S.tier], ttl = currentTitle();
+  const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#0b1220'); bg.addColorStop(1, '#1e1b4b'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  const F = (w, sz) => `${w} ${sz}px "Segoe UI", Roboto, system-ui, sans-serif`;
+  const txt = (t, x, y, f, col = '#e7ecf5', al = 'left') => { g.font = f; g.fillStyle = col; g.textAlign = al; g.fillText(t, x, y); };
+  const box = (x, y, w, h, col = 'rgba(255,255,255,.06)') => { g.fillStyle = col; g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, 28); else g.rect(x, y, w, h); g.fill(); };
+  txt('BAŞKANLIK KARNESİ', 70, 110, F(800, 34), '#a5b4fc');
+  txt(`${T.icon} ${S.city}`, 70, 200, F(800, 76));
+  txt(`${ttl ? ttl.n + ' ' : 'Başkan '}${S.name} · ${S.term}. dönem · ${fullDate(S)}`, 70, 255, F(500, 32), '#94a3b8');
+  box(70, 300, W - 140, 210, 'rgba(91,140,255,.16)');
+  const big = vote != null ? vote : Math.round(S.happiness);
+  txt(`%${String(big).replace('.', ',')}`, 110, 445, F(900, 128), big >= 50 ? '#4ade80' : '#f87171');
+  txt(vote != null ? (vote >= 50 ? 'oyla yeniden seçildi 🎉' : 'oyda kaldı') : 'halk mutluluğu', 470, 395, F(700, 40));
+  txt(`${T.name} · Harita ${size()}×${size()}`, 470, 450, F(500, 32), '#94a3b8');
+  const st = [['👥 Nüfus', fmt(S.pop)], ['💰 Kasa', fmtMoney(S.money)], ['🌫️ Hava', '%' + Math.round(r.air)], ['📢 Çözülen şikayet', String(S.stats.resolved)], ['🚒 Çözülen kriz', String(S.stats.crisesSolved)], ['🗳️ Kazanılan seçim', String(S.stats.elections.filter(e => e.win).length)]];
+  st.forEach(([k, v], j) => { const x = 70 + (j % 3) * 320, y = 550 + Math.floor(j / 3) * 150; box(x, y, 300, 130); txt(k, x + 24, y + 48, F(600, 26), '#94a3b8'); txt(v, x + 24, y + 102, F(800, 42)); });
+  txt('Seçmen grupları', 70, 900, F(800, 32), '#a5b4fc');
+  BLOC_KEYS.forEach((k, j) => { const v = Math.round(S.blocs[k] ?? 55), y = 935 + j * 62; txt(`${BLOCS[k].i} ${BLOCS[k].n}`, 70, y + 32, F(600, 28)); box(380, y + 6, 560, 30, 'rgba(255,255,255,.08)'); box(380, y + 6, Math.max(30, 560 * v / 100), 30, v >= 50 ? '#22c55e' : v >= 35 ? '#f59e0b' : '#ef4444'); txt('%' + v, W - 70, y + 32, F(700, 28), '#e7ecf5', 'right'); });
+  const ev = (S.log || []).slice(0, 2);
+  ev.forEach((e, j) => txt(`${e.i} ${e.t}`.slice(0, 52), 70, 1220 + j * 42, F(500, 28), '#cbd5e1'));
+  txt('Belediye Başkanı: Şehir Oyunu', 70, H - 40, F(800, 30), '#5b8cff');
+  txt('Google Play', W - 70, H - 40, F(700, 28), '#94a3b8', 'right');
+  return c;
+}
+async function shareKarne(vote, img) {
+  const c = karneCanvas(vote); if (!c) return toast('Karne oluşturulamadı.', true);
+  const url = c.toDataURL('image/png'), b64 = url.split(',')[1];
+  if (img) img.src = url;
+  const text = `${S.city}'nin belediye başkanıyım! ${vote != null ? `Seçimi %${String(vote).replace('.', ',')} oyla ${vote >= 50 ? 'kazandım' : 'kaybettim'}` : `Halkın mutluluğu %${Math.round(S.happiness)}`}. Sen de dene: ${STORE_URL}`;
+  const C = window.Capacitor, Pl = C && C.Plugins;
+  if (Pl && Pl.Share && Pl.Filesystem) {
+    try { const w = await Pl.Filesystem.writeFile({ path:'baskanlik-karnesi.png', data:b64, directory:'CACHE' }); await Pl.Share.share({ title:'Başkanlık Karnesi', text, files:[w.uri], dialogTitle:'Karneni paylaş' }); logEv('📤', 'Başkanlık karnesi paylaşıldı'); return; }
+    catch (e) { if (/cancel/i.test(String(e && (e.message || e)))) return; }
+  }
+  try {
+    const blob = await (await fetch(url)).blob(), file = new File([blob], 'baskanlik-karnesi.png', { type:'image/png' });
+    if (navigator.canShare && navigator.canShare({ files:[file] })) { await navigator.share({ files:[file], text }); logEv('📤', 'Başkanlık karnesi paylaşıldı'); return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = url; a.download = 'baskanlik-karnesi.png'; document.body.appendChild(a); a.click(); a.remove();
+  try { await navigator.clipboard.writeText(text); } catch (e) {}
+  toast('📥 Karne resmi indirildi; paylaşım metni panoya kopyalandı.');
+}
+function karneModal(m) {
+  m.innerHTML = `<div class="kick">📤 Başkanlık Karnesi</div><h3>${S.city} · ${S.term}. dönem</h3>
+    <img id="karneImg" alt="Başkanlık karnesi" style="width:100%;border-radius:14px;margin:8px 0 12px;background:#0b1220;aspect-ratio:4/5">
+    <button class="btn-primary" id="karneShare">📤 Paylaş (WhatsApp, Instagram…)</button>
+    <button class="choice" id="karneClose" style="margin-top:8px;width:100%"><div class="ct">Kapat</div></button>`;
+  const c = karneCanvas(null); if (c) m.querySelector('#karneImg').src = c.toDataURL('image/png');
+  m.querySelector('#karneShare').addEventListener('click', () => shareKarne(null));
+  m.querySelector('#karneClose').addEventListener('click', () => closeModal());
+}
+function floatStat(id, txt, color) {
+  if (quietFx || document.hidden) return; const el = $(id); if (!el) return;
+  const rc = el.getBoundingClientRect(); if (!rc.width || rc.bottom < 0) return;
+  floater(rc.left + rc.width / 2, rc.top + 4, txt, color);
 }
 function floater(x, y, txt, color) {
   const f = document.createElement('div'); f.className = 'floater'; f.textContent = txt;
@@ -2675,6 +2878,9 @@ function introModal(m) {
       <li>🗳️ Her <b>5 yılda bir Seçim Gecesi</b>: mutluluk <b>%50 ve üzeri</b> ise görevde kalırsın.</li>
       <li>🛣️ Tüm yapılar <b>yola bitişik</b> olmalı. 🌦️ Mevsimler gelir, gider ve enerjiyi etkiler.</li>
       <li>📢 Şikayetlere <b>doğru ekibi</b> gönder (👮 🧹 🔧 🤝). 🚨 Krizlere 🚒 acil ekip ya da özel firma yolla.</li>
+      <li>🎯 Haritanın üstündeki <b>görevleri</b> tamamla, 🏆 başarım ve unvan kazan. 📰 Her yıl başında gazete manşeti yılın havasını belirler.</li>
+    </ul>
+    <details class="more-rules" style="margin:-6px 0 12px;font-size:13px"><summary style="cursor:pointer;color:var(--accent)">📘 Tüm kurallar</summary><ul>
       <li>🎖️ Müdür atayarak bonus kazan, 📐 projelerle kalıcı iyileştirmeler yap.</li>
       <li>🤫 Rüşvet teklifleri anlık para getirir ama <b>skandal</b> riski taşır.</li>
       <li>🌾→🏘️→🏙️→🌆 Nüfus ve bütçe büyüdükçe şehir kademe atlar, harita genişler.</li>
@@ -2682,8 +2888,7 @@ function introModal(m) {
       <li>🌫️ Fabrikalar çevrelerini kirletir; konutları uzak kur, araya park koy. Haritadaki <b>Kirlilik</b> düğmesiyle gör.</li>
       <li>💼 Konut, ticaret ve sanayi vergilerini ayrı ayarla. 🎙️ Yılda bir basın toplantısı yapabilirsin.</li>
       <li>⏳ Dikkat: bazı kararların sonuçları <b>yıllar sonra</b> karşına çıkar.</li>
-      <li>🎯 Haritanın üstündeki <b>görevleri</b> tamamla, 🏆 başarım ve unvan kazan. 📰 Her yıl başında gazete manşeti yılın havasını belirler.</li>
-    </ul>
+    </ul></details>
     <p style="font-size:12px;color:var(--muted);margin:-4px 0 14px">Bu oyundaki tüm kişi, kurum, parti ve paylaşımlar kurgusaldır. ⚙️ Ayarlar'dan sesi, titreşimi ve kayıt yedeğini yönetebilirsin.</p>
     <button class="btn-primary" id="startBtn">Göreve Başla</button>`;
   m.querySelector('#startBtn').addEventListener('click', () => {
@@ -2718,6 +2923,9 @@ function migrateSave(d) {
   }
   if (v < 4 && typeof d.t === 'number') d.t = d.t / OLD_MONTH_SEC * MONTH_SEC; // ay süresi 5 → 12 sn
   if (d.land === undefined) d.land = 0;
+  if (!Array.isArray(d.log)) d.log = [];
+  // v1.5: öğretici yeniden sıralandı (konut, şikayet, park, fabrika, yükseltme, kasaba)
+  if (v < 5 && typeof d.tut === 'number' && d.tut > 0 && d.tut < 6) d.tut = [0, 1, 1, 1, 1, 4][d.tut];
   if (v < 2) { d.built = d.built || {}; d.ach = d.ach || {}; d.quests = []; d.headline = null; if (d.tut === undefined) d.tut = (d.m || 0) > 3 ? TUTORIAL.length : 0; }
   d.saveVersion = SAVE_VERSION;
   return d;
@@ -2739,13 +2947,15 @@ function parseSave(raw) {
   const b = freshState();
   const st = { ...b, ...d, taxes:{ ...b.taxes, ...(d.taxes || {}) }, teams:{ ...b.teams, ...(d.teams || {}) }, perm:{ ...b.perm, ...(d.perm || {}) }, stats:{ ...b.stats, ...(d.stats || {}) }, timers:{ ...b.timers, ...(d.timers || {}) } };
   if (!Array.isArray(st.rivals) || st.rivals.length < 2) st.rivals = genRivals();
-  ['complaints', 'crises', 'feed', 'history', 'delayed', 'usedDecisions', 'quests'].forEach(k => { if (!Array.isArray(st[k])) st[k] = []; });
+  ['complaints', 'crises', 'feed', 'history', 'delayed', 'usedDecisions', 'quests', 'log'].forEach(k => { if (!Array.isArray(st[k])) st[k] = []; });
   if (d.tut === undefined) st.tut = (d.m || 0) > 3 ? TUTORIAL.length : 0;
   st.built = { ...(d.built || {}) }; st.ach = { ...(d.ach || {}) };
   return st;
 }
 let loadNote = '';
-function load() {
+function syncMeta() { const w = (S.stats.elections || []).filter(e => e.win).length; if (w > (metaGet().wins || 0)) metaSet({ wins:w }); }
+function load() { const ok = load0(); try { syncMeta(); Object.keys(S.mega || {}).forEach(k => { if (S.mega[k].st >= 3) placeLandmark(k, true); }); } catch (e) {} return ok; }
+function load0() {
   let raw = null;
   try { raw = localStorage.getItem(SAVE_KEY); } catch (e) { return false; }
   if (!raw) return false;
@@ -2760,7 +2970,29 @@ function load() {
     return false;
   }
 }
-function newGame(skip) {
+const META_KEY = 'belediye_baskani_meta';
+const metaGet = () => { try { return JSON.parse(localStorage.getItem(META_KEY)) || {}; } catch (e) { return {}; } };
+const metaSet = o => { try { localStorage.setItem(META_KEY, JSON.stringify({ ...metaGet(), ...o })); } catch (e) {} };
+const CHALLENGES = {
+  kemer: { i:'✂️', n:'Kemer Sıkma',      d:'Başlangıç kasası ₺3.500, kuruluş desteği yarıya iner.' },
+  kriz:  { i:'🌪️', n:'Kriz Bölgesi',     d:'Krizler %40 daha sık gelir.' },
+  talep: { i:'📣', n:'Talepkâr Halk',    d:'Halkın beklentisi baştan yüksek: mutluluk −6.' },
+};
+const hasChal = k => (S.chal || []).includes(k);
+function challengeModal(m) {
+  const sel = new Set();
+  const draw = () => {
+    m.innerHTML = `<div class="m-ic">🔥</div><div class="kick gold">Zorlu Dönem · ${metaGet().wins || 0} seçim zaferin var</div>
+      <h3>Yeni göreve nasıl başlayalım?</h3>
+      <p style="margin-bottom:10px">İstersen zorlukları seç. Her zorluk seçim zaferinde <b>+%25 zafer bütçesi</b> kazandırır ve en az biriyle kazanırsan <b>🔥 Zorlu Başkan</b> başarımı açılır.</p>
+      <div class="choices">${Object.keys(CHALLENGES).map(k => `<button class="choice ${sel.has(k) ? 'active' : ''}" data-ch="${k}" style="${sel.has(k) ? 'border-color:var(--warn);background:rgba(245,158,11,.12)' : ''}"><div class="ct">${sel.has(k) ? '☑' : '☐'} ${CHALLENGES[k].i} ${CHALLENGES[k].n}</div><div class="cd">${CHALLENGES[k].d}</div></button>`).join('')}</div>
+      <button class="btn-primary" id="chGo" style="margin-top:10px">${sel.size ? `🔥 ${sel.size} zorlukla başla` : '🏛️ Normal başla'}</button>`;
+    m.querySelectorAll('[data-ch]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.ch; sel.has(k) ? sel.delete(k) : sel.add(k); draw(); }));
+    m.querySelector('#chGo').addEventListener('click', () => newGame(true, [...sel]));
+  };
+  draw();
+}
+function newGame(skip, chal = []) {
   if (!skip) {
     if (busy()) return;
     queueModal(m => {
@@ -2768,13 +3000,15 @@ function newGame(skip) {
         <p>Mevcut şehrin ve tüm ilerlemen silinecek. Bu işlem geri alınamaz.</p>
         <div class="choices"><button class="choice" id="yesNew"><div class="ct">Evet, yeni göreve başla</div></button>
         <button class="choice" id="noNew"><div class="ct">Vazgeç</div></button></div>`;
-      m.querySelector('#yesNew').addEventListener('click', () => { closeModal(); newGame(true); });
+      m.querySelector('#yesNew').addEventListener('click', () => { if (metaGet().wins) challengeModal(m); else { closeModal(); newGame(true); } });
       m.querySelector('#noNew').addEventListener('click', () => closeModal());
     });
     return;
   }
   const keep = { name:S.name, city:S.city };
   S = freshState(); Object.assign(S, keep);
+  S.chal = chal.filter(k => CHALLENGES[k]); if (hasChal('kemer')) S.money = 3500;
+  if (S.chal.length) S.log = [{ m:0, i:'🔥', t:'Zorlu dönem: ' + S.chal.map(k => CHALLENGES[k].n).join(', ') }];
   try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
   modalQ.length = 0; modalOpen = false; $('overlay').classList.remove('show');
   tool = null; setSpeed(1);
@@ -2790,7 +3024,9 @@ function skipYear() {
   const target = (Math.floor(S.m / 12) + 1) * 12 * MONTH_SEC;
   const before = { e:S.stats.expired + S.stats.crisesFailed, m:S.money };
   let g = 0;
+  quietFx = true;
   while (S.t < target && !busy() && !S.over && g++ < 20000) tick(0.25);
+  quietFx = false;
   renderAll();
   if (!busy() && !S.over) toast(`⏭ ${START_YEAR + S.m / 12} yılına atlandı · Bütçe ${sgn(S.money - before.m)}${fmtMoney(S.money - before.m)} · ${S.stats.expired + S.stats.crisesFailed - before.e} sorun çözülemedi`);
   save();
@@ -2803,6 +3039,7 @@ document.querySelectorAll('#speed button').forEach(b => b.addEventListener('clic
 $('skipBtn').addEventListener('click', skipYear);
 $('resetBtn').addEventListener('click', () => newGame(false));
 $('helpBtn').addEventListener('click', () => { if (!busy()) queueModal(introModal); });
+$('karneBtn').addEventListener('click', () => { if (!busy()) queueModal(karneModal); });
 $('fbBtn').addEventListener('click', () => { if (!busy()) queueModal(m => feedbackModal(m)); });
 $('setBtn').addEventListener('click', () => { if (!busy()) queueModal(settingsModal); });
 document.addEventListener('pointerdown', () => { if (SET.sound) audio(); }, { once:true });
@@ -2825,7 +3062,7 @@ $('pane-mgr').addEventListener('click', e => {
   if (h && !h.disabled) {
     const k = h.dataset.mgr, m = MANAGERS[k];
     if (S.money < m.hire) return;
-    S.money -= m.hire; S.managers[k] = true;
+    S.money -= m.hire; S.managers[k] = true; logEv(m.i, `Atama: ${m.n}`);
     toast(`${m.i} ${m.n} göreve atandı!`);
     pressTweet(`📌 Atama: ${S.city} Belediyesi'ne yeni ${m.n} atandı. #Belediye`);
     renderAll();
@@ -2837,7 +3074,7 @@ $('pane-proj').addEventListener('click', e => {
   if (mb && !mb.disabled) {
     const k = mb.dataset.mega, p = MEGA[k], st = S.mega[k] || (S.mega[k] = { st:0, busy:0 }), cur = p.stages[st.st];
     if (!cur || st.busy || S.money < cur.cost) return;
-    S.money -= cur.cost; st.busy = cur.mo; sfx('build'); haptic(20);
+    S.money -= cur.cost; st.busy = cur.mo; sfx('build'); haptic(20); logEv(p.i, `${p.n}: “${cur.n}” başladı`);
     toast(`${p.i} ${p.n}: “${cur.n}” başladı (${cur.mo} ay).`);
     pressTweet(`🏗️ ${S.city}'de ${p.n} projesinin ${st.st + 1}. aşaması başladı: ${cur.n}. #${ascii(p.n)}`);
     renderAll(); return;
@@ -2845,7 +3082,7 @@ $('pane-proj').addEventListener('click', e => {
   const b = e.target.closest('[data-proj]'); if (!b || b.disabled) return;
   const k = b.dataset.proj, p = PROJECTS[k];
   if (S.money < p.cost || S.projects[k]) return;
-  S.money -= p.cost; S.projects[k] = true; p.fx(S);
+  S.money -= p.cost; S.projects[k] = true; p.fx(S); logEv(p.i, `Proje tamamlandı: ${p.n}`);
   toast(`${p.i} ${p.n} tamamlandı!`);
   pressTweet(`🎊 ${S.city}'de ${p.n} projesi tamamlandı! Başkan ${S.name} açılışı yaptı. #${ascii(p.n)}`);
   citizenTweet(`${p.i} ${p.n} harika olmuş! Vergilerimiz nihayet işe yarıyor 👏`, 'pos');
