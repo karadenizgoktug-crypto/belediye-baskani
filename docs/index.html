@@ -309,6 +309,7 @@
   .tile.empty.pg{box-shadow:inset 0 0 0 2px rgba(52,211,153,.85);background:rgba(52,211,153,.14)}
   .tile.empty.pn{opacity:.4}
   .tile.empty.pb{box-shadow:inset 0 0 0 2px rgba(248,113,113,.8);background:rgba(248,113,113,.12)}
+  #mnav .nudge,.tile.tut-up{animation:nudge 1.4s ease-in-out infinite;border-radius:12px}
   .tool.nudge{animation:nudge 1.4s ease-in-out infinite;border-color:var(--pur)}
   @keyframes nudge{0%,100%{box-shadow:0 0 0 0 rgba(168,85,247,.0)}50%{box-shadow:0 0 0 4px rgba(168,85,247,.45)}}
   .logl{display:flex;flex-direction:column;gap:6px;max-height:320px;overflow:auto}
@@ -1881,7 +1882,7 @@ function electionModal(m) {
 
 
 /* ---------- Görüş Bildir (çevrimdışı: e-posta uygulaması + pano yedeği) ---------- */
-const APP_VERSION = '1.5.0';
+const APP_VERSION = '1.5.1';
 const FB_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzSp48OoijDwrSziwv064A3PGQTtXBssm6Ceg6rphHM2D6lQk8ZLk5QRAxEZ09OgSdg/exec'; // geliştiricinin Google Apps Script görüş servisi (gelen görüşü sahibine e-postalar)
 const FB_QKEY = 'belediye_baskani_fb_kuyruk';
 const fbReady = () => /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(FB_ENDPOINT);
@@ -1973,7 +1974,7 @@ function fbAskModal(m) {
     <p style="margin-bottom:10px">İlk seçimini tamamladın! Görüşün bir sonraki sürümü şekillendirecek.</p>
     <div class="fb-stars big" id="askStars">${[1, 2, 3, 4, 5].map(n => `<button data-n="${n}" aria-label="${n} yıldız">★</button>`).join('')}</div>
     <button class="choice" id="askLater" style="margin-top:12px;width:100%"><div class="ct">Şimdi değil</div><div class="cd">Üst bardaki 💬 düğmesinden istediğin zaman yazabilirsin.</div></button>`;
-  m.querySelectorAll('#askStars button').forEach(b => b.addEventListener('click', () => feedbackModal(m, +b.dataset.n)));
+  m.querySelectorAll('#askStars button').forEach(b => b.addEventListener('click', () => (+b.dataset.n >= 4 && !S.rated ? rateModal(m, +b.dataset.n) : feedbackModal(m, +b.dataset.n))));
   m.querySelector('#askLater').addEventListener('click', () => closeModal());
 }
 function gameOver(title, icon, text, direct) {
@@ -2173,7 +2174,8 @@ function landModal(m) {
   m.querySelector('#landNo').addEventListener('click', () => closeModal());
 }
 
-function renderMap(popIndex = -1) {
+function renderMap(...a) { renderMap0(...a); try { tutNudge(); } catch (e) {} }
+function renderMap0(popIndex = -1) {
   const r = compute(S);
   const season = seasonOf(S.m);
   mapEl.className = 'map s-' + season + (tool && tool !== 'demolish' ? ' mode-build' : '') + (tool === 'demolish' ? ' mode-demolish' : '') + (pollView ? ' pollview' : '');
@@ -2325,7 +2327,8 @@ function renderBuild() {
     if (b.landmark) return;
     if (b.tier !== lastTier) { lastTier = b.tier; html += `<div class="tier-head">${TIERS[b.tier].icon} ${TIERS[b.tier].name}</div>`; }
     const locked = b.tier > S.tier, cost = costOf(k), disc = cost < b.cost;
-    const nudge = S.tut === 0 && k === 'house' && tool !== 'house' ? 'nudge' : '';
+    const TUT_TOOL = { 0:'house', 2:'park', 3:'factory' };
+    const nudge = TUT_TOOL[S.tut] === k && tool !== k ? 'nudge' : '';
     html += `<button class="tool ${nudge} ${locked ? 'locked' : ''} ${!locked && S.money < cost ? 'poor' : ''} ${tool === k ? 'active' : ''}" data-tool="${k}">
       <div class="ti" style="background:${b.c}">${locked ? '🔒' : (k === 'road' ? b.i : `<span class="art">${ART[k]}</span>`)}</div>
       <div style="min-width:0"><div class="tn"><span>${b.n}</span><span class="price">${disc ? `<s>${fmtMoney(b.cost)}</s>` : ''}${fmtMoney(cost)}</span></div>
@@ -2625,6 +2628,7 @@ function renderPulse() {
 
 /* ---------- Üst bar & bilgi panelleri ---------- */
 function renderSide() {
+  try { tutNudge(); } catch (e) {}
   const r = compute(S);
   $('sMoney').textContent = fmtMoney(S.money); $('sMoney').className = 'v' + (S.money < 0 ? ' neg' : '');
   $('sNet').textContent = `${sgn(r.net)}${fmtMoney(r.net)} / ay`; $('sNet').className = 'sub ' + (r.net >= 0 ? 'pos' : 'neg');
@@ -2710,7 +2714,13 @@ function renderSide() {
   renderBuild(); renderTeams(); renderManagers(); renderProjects(); renderQuests(); renderAch();
   updateBars(); updateNavBadges();
 }
-function renderAll() { renderMap(); syncComplaints(); syncCrises(); renderSide(); renderChart(); }
+function renderAll() { renderMap(); syncComplaints(); syncCrises(); renderSide(); renderChart(); tutNudge(); }
+function tutNudge() {
+  const ev = document.querySelector('#mnav [data-mt=events]'); if (ev) ev.classList.toggle('nudge', S.tut === 1 && S.complaints.length > 0);
+  const bd = document.querySelector('#mnav [data-mt=build]'); if (bd) bd.classList.toggle('nudge', [0, 2, 3].includes(S.tut) && !tool);
+  document.querySelectorAll('#map .tile.tut-up').forEach(e => e.classList.remove('tut-up'));
+  if (S.tut === 4) { const i = S.grid.findIndex((t, j) => t && B[t].res && activeIdx().includes(j) && lvlOf(S, j).lv < 2); const el = i >= 0 && tileEl(i); if (el) el.classList.add('tut-up'); }
+}
 
 let toastT;
 function toast(m, err = false) {
@@ -2763,6 +2773,45 @@ async function shareKarne(vote, img) {
   try { await navigator.clipboard.writeText(text); } catch (e) {}
   toast('📥 Karne resmi indirildi; paylaşım metni panoya kopyalandı.');
 }
+const isNative = () => !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+const APP_ID = 'com.yilmazcreative.belediyebaskani';
+function openStore() {
+  S.rated = true; save();
+  if (isNative()) location.href = 'market://details?id=' + APP_ID;
+  else window.open(STORE_URL, '_blank', 'noopener');
+}
+async function shareApp() {
+  const text = `Belediye Başkanı: Şehir Oyunu'nu oynuyorum: şehrini kur, krizleri yönet, seçimi kazan! Sen de dene: ${STORE_URL}`;
+  const Pl = window.Capacitor && window.Capacitor.Plugins;
+  try {
+    if (Pl && Pl.Share) { await Pl.Share.share({ title:'Belediye Başkanı: Şehir Oyunu', text, dialogTitle:'Oyunu arkadaşlarına öner' }); S.shared = (S.shared || 0) + 1; return; }
+    if (navigator.share) { await navigator.share({ title:'Belediye Başkanı: Şehir Oyunu', text }); S.shared = (S.shared || 0) + 1; return; }
+  } catch (e) { if (/cancel|abort/i.test(String(e && (e.name || e.message || e)))) return; }
+  try { await navigator.clipboard.writeText(text); toast('📋 Paylaşım metni kopyalandı, arkadaşına yapıştırabilirsin.'); }
+  catch (e) { toast('Paylaşım bu cihazda desteklenmiyor.', true); }
+}
+function rateModal(m, stars) {
+  m.innerHTML = `<div class="m-ic">⭐</div><div class="kick gold">Çok teşekkürler!</div><h3>Google Play'de de puan verir misin?</h3>
+    <p style="margin-bottom:12px">${stars ? `${stars} yıldız verdin. ` : ''}Play Store'daki puanın, oyunun daha çok kişiye ulaşmasını sağlar. Yalnızca birkaç saniye sürer.</p>
+    <button class="btn-primary" id="rtGo">⭐ Play Store'da puan ver</button>
+    <button class="choice" id="rtFb" style="margin-top:8px;width:100%"><div class="ct">💬 Önce görüşümü yazayım</div></button>
+    <button class="choice" id="rtNo" style="margin-top:8px;width:100%"><div class="ct">Daha sonra</div></button>`;
+  m.querySelector('#rtGo').addEventListener('click', () => { closeModal(); openStore(); });
+  m.querySelector('#rtFb').addEventListener('click', () => feedbackModal(m, stars));
+  m.querySelector('#rtNo').addEventListener('click', () => closeModal());
+}
+// Android geri tuşu ana ekranda: çıkış onayı
+window.bbExitPrompt = function (onExit) {
+  if (busy()) return;
+  queueModal(m => {
+    m.innerHTML = `<div class="m-ic">🚪</div><div class="kick">Makamdan ayrılıyor musun?</div><h3>Oyundan çıkılsın mı?</h3>
+      <p style="margin-bottom:12px">İlerlemen kaydedildi; döndüğünde ${S.city} seni bekliyor olacak.</p>
+      <button class="btn-primary" id="exitNo">🏛️ Oyuna dön</button>
+      <button class="choice" id="exitYes" style="margin-top:8px;width:100%"><div class="ct">🚪 Çık</div></button>`;
+    m.querySelector('#exitNo').addEventListener('click', () => closeModal());
+    m.querySelector('#exitYes').addEventListener('click', () => { save(); closeModal(); onExit && onExit(); });
+  });
+};
 function karneModal(m) {
   m.innerHTML = `<div class="kick">📤 Başkanlık Karnesi</div><h3>${S.city} · ${S.term}. dönem</h3>
     <img id="karneImg" alt="Başkanlık karnesi" style="width:100%;border-radius:14px;margin:8px 0 12px;background:#0b1220;aspect-ratio:4/5">
@@ -2838,11 +2887,15 @@ function settingsModal(m) {
     <div class="field"><label>📥 Kaydı içe aktar: daha önce kopyaladığın kodu buraya yapıştır</label>
       <textarea id="imCode" rows="3" placeholder="Kayıt kodunu yapıştır…" style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px;color:var(--text);font-size:16px;resize:none;width:100%"></textarea>
       <button class="mini" id="imBtn" style="margin-top:6px">Kaydı yükle</button></div>
-    <div class="choices" style="margin:6px 0 6px"><button class="choice" id="setFb"><div class="ct">💬 Görüş ve öneri gönder</div><div class="cd">Hata, istek ya da beğendiğin bir şey: doğrudan geliştiriciye ulaşır.</div></button></div>
+    <div class="choices" style="margin:6px 0 6px"><button class="choice" id="setFb"><div class="ct">💬 Görüş ve öneri gönder</div><div class="cd">Hata, istek ya da beğendiğin bir şey: doğrudan geliştiriciye ulaşır.</div></button>
+      <button class="choice" id="setRate"><div class="ct">⭐ Oyunu değerlendir</div><div class="cd">Google Play'de puan ver ve yorum yaz.</div></button>
+      <button class="choice" id="setShare"><div class="ct">📲 Oyunu arkadaşlarına öner</div><div class="cd">WhatsApp, Instagram ya da istediğin uygulamayla paylaş.</div></button></div>
     <div class="choices" style="margin:6px 0 14px"><button class="choice" id="newBtn"><div class="ct">↺ Yeni oyuna başla</div></button></div>
     <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px">Bu oyundaki tüm kişi, kurum, parti, haber ve sosyal medya paylaşımları tamamen kurgusaldır; gerçek kişi ve kuruluşlarla ilgisi yoktur. Oyun hiçbir kişisel veri toplamaz; görüş bildirdiğinde yalnızca yazdığın mesaj ve oyun durumu (sürüm, kademe, cihaz türü) geliştiriciye iletilir. · Sürüm ${APP_VERSION} · Yılmaz Creative</p>
     <button class="btn-primary" id="setClose">Kapat</button>`;
   m.querySelector('#setFb').addEventListener('click', () => feedbackModal(m));
+  m.querySelector('#setRate').addEventListener('click', () => { closeModal(); openStore(); });
+  m.querySelector('#setShare').addEventListener('click', () => shareApp());
   m.querySelector('#tSound').addEventListener('click', () => { SET.sound = !SET.sound; saveSet(); if (SET.sound) sfx('ok'); settingsModal(m); });
   m.querySelector('#tVib').addEventListener('click', () => { SET.vibrate = !SET.vibrate; saveSet(); haptic(40); settingsModal(m); });
   m.querySelector('#cpBtn').addEventListener('click', async () => {
