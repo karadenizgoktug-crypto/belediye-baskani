@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [ main ]
-    paths: [ 'proje.zip' ]
+    paths: [ 'proje.zip', 'www/**', 'android/**', 'package.json', 'capacitor.config.json' ]
 
 permissions:
   contents: write
@@ -44,20 +44,41 @@ jobs:
           npm ci
           npx cap sync android
 
+      # İmza anahtarı depo ayarlarında gizli değer olarak varsa paket imzalı çıkar:
+      # Settings → Secrets and variables → Actions → KEYSTORE_BASE64 ve KEYSTORE_PASSWORD
+      - name: İmza anahtarını hazırla (varsa)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+            echo "KEYSTORE_PATH=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
+            echo "IMZA=imzali" >> "$GITHUB_ENV"
+            echo "İmza anahtarı bulundu: paket imzalı derlenecek."
+          else
+            echo "IMZA=imzasiz" >> "$GITHUB_ENV"
+            echo "::warning::KEYSTORE_BASE64 gizli değeri yok; paket imzasız derlenecek."
+          fi
+
       - name: Google Play paketi (.aab) derle
         working-directory: android
         env:
           VERSION_CODE: ${{ github.run_number }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           chmod +x gradlew
           ./gradlew bundleRelease --no-daemon
+          rm -f "$RUNNER_TEMP/upload.jks"
 
-      - name: İmzasız paketi Release olarak yayınla
+      - name: Paketi Release olarak yayınla
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp android/app/build/outputs/bundle/release/app-release.aab belediye-baskani-imzasiz-${{ github.run_number }}.aab
-          gh release create "derleme-${{ github.run_number }}" belediye-baskani-imzasiz-${{ github.run_number }}.aab \
+          F=belediye-baskani-$IMZA-${{ github.run_number }}.aab
+          cp android/app/build/outputs/bundle/release/app-release.aab "$F"
+          gh release create "derleme-${{ github.run_number }}" "$F" \
             --title "Derleme ${{ github.run_number }}" \
-            --notes "İmzasız Android paketi (versionCode ${{ github.run_number }}). Play'e yüklemeden önce yükleme anahtarıyla imzalanır." \
+            --notes "Android paketi ($IMZA, versionCode ${{ github.run_number }}). İmzalı paket doğrudan Google Play'e yüklenebilir; imzasız paket önce yükleme anahtarıyla imzalanmalı." \
             --repo "${{ github.repository }}"

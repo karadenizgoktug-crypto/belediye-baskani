@@ -628,9 +628,60 @@
   .rec-row div{padding:8px;border-radius:12px;background:var(--card);border:1px solid var(--border);text-align:center;font-size:12px;color:var(--muted)}
   .rec-row div b{display:block;font-size:15px;color:var(--text)}
   .quest.scen{border-color:rgba(14,165,233,.55);background:linear-gradient(135deg,rgba(14,165,233,.14),transparent 70%),var(--card)}
+
+  /* v1.8: açılış ekranı, giriş serisi, haftalık görev */
+  #splash{position:fixed;inset:0;z-index:1000;background:#11141c;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .6s}
+  #splash.out{opacity:0;pointer-events:none}
+  #splash .sp-logo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity .7s}
+  #splash .sp-logo::before{content:"";position:absolute;width:70vmin;height:70vmin;border-radius:50%;background:radial-gradient(circle,rgba(251,191,36,.22),transparent 65%);animation:spGlow 2.4s ease-in-out infinite}
+  #splash .sp-logo img{position:relative;width:min(48vmin,260px);height:auto;opacity:0;transform:scale(.9);animation:spIn 1s .15s ease-out forwards}
+  @keyframes spIn{to{opacity:1;transform:scale(1)}}
+  @keyframes spGlow{50%{transform:scale(1.08);opacity:.8}}
+  #splash .sp-title{position:absolute;inset:0;opacity:0;transition:opacity .8s;background:#1b1446 url(acilis/baslik-dikey.webp) center/cover no-repeat}
+  @media (min-aspect-ratio:1/1){#splash .sp-title{background-image:url(acilis/baslik-yatay.webp)}}
+  #splash.t2 .sp-logo{opacity:0}
+  #splash.t2 .sp-title{opacity:1}
+  #splash .sp-go{position:absolute;left:50%;bottom:calc(16vh + env(safe-area-inset-bottom));transform:translateX(-50%);padding:14px 34px;border-radius:99px;border:0;font:900 18px/1 inherit;font-family:inherit;
+    background:#fbbf24;color:#1f1b4d;box-shadow:0 8px 28px rgba(251,191,36,.45);animation:spPulse 1.6s ease-in-out infinite;cursor:pointer}
+  @keyframes spPulse{50%{transform:translateX(-50%) scale(1.06)}}
+  #splash .sp-mute{position:absolute;right:calc(14px + env(safe-area-inset-right));top:calc(14px + env(safe-area-inset-top));width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.35);color:#fff;font-size:20px;cursor:pointer}
+  .streak{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0 14px}
+  .streak div{border-radius:12px;padding:8px 2px;text-align:center;background:var(--card);border:1px solid var(--border);font-size:11px;line-height:1.3}
+  .streak div b{display:block;font-size:18px}
+  .streak div.got{opacity:.55}
+  .streak div.now{border-color:#facc15;background:linear-gradient(135deg,rgba(250,204,21,.2),transparent),var(--card);box-shadow:0 0 0 2px rgba(250,204,21,.35)}
+  .quest.weekly{border-color:rgba(167,139,250,.6);background:linear-gradient(135deg,rgba(167,139,250,.16),transparent 70%),var(--card)}
+  .quest.weekly.done{border-color:rgba(52,211,153,.5)}
 </style>
 </head>
 <body data-mtab="map">
+<div id="splash" aria-label="Yılmaz Creative">
+  <div class="sp-logo"><img src="acilis/yilmaz-creative.webp" alt="Yılmaz Creative"></div>
+  <div class="sp-title" role="img" aria-label="Belediye Başkanı: Şehir Oyunu"></div>
+  <button class="sp-mute" id="spMute" aria-label="Müziği aç/kapat">🔊</button>
+  <button class="sp-go" id="spGo" style="display:none">▶ Göreve Başla</button>
+</div>
+<script>
+// v1.8 açılış: Yılmaz Creative logosu → oyun başlığı + giriş müziği
+(function () {
+  window.bbSplash = true;
+  var sp = document.getElementById('splash'), go = document.getElementById('spGo'), mute = document.getElementById('spMute');
+  var soundOn = true; try { var st = JSON.parse(localStorage.getItem('belediye_baskani_ayarlar') || '{}'); if (st.sound === false) soundOn = false; } catch (e) {}
+  var au = null; try { au = new Audio('acilis/giris-muzigi.mp3'); au.volume = 0.7; au.preload = 'auto'; } catch (e) {}
+  var playing = false;
+  function play() { if (!au || !soundOn || playing) return; var p = au.play(); playing = true; if (p && p.catch) p.catch(function () { playing = false; }); }
+  function setMute() { mute.textContent = soundOn ? '🔊' : '🔇'; }
+  setMute();
+  mute.addEventListener('click', function (e) { e.stopPropagation(); soundOn = !soundOn; setMute(); if (!soundOn && au) { au.pause(); playing = false; } else play(); });
+  window.bbMusicFade = function () { if (!au || au.paused) return; var v = au.volume, t = setInterval(function () { v -= 0.05; if (v <= 0) { au.pause(); clearInterval(t); } else au.volume = v; }, 120); };
+  play();
+  var stage = 1;
+  function toTitle() { if (stage !== 1) return; stage = 2; sp.classList.add('t2'); play(); setTimeout(function () { go.style.display = 'block'; }, 500); }
+  function finish() { if (stage === 3) return; stage = 3; play(); sp.classList.add('out'); window.bbSplash = false; setTimeout(function () { sp.remove(); }, 700); setTimeout(function () { window.bbMusicFade && window.bbMusicFade(); }, 9000); }
+  setTimeout(toTitle, 2200);
+  sp.addEventListener('click', function () { if (stage === 1) toTitle(); else finish(); });
+})();
+</script>
 
 <header>
   <div class="hdr-top">
@@ -1649,6 +1700,7 @@ const ACH = [
   { id:'yukselt', i:'⬆️', n:'Kentsel Dönüşüm',   d:'5 binayı yükselt',                       b:'İnşaat maliyetleri -%3',          ok:s => (s.upgrades || 0) >= 5, fx:s => s.perm.buildDisc = (s.perm.buildDisc || 0) + 0.03 },
   { id:'cozucu',  i:'📢', n:'Sorun Çözücü',      d:'20 vatandaş şikayeti çöz',               b:'Ekip maaşları -%10',              ok:s => s.stats.resolved >= 20, fx:s => s.perm.salary = (s.perm.salary || 1) * 0.9 },
   { id:'senarist',i:'🎬', n:'Senaryo Ustası',    d:'Tüm senaryoları tamamla',                 b:'Anında +₺8.000',                  ok:() => false, fx:s => s.money += 8000 },
+  { id:'haftalik',i:'🏅', n:'Haftanın Başkanı',  d:'4 haftalık görevi tamamla',                b:'Seçimlerde +2 oy',                ok:() => false, fx:s => s.perm.vote = (s.perm.vote || 0) + 2 },
   { id:'sadik',   i:'📅', n:'Sadık Başkan',      d:'7 günün görevini tamamla',                b:'Anında +₺4.000',                  ok:() => false, fx:s => s.money += 4000 },
   { id:'hikaye',  i:'📖', n:'Şehrin Hikâyecisi', d:'Tüm vatandaş hikâyelerini tamamla',       b:'Kalıcı mutluluk +2',              ok:() => false, fx:s => s.perm.happy += 2 },
   { id:'zorlu',   i:'🔥', n:'Zorlu Başkan',      d:'En az bir zorlukla seçim kazan',          b:'Anında +₺5.000',                  ok:() => false, fx:s => s.money += 5000 },
@@ -1685,7 +1737,7 @@ const currentTitle = () => TITLES.find(t => S.ach['t_' + t.id]);
 
 function checkProgress() {
   if (S.over || busy()) return;
-  try { dailyCheck(); } catch (e) {}
+  try { dailyCheck(); weeklyCheck(); notifAskCheck(); } catch (e) {}
   const r = compute(S);
   // Öğretici
   if (S.tut < TUTORIAL.length) {
@@ -1728,7 +1780,7 @@ function renderQuests() {
   const ebv = earlyBoost(S);
   if (ebv > 0) html += `<div class="quest hl good"><div class="qh"><span>🎁 Kuruluş desteği: gelirler +%${Math.round(60 * ebv)}</span><span class="mut">${36 - S.m} ay</span></div><div class="qd">Belediyenin ilk yıllarında devlet desteği var; zamanla azalır.</div></div>`;
   if (S.headline && S.headline.until > S.m) { const h = HEADLINES[S.headline.id]; html += `<div class="quest hl ${h.good ? 'good' : 'badh'}"><div class="qh"><span>📰 ${h.t}</span><span class="mut">${S.headline.until - S.m} ay</span></div><div class="qd">${h.d}</div></div>`; }
-  html = scenHTML() + dailyHTML() + storyHTML() + html;
+  html = scenHTML() + dailyHTML() + weeklyHTML() + storyHTML() + html;
   { const cnt = (html.match(/class="quest/g) || []).length; if (cnt > 1) html += `<button class="qmore" id="qMore">${questsOpen ? '▴ Daralt' : `▾ ${cnt - 1} görev ve bildirim daha`}</button>`; $('quests').classList.toggle('fold', !questsOpen); }
   setHTML($('quests'), html);
 }
@@ -2017,7 +2069,9 @@ function electionModal(m) {
         queueModal(perkModal);
         queueModal(promiseModal);
         if (!S.fbAsked) queueModal(fbAskModal);
+        else rateNudge('win');
         closeModal(); renderAll(); save();
+        setTimeout(() => askReview('win'), 1200);
       } else {
         pressTweet(`🗳️ SEÇİM SONUÇLARI | ${S.rivals[0].name} kazandı, ${S.name} dönemi sona erdi. #Seçim${year}`, 'elec');
         modalQ.length = 0;
@@ -2029,7 +2083,7 @@ function electionModal(m) {
 
 
 /* ---------- Görüş Bildir (çevrimdışı: e-posta uygulaması + pano yedeği) ---------- */
-const APP_VERSION = '1.7.0';
+const APP_VERSION = '1.8.0';
 const FB_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzSp48OoijDwrSziwv064A3PGQTtXBssm6Ceg6rphHM2D6lQk8ZLk5QRAxEZ09OgSdg/exec'; // geliştiricinin Google Apps Script görüş servisi (gelen görüşü sahibine e-postalar)
 const FB_QKEY = 'belediye_baskani_fb_kuyruk';
 const fbReady = () => /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(FB_ENDPOINT);
@@ -2121,7 +2175,7 @@ function fbAskModal(m) {
     <p style="margin-bottom:10px">İlk seçimini tamamladın! Görüşün bir sonraki sürümü şekillendirecek.</p>
     <div class="fb-stars big" id="askStars">${[1, 2, 3, 4, 5].map(n => `<button data-n="${n}" aria-label="${n} yıldız">★</button>`).join('')}</div>
     <button class="choice" id="askLater" style="margin-top:12px;width:100%"><div class="ct">Şimdi değil</div><div class="cd">Üst bardaki 💬 düğmesinden istediğin zaman yazabilirsin.</div></button>`;
-  m.querySelectorAll('#askStars button').forEach(b => b.addEventListener('click', () => (+b.dataset.n >= 4 && !S.rated ? rateModal(m, +b.dataset.n) : feedbackModal(m, +b.dataset.n))));
+  m.querySelectorAll('#askStars button').forEach(b => b.addEventListener('click', () => (+b.dataset.n >= 4 && !S.rated && !isNative() ? rateModal(m, +b.dataset.n) : feedbackModal(m, +b.dataset.n))));
   m.querySelector('#askLater').addEventListener('click', () => closeModal());
 }
 function gameOver(title, icon, text, direct) {
@@ -3125,6 +3179,135 @@ function dailyHTML() {
   return d.done ? `<div class="quest daily done"><div class="qh"><span>📅 Günün görevi tamam ✅</span><span class="mut">Yarın yenisi</span></div></div>`
     : `<div class="quest daily"><div class="qh"><span>📅 Günün görevi: ${def.i} ${def.t}</span><span class="pos">+${fmtMoney(dailyReward())}</span></div><div class="bar"><i style="width:${p * 100}%;background:#facc15"></i></div></div>`;
 }
+
+/* ===================== v1.8: giriş serisi, haftalık görev, puan, hatırlatmalar ===================== */
+const NPl = () => (isNative() && window.Capacitor.Plugins) || {};
+const hasLN = () => !!NPl().LocalNotifications;
+const dayNum = (d = new Date()) => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+// --- 7 günlük giriş serisi (tüm şehirler için ortak) ---
+const STREAK_RW = [1000, 1500, 2000, 2500, 3000, 4000, 6000];
+const streakReward = n => Math.round(STREAK_RW[n - 1] * (1 + S.tier * 0.5) / 50) * 50;
+let streakQ = -1;
+function streakCheck() {
+  if (S.over || !S.seenIntro) return;
+  const st = metaGet().streak || { last:0, n:0 }, today = dayNum();
+  if (st.last === today || streakQ === today) return;
+  streakQ = today;
+  const n = st.last === today - 1 ? (st.n % 7) + 1 : 1, rw = streakReward(n);
+  queueModal(m => {
+    m.innerHTML = `<div class="m-ic">📆</div><div class="kick gold">Günlük makam ödülü</div><h3>${n === 7 ? 'Yedinci gün: büyük ödül!' : n + '. gün'}</h3>
+      <p style="margin-bottom:4px">Her gün makama uğra, ödüller büyüsün. Bir gün atlarsan seri baştan başlar.</p>
+      <div class="streak">${STREAK_RW.map((_, k) => `<div class="${k + 1 < n ? 'got' : k + 1 === n ? 'now' : ''}"><b>${k + 1 < n ? '✅' : k === 6 ? '🎁' : '💰'}</b>${k + 1}. gün</div>`).join('')}</div>
+      <div class="report" style="margin-bottom:12px"><div><span>💰 Bugünün ödülü</span><b class="pos">+${fmtMoney(rw)}</b></div>${n === 7 ? '<div><span>❤️ Halkın sevgisi</span><b class="pos">Seçimlerde +1 oy</b></div>' : ''}</div>
+      <button class="btn-primary" id="stkOk">Ödülü al</button>`;
+    m.querySelector('#stkOk').addEventListener('click', () => {
+      metaSet({ streak:{ last:today, n } });
+      S.money += rw; if (n === 7) S.perm.vote = (S.perm.vote || 0) + 1;
+      sfx('coin'); floatStat('sMoney', '📆 +' + fmtMoney(rw), 'var(--good)'); logEv('📆', `Günlük ödül (${n}. gün): +${fmtMoney(rw)}`);
+      if (n === 7) { confetti(80); sfx('fanfare'); rateNudge('streak'); }
+      closeModal(); renderSide(); save(); notifSchedule();
+    });
+  });
+}
+// --- haftalık görev (her pazartesi yenilenir) ---
+const WEEKLY = [
+  { id:'w_cmp',   i:'📢', t:'15 vatandaş şikayetini çöz',       base:s => s.stats.resolved,        goal:15, val:s => s.stats.resolved },
+  { id:'w_build', i:'🏗️', t:'20 yeni yapı inşa et (yol hariç)', base:s => bsum(s),                 goal:20, val:s => bsum(s) },
+  { id:'w_upg',   i:'⬆️', t:'6 binayı yükselt',                 base:s => s.upgrades || 0,         goal:6,  val:s => s.upgrades || 0 },
+  { id:'w_park',  i:'🌳', t:'5 park kur',                       base:s => s.built.park || 0,       goal:5,  val:s => s.built.park || 0 },
+  { id:'w_pop',   i:'👥', t:'Nüfusu %30 büyüt',                 base:s => s.pop,                   goal:0.3, val:s => s.pop, rel:true },
+  { id:'w_crisis',i:'🚒', t:'3 krizi başarıyla çöz',            base:s => s.stats.crisesSolved,    goal:3,  val:s => s.stats.crisesSolved },
+];
+const weekKey = () => { const d = new Date(); return dayNum(d) - ((d.getDay() + 6) % 7); };
+const weeklyDef = () => WEEKLY.find(x => x.id === (S.weekly && S.weekly.id)) || WEEKLY[0];
+const weeklyReward = () => 6000 + S.tier * 4000;
+function weeklyTask() {
+  if (S.over || S.tut < TUTORIAL.length) return null;
+  const k = weekKey();
+  if (!S.weekly || S.weekly.wk !== k) {
+    let def = WEEKLY[(k * 7 + 3) % WEEKLY.length]; if (def.id === 'w_crisis' && S.tier < 1) def = WEEKLY[0];
+    S.weekly = { wk:k, id:def.id, base:def.base(S), done:false };
+  }
+  return S.weekly;
+}
+function weeklyProg() { const w = weeklyTask(); if (!w) return 0; const def = weeklyDef(); const v = def.val(S) - w.base; return clamp(def.rel ? v / Math.max(1, w.base) / def.goal : v / def.goal, 0, 1); }
+function weeklyCheck() {
+  const w = weeklyTask(); if (!w || w.done) return;
+  if (weeklyProg() >= 1) {
+    w.done = true; const rw = weeklyReward(); S.money += rw; moodChange(3);
+    const b = (metaGet().wbadge || 0) + 1; metaSet({ wbadge:b });
+    toast(`🏅 Haftalık görev tamam! +${fmtMoney(rw)} · Rozet sayın: ${b}`); sfx('fanfare'); confetti(70);
+    floatStat('sMoney', '🏅 +' + fmtMoney(rw), 'var(--good)'); logEv('🏅', `Haftalık görev: ${weeklyDef().t}`);
+    if (b >= 4) unlockAch('haftalik');
+  }
+}
+function weeklyHTML() {
+  const w = weeklyTask(); if (!w) return '';
+  const def = weeklyDef(), p = weeklyProg(), left = 7 - (dayNum() - w.wk);
+  return w.done ? `<div class="quest weekly done"><div class="qh"><span>🏅 Haftalık görev tamam ✅</span><span class="mut">Pazartesi yenisi</span></div></div>`
+    : `<div class="quest weekly"><div class="qh"><span>🏅 Haftanın görevi: ${def.i} ${def.t}</span><span class="pos">+${fmtMoney(weeklyReward())}</span></div><div class="bar"><i style="width:${p * 100}%;background:#a78bfa"></i></div><div class="mut" style="font-size:11.5px;margin-top:4px">${left} gün kaldı · rozet: ${metaGet().wbadge || 0}</div></div>`;
+}
+// --- Google Play puanı: uygulama içi değerlendirme penceresi ---
+async function askReview(why) {
+  const md = metaGet(), wins = md.wins || 0, asked = md.reviewAsked || 0;
+  if (asked >= 2 || (asked === 1 && wins < 4)) return;
+  const IR = NPl().InAppReview; if (!IR) return;
+  metaSet({ reviewAsked:asked + 1 });
+  try { await IR.requestReview(); } catch (e) {}
+}
+// --- yorum hatırlatması: soru sormadan, ödülsüz, en fazla 3 kez ---
+function rateNudge(why) {
+  const md = metaGet(); if (S.rated || md.noRate || (md.nudges || 0) >= 3) return;
+  if (why === 'win' && (md.wins || 0) < 2) return;
+  if (md.nudgeDay && dayNum() - md.nudgeDay < 3) return;
+  metaSet({ nudges:(md.nudges || 0) + 1, nudgeDay:dayNum() });
+  queueModal(m => {
+    m.innerHTML = `<div class="m-ic">⭐</div><div class="kick gold">Küçük bir rica, Sayın Başkan</div><h3>Google Play'de yorum yazar mısın?</h3>
+      <p style="margin-bottom:12px">Belediye Başkanı'nı tek kişilik küçük bir stüdyo geliştiriyor. Puanın ve yorumun oyunun daha çok kişiye ulaşmasını sağlıyor, önerilerini de bir sonraki güncellemede okuyoruz.</p>
+      <button class="btn-primary" id="rnGo">⭐ Google Play'de puan ver ve yorum yaz</button>
+      <button class="choice" id="rnLater" style="margin-top:8px;width:100%"><div class="ct">Daha sonra</div></button>
+      <button class="choice" id="rnNever" style="margin-top:8px;width:100%"><div class="ct">Bir daha sorma</div></button>`;
+    m.querySelector('#rnGo').addEventListener('click', () => { closeModal(); openStore(); });
+    m.querySelector('#rnLater').addEventListener('click', () => closeModal());
+    m.querySelector('#rnNever').addEventListener('click', () => { metaSet({ noRate:true }); closeModal(); });
+  });
+}
+// --- hatırlatma bildirimleri (yerel, internetsiz) ---
+const NOTIF_IDS = [1801, 1803];
+const at19 = days => { const d = new Date(); d.setDate(d.getDate() + days); d.setHours(19, 0, 0, 0); return d; };
+async function notifSchedule() {
+  const LN = NPl().LocalNotifications; if (!LN) return;
+  try {
+    await LN.cancel({ notifications:NOTIF_IDS.map(id => ({ id })) });
+    if (!SET.notif || S.over) return;
+    const p = await LN.checkPermissions(); if (p.display !== 'granted') return;
+    const pend = S.complaints.filter(c => !c.team).length;
+    await LN.schedule({ notifications:[
+      { id:1801, title:'🏛️ Başkanım, makam sizi bekliyor', body:pend ? `${S.city}'da ${pend} vatandaş şikayeti çözüm bekliyor. Günlük ödülün de hazır!` : `Günlük makam ödülün hazır. ${S.city} halkı seni soruyor!`, schedule:{ at:at19(1), allowWhileIdle:true }, smallIcon:'ic_stat_bb', iconColor:'#5b8cff' },
+      { id:1803, title:'📢 Şehirde işler birikti', body:`${S.city} üç gündür başkanını görmedi. Ödül serin sıfırlanmadan geri dön!`, schedule:{ at:at19(3), allowWhileIdle:true }, smallIcon:'ic_stat_bb', iconColor:'#5b8cff' },
+    ] });
+  } catch (e) {}
+}
+async function notifEnable() {
+  const LN = NPl().LocalNotifications; if (!LN) return false;
+  let ok = false;
+  try { let p = await LN.checkPermissions(); if (p.display !== 'granted') p = await LN.requestPermissions(); ok = p.display === 'granted'; } catch (e) {}
+  SET.notif = ok; SET.notifAsked = true; saveSet();
+  toast(ok ? '🔔 Hatırlatmalar açık. Günde en fazla bir kez, akşam 19:00\'da.' : '🔕 Bildirim izni verilmedi. Ayarlar\'dan istediğin zaman açabilirsin.', !ok);
+  notifSchedule(); return ok;
+}
+function notifAskCheck() {
+  if (!hasLN() || SET.notifAsked || S.tut < TUTORIAL.length || busy()) return;
+  SET.notifAsked = true; saveSet();
+  queueModal(m => {
+    m.innerHTML = `<div class="m-ic">🔔</div><div class="kick">Öğretici bitti, tebrikler!</div><h3>Şehrinde bir şey olunca haber verelim mi?</h3>
+      <p style="margin-bottom:12px">Şikayetler birikince ya da günlük ödülün hazır olunca akşam 19:00'da kısa bir hatırlatma gönderelim. Günde en fazla bir kez, istediğin zaman Ayarlar'dan kapatabilirsin.</p>
+      <button class="btn-primary" id="ntYes">🔔 Evet, hatırlat</button>
+      <button class="choice" id="ntNo" style="margin-top:8px;width:100%"><div class="ct">Hayır, teşekkürler</div></button>`;
+    m.querySelector('#ntYes').addEventListener('click', async () => { closeModal(); await notifEnable(); });
+    m.querySelector('#ntNo').addEventListener('click', () => { SET.notif = false; saveSet(); closeModal(); });
+  });
+}
 // --- vatandaş hikâyeleri ---
 const STORIES = {
   kedi: { n:'Kayıp Kedi Pamuk', who:'Ayşe Teyze', i:'🐈', steps:{
@@ -3447,6 +3630,7 @@ function settingsModal(m) {
     <div class="choices" style="margin-bottom:14px">
       <button class="choice" id="tSound"><div class="ct">${SET.sound ? '🔊 Ses efektleri: Açık' : '🔇 Ses efektleri: Kapalı'}</div></button>
       <button class="choice" id="tVib"><div class="ct">${SET.vibrate ? '📳 Titreşim: Açık' : '📴 Titreşim: Kapalı'}</div></button>
+      ${hasLN() ? `<button class="choice" id="tNotif"><div class="ct">${SET.notif ? '🔔 Hatırlatmalar: Açık' : '🔕 Hatırlatmalar: Kapalı'}</div><div class="cd">Şehrinde iş birikince ve günlük ödülün hazır olunca haber verir.</div></button>` : ''}
       <button class="choice" id="tTheme"><div class="ct">${{ auto:'🌗 Tema: Otomatik (gündüz açık, akşam koyu)', light:'☀️ Tema: Hep açık', dark:'🌙 Tema: Hep koyu' }[SET.theme || 'auto']}</div></button>
     </div>
     <div class="field"><label>💾 Kaydını dışa aktar: bu kodu kopyalayıp güvenli bir yere sakla (telefon değiştirirken işine yarar)</label>
@@ -3464,6 +3648,7 @@ function settingsModal(m) {
   m.querySelector('#setFb').addEventListener('click', () => feedbackModal(m));
   m.querySelector('#setRate').addEventListener('click', () => { closeModal(); openStore(); });
   m.querySelector('#setShare').addEventListener('click', () => shareApp());
+  { const tn = m.querySelector('#tNotif'); if (tn) tn.addEventListener('click', async () => { if (SET.notif) { SET.notif = false; saveSet(); notifSchedule(); } else await notifEnable(); settingsModal(m); }); }
   m.querySelector('#tSound').addEventListener('click', () => { SET.sound = !SET.sound; saveSet(); if (SET.sound) sfx('ok'); settingsModal(m); });
   m.querySelector('#tVib').addEventListener('click', () => { SET.vibrate = !SET.vibrate; saveSet(); haptic(40); settingsModal(m); });
   m.querySelector('#tTheme').addEventListener('click', () => { const o = ['auto', 'light', 'dark']; SET.theme = o[(o.indexOf(SET.theme || 'auto') + 1) % 3]; saveSet(); applyTheme(); settingsModal(m); });
@@ -3799,7 +3984,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) save(
 let last = performance.now(), acc = 0, lastHist = -1;
 function loop(now) {
   const dt = Math.min((now - last) / 1000, 0.5); last = now;
-  if (!busy() && !S.over && S.speed > 0) {
+  if (!busy() && !window.bbSplash && !S.over && S.speed > 0) {
     let step = dt * S.speed, changed = false;
     while (step > 0 && !busy() && !S.over) { const s = Math.min(step, 0.25); if (tick(s)) changed = true; step -= s; }
     if (changed) { renderMap(); syncComplaints(); syncCrises(); if (S.history.length !== lastHist) { lastHist = S.history.length; renderChart(); } }
@@ -3814,7 +3999,7 @@ setInterval(() => { if (!S.over && !busy()) save(true); }, 6000);
    BAŞLAT
    ===================================================================== */
 applyTheme(); setInterval(applyTheme, 60000); let hiddenAt = 0;
-document.addEventListener('visibilitychange', () => { if (document.hidden) { hiddenAt = Date.now(); save(); } else { applyTheme(); if (hiddenAt && typeof S !== 'undefined' && Date.now() - hiddenAt >= 15 * 60000 && !busy()) awayCheck(hiddenAt); hiddenAt = 0; } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { hiddenAt = Date.now(); save(); try { notifSchedule(); } catch (e) {} } else { applyTheme(); if (hiddenAt && typeof S !== 'undefined' && Date.now() - hiddenAt >= 15 * 60000 && !busy()) awayCheck(hiddenAt); hiddenAt = 0; try { streakCheck(); notifSchedule(); } catch (e) {} } });
 const loaded = load();
 const wall0 = loaded && S.wall;
 setSpeed(S.speed ?? 1);
@@ -3825,6 +4010,7 @@ else if (!S.seenIntro) queueModal(introModal);
 else if (!S.promises) queueModal(promiseModal);
 else if (loaded) { if (wall0 && Date.now() - wall0 >= 15 * 60000) awayCheck(wall0); else toast('💾 Kayıtlı şehir yüklendi. Kaldığın yerden devam!'); }
 if (loadNote) setTimeout(() => toast(loadNote, true), 600);
+streakCheck(); notifSchedule();
 checkProgress(); renderSide();
 requestAnimationFrame(t => { last = t; requestAnimationFrame(loop); });
 })();

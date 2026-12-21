@@ -1,7 +1,8 @@
 // Belediye Başkanı — çevrimdışı çalışma için önbellek
-const CACHE = 'belediye-baskani-v10';
+const CACHE = 'belediye-baskani-v11';
 const ASSETS = ['./', './index.html', './manifest.webmanifest',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-64.png'];
+  './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-64.png',
+  './acilis/yilmaz-creative.webp', './acilis/baslik-dikey.webp', './acilis/baslik-yatay.webp', './acilis/giris-muzigi.mp3'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
