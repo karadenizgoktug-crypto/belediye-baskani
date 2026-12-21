@@ -18,6 +18,10 @@
       "backgroundColor": "#090c14",
       "showSpinner": false,
       "androidScaleType": "CENTER_INSIDE"
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_bb",
+      "iconColor": "#5b8cff"
     }
   }
 }
