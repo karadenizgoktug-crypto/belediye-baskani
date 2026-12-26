@@ -248,6 +248,10 @@
   .empty-state{text-align:center;color:var(--muted);font-size:13px;padding:22px 10px;border:1px dashed var(--border);border-radius:12px}
   .empty-state div{font-size:28px;margin-bottom:6px}
 
+  .desk{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding:9px 11px;border-radius:12px;background:var(--card);border:1px solid var(--border);font-size:13px;line-height:1.4}
+  .desk .di{font-size:20px}
+  .desk .dt{flex:1;min-width:0}
+
   /* ---------- Feed ---------- */
   .pulse{display:flex;gap:10px;align-items:center;margin-bottom:10px;font-size:13px;color:var(--muted)}
   .pulse .bar{flex:1;margin:0;height:7px;display:flex}
@@ -780,6 +784,7 @@
   <div class="col right">
     <section class="panel" data-m="events">
       <h2><span>📢 Vatandaş Şikayetleri</span><span class="badge zero" id="cCount">0</span></h2>
+      <div id="cDesk"></div>
       <div class="complaints scroll" id="complaints"></div>
     </section>
     <section class="panel" data-m="feed">
@@ -919,6 +924,7 @@ const MANAGERS = {
   fen:    { n:'Fen İşleri Müdürü',          i:'👷', tier:0, hire:2000, sal:90,  d:'Yol maliyeti <b>%50</b>, diğer inşaatlar <b>%15</b> ucuz. Fen ekipleri %30 hızlı.' },
   basin:  { n:'Basın Sözcüsü',              i:'🎙️', tier:0, hire:2500, sal:100, d:'Olumsuz olayların halk üzerindeki etkisini <b>%40</b> azaltır. Sosyal medyayı yumuşatır.' },
   zabita: { n:'Zabıta Müdürü',              i:'🎖️', tier:0, hire:2000, sal:80,  d:'Zabıta ekipleri <b>%40</b> hızlı, şikayet ödülleri <b>+%25</b>.' },
+  masa:   { n:'Şikayet Masası Şefi',        i:'☎️', tier:0, hire:1500, sal:70,  d:'Gelen şikayete boştaki <b>doğru ekibi kendisi gönderir</b>. Ekiplerin hepsi doluysa sıraya alır.' },
   mali:   { n:'Mali Hizmetler Müdürü',      i:'💼', tier:1, hire:3500, sal:120, d:'Vergi gelirleri <b>+%12</b>.' },
   afet:   { n:'Afet & Acil Durum Koordinatörü', i:'🚨', tier:1, hire:3000, sal:110, d:'Kriz müdahale maliyetleri <b>%35</b> düşük, acil ekipler <b>%40</b> hızlı.' },
   enerji: { n:'Enerji Verimliliği Müdürü',  i:'🔋', tier:2, hire:4000, sal:130, d:'Şehrin enerji tüketimi <b>%15</b> azalır.' },
@@ -1245,6 +1251,9 @@ function pollutionMap(s) {
 // Zorluk eğrisi: ilk 3 yıl kolay başlangıç (gelir desteği, yavaş krizler), sonra beklentiler yavaşça artar
 const earlyBoost = s => clamp(1 - s.m / 36, 0, 1);       // 1 → 0, ilk 36 ay
 const diffRamp   = s => clamp((s.m - 30) / 60, 0, 1);    // 0 → 1, 2,5. yıldan 7,5. yıla
+// v1.9: şikayetlerin geliş aralığı. Köyde ve ilk yıllarda seyrek, şehir büyüdükçe eski temposuna döner
+const oldCmpPace = s => 1 + 0.3 * earlyBoost(s);
+const cmpPace    = s => (1 + 0.9 * earlyBoost(s)) * ([1.35, 1.15][s.tier] || 1);
 function compute(s) {
   const se = SEASONS[seasonOf(s.m)];
   const tx = s.taxes;
@@ -1355,10 +1364,14 @@ function tick(dt) {
     else { c.age += dt; if (c.age >= c.ttl) { failCrisis(c); changed = true; } }
   }
 
+  if (S.managers.masa) for (const c of S.complaints) {
+    if (!c.team && c.age >= DESK_DELAY && freeTeam(c.type) > 0) { sendTeam(c, c.type); changed = true; }
+  }
+
   T.complaint -= dt;
   if (T.complaint <= 0) {
     const r = compute(S);
-    T.complaint = rand(6, 11) * Math.max(0.45, 1 - S.pop / 2500 - (r.cnt.factory || 0) * 0.03) * (1 + 0.3 * earlyBoost(S)) * (1 - 0.25 * diffRamp(S));
+    T.complaint = rand(6, 11) * Math.max(0.45, 1 - S.pop / 2500 - (r.cnt.factory || 0) * 0.03) * cmpPace(S) * (1 - 0.25 * diffRamp(S));
     if (S.complaints.length < MAX_COMPLAINTS) { spawnComplaint(); changed = true; }
   }
   T.crisis -= dt;
@@ -1460,9 +1473,11 @@ function spawnComplaint() {
   const mult = 1 + S.tier * 0.5;
   let reward = Math.round(rand(8, 20) * mult) * 10;
   if (type === 'zabita' && S.managers.zabita) reward = Math.round(reward * 1.25);
-  reward = Math.round(reward * (S.perm.cmpReward || 1) * (1 + 0.5 * earlyBoost(S)) / 10) * 10;
+  // şikayet seyrekleştiği oranda ödülü ve mutluluğu artar, böylece oyunun dengesi değişmez
+  const scale = cmpPace(S) / oldCmpPace(S);
+  reward = Math.round(reward * (S.perm.cmpReward || 1) * (1 + 0.5 * earlyBoost(S)) * scale / 10) * 10;
   const c = { id:S.cid++, type, emoji, text, place:pick(PLACES), who:`${pick(FIRST)} ${pick(LAST)[0]}.`, tile: tiles.length ? pick(tiles) : -1,
-              age:0, ttl:Math.round(rand(35, 50) * S.perm.ttl * (1 + 0.4 * earlyBoost(S))), team:null, prog:0, dur:Math.round(rand(7, 12)), reward, happy:Math.round(rand(2, 4)) };
+              age:0, ttl:Math.round(rand(35, 50) * S.perm.ttl * (1 + 0.8 * earlyBoost(S))), team:null, prog:0, dur:Math.round(rand(7, 12)), reward, happy:Math.round(rand(2, 4) * scale) };
   S.complaints.push(c);
   if (Math.random() < 0.6) citizenTweet(`@${ascii(S.city)}bld ${c.text.charAt(0).toLowerCase() + c.text.slice(1)}! ${c.place} olarak çözüm bekliyoruz ${pick(['😤','😡','🙄','‼️'])} ${CMP_TAGS[type]}`, 'neg');
 }
@@ -1472,6 +1487,8 @@ function teamSpeed(k) {
   if (k === 'acil' && S.managers.afet) return 0.6;
   return 1;
 }
+const DESK_DELAY = 3; // Şikayet Masası Şefi'nin ekip göndermeden önce beklediği süre (sn)
+function sendTeam(c, team) { c.team = team; c.prog = 0; c.dur = Math.round(c.dur * teamSpeed(team)); }
 function dispatch(id, team, btn) {
   const c = S.complaints.find(x => x.id === id);
   if (!c || c.team || S.over) return;
@@ -1482,7 +1499,7 @@ function dispatch(id, team, btn) {
     return;
   }
   if (freeTeam(team) <= 0) { toast(`Boşta ${TEAMS[team].n} yok. Personel al ya da ekibin dönmesini bekle.`, true); return; }
-  c.team = team; c.prog = 0; c.dur = Math.round(c.dur * teamSpeed(team)); sfx('click');
+  sendTeam(c, team); sfx('click');
   syncComplaints(); renderMap(); renderSide();
 }
 function resolveComplaint(c) {
@@ -2083,7 +2100,7 @@ function electionModal(m) {
 
 
 /* ---------- Görüş Bildir (çevrimdışı: e-posta uygulaması + pano yedeği) ---------- */
-const APP_VERSION = '1.8.0';
+const APP_VERSION = '1.9.0-deneme';
 const FB_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzSp48OoijDwrSziwv064A3PGQTtXBssm6Ceg6rphHM2D6lQk8ZLk5QRAxEZ09OgSdg/exec'; // geliştiricinin Google Apps Script görüş servisi (gelen görüşü sahibine e-postalar)
 const FB_QKEY = 'belediye_baskani_fb_kuyruk';
 const fbReady = () => /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(FB_ENDPOINT);
@@ -2808,6 +2825,19 @@ function syncComplaints() {
   });
   updateBars();
 }
+// Şikayet listesinin üstündeki satır: şefi atama önerisi ya da şefin durumu
+function renderDesk() {
+  const m = MANAGERS.masa; let html = '';
+  if (S.managers.masa) {
+    const full = CMP_TEAMS.filter(k => freeTeam(k) <= 0 && S.complaints.some(c => !c.team && c.type === k));
+    html = `<div class="desk"><span class="di">${m.i}</span><span class="dt">${full.length
+      ? `Sırada bekleyen var: ${full.map(k => `${TEAMS[k].i} ${TEAMS[k].n}`).join(', ')} dolu. <b>Ekipler</b> bölümünden yeni ekip alabilirsin.`
+      : `<b>${m.n}</b> görevde, ekipleri kendisi gönderiyor.`}</span></div>`;
+  } else if (S.stats.resolved >= 3) {
+    html = `<div class="desk"><span class="di">${m.i}</span><span class="dt"><b>Yetişemiyor musun?</b> ${m.n} ata, doğru ekibi senin yerine göndersin. Maaşı ${fmtMoney(m.sal)}/ay.</span><button class="mini primary" data-mgr="masa" ${S.money < m.hire ? 'disabled' : ''}>Ata · ${fmtMoney(m.hire)}</button></div>`;
+  }
+  setHTML($('cDesk'), html);
+}
 function syncCrises() {
   const panel = $('crisisPanel'), wrap = $('crises'), n = S.crises.length;
   panel.classList.toggle('show', n > 0);
@@ -2973,7 +3003,7 @@ function renderSide() {
 
   setHTML($('logList'), (S.log && S.log.length) ? S.log.map(e => `<div class="logi"><span>${e.i}</span><span>${e.t}</span><span class="d">${dateStr(e.m)}</span></div>`).join('')
     : '<div class="pane-note">Henüz kayda geçen bir olay yok. Kararların, krizler, seçimler ve büyük projeler burada birikir.</div>');
-  renderBuild(); renderTeams(); renderManagers(); renderProjects(); renderQuests(); renderAch();
+  renderBuild(); renderTeams(); renderManagers(); renderDesk(); renderProjects(); renderQuests(); renderAch();
   updateBars(); updateNavBadges();
 }
 function renderAll() { renderMap(); syncComplaints(); syncCrises(); renderSide(); renderChart(); tutNudge(); }
@@ -3688,6 +3718,7 @@ function introModal(m) {
       <li>🎯 Haritanın üstündeki <b>görevleri</b> tamamla, 🏆 başarım ve unvan kazan. 📰 Her yıl başında gazete manşeti yılın havasını belirler.</li>
     </ul>
     <details class="more-rules" style="margin:-6px 0 12px;font-size:13px"><summary style="cursor:pointer;color:var(--accent)">📘 Tüm kurallar</summary><ul>
+      <li>☎️ <b>Şikayet Masası Şefi</b> atarsan şikayetlere doğru ekibi o gönderir.</li>
       <li>🎖️ Müdür atayarak bonus kazan, 📐 projelerle kalıcı iyileştirmeler yap.</li>
       <li>🤫 Rüşvet teklifleri anlık para getirir ama <b>skandal</b> riski taşır.</li>
       <li>🌾→🏘️→🏙️→🌆 Nüfus ve bütçe büyüdükçe şehir kademe atlar, harita genişler.</li>
@@ -3869,16 +3900,18 @@ $('pane-teams').addEventListener('click', e => {
   if (h && !h.disabled && S.money >= HIRE_COST) { const k = h.dataset.hire; S.money -= HIRE_COST; S.teams[k]++; toast(`${TEAMS[k].i} ${TEAMS[k].n} kadrosu genişletildi.`); renderSide(); updateBars(); }
   if (f && !f.disabled) { const k = f.dataset.fire; if (freeTeam(k) > 0) { S.teams[k]--; moodChange(-1); renderSide(); } }
 });
+function hireManager(k) {
+  const m = MANAGERS[k];
+  if (S.managers[k] || S.money < m.hire) return;
+  S.money -= m.hire; S.managers[k] = true; logEv(m.i, `Atama: ${m.n}`);
+  toast(`${m.i} ${m.n} göreve atandı!`);
+  pressTweet(`📌 Atama: ${S.city} Belediyesi'ne yeni ${m.n} atandı. #Belediye`);
+  renderAll();
+}
+$('cDesk').addEventListener('click', e => { const h = e.target.closest('[data-mgr]'); if (h && !h.disabled) hireManager(h.dataset.mgr); });
 $('pane-mgr').addEventListener('click', e => {
   const h = e.target.closest('[data-mgr]'), u = e.target.closest('[data-unmgr]');
-  if (h && !h.disabled) {
-    const k = h.dataset.mgr, m = MANAGERS[k];
-    if (S.money < m.hire) return;
-    S.money -= m.hire; S.managers[k] = true; logEv(m.i, `Atama: ${m.n}`);
-    toast(`${m.i} ${m.n} göreve atandı!`);
-    pressTweet(`📌 Atama: ${S.city} Belediyesi'ne yeni ${m.n} atandı. #Belediye`);
-    renderAll();
-  }
+  if (h && !h.disabled) hireManager(h.dataset.mgr);
   if (u) { const k = u.dataset.unmgr; delete S.managers[k]; toast(`${MANAGERS[k].n} görevden alındı.`); renderAll(); }
 });
 $('pane-proj').addEventListener('click', e => {
