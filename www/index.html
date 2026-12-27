@@ -252,6 +252,9 @@
   .desk .di{font-size:20px}
   .desk .dt{flex:1;min-width:0}
 
+  .rate-card{margin-bottom:14px;padding:13px;border-radius:12px;text-align:left;background:linear-gradient(135deg,rgba(250,204,21,.16),transparent 70%),var(--card);border:1px solid rgba(250,204,21,.45)}
+  .modal .rate-card p{margin:0 0 11px;font-size:14px;line-height:1.5;color:var(--text)}
+
   /* ---------- Feed ---------- */
   .pulse{display:flex;gap:10px;align-items:center;margin-bottom:10px;font-size:13px;color:var(--muted)}
   .pulse .bar{flex:1;margin:0;height:7px;display:flex}
@@ -2100,7 +2103,7 @@ function electionModal(m) {
 
 
 /* ---------- Görüş Bildir (çevrimdışı: e-posta uygulaması + pano yedeği) ---------- */
-const APP_VERSION = '1.9.0-deneme';
+const APP_VERSION = '1.9.0';
 const FB_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzSp48OoijDwrSziwv064A3PGQTtXBssm6Ceg6rphHM2D6lQk8ZLk5QRAxEZ09OgSdg/exec'; // geliştiricinin Google Apps Script görüş servisi (gelen görüşü sahibine e-postalar)
 const FB_QKEY = 'belediye_baskani_fb_kuyruk';
 const fbReady = () => /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(FB_ENDPOINT);
@@ -3657,6 +3660,8 @@ function settingsModal(m) {
     <div class="m-ic">⚙️</div>
     <div class="kick">Ayarlar</div>
     <h3>Oyun Ayarları</h3>
+    <div class="rate-card"><p>Başkanım, bu oyunu sizinle birlikte geliştiriyoruz! 💙 Google Play'de puan verin, istediğiniz yenilikleri yazın. Fikirleriniz sonraki sürümlere yol göstersin.</p>
+      <button class="btn-primary" id="setRate">⭐ Puan ver</button></div>
     <div class="choices" style="margin-bottom:14px">
       <button class="choice" id="tSound"><div class="ct">${SET.sound ? '🔊 Ses efektleri: Açık' : '🔇 Ses efektleri: Kapalı'}</div></button>
       <button class="choice" id="tVib"><div class="ct">${SET.vibrate ? '📳 Titreşim: Açık' : '📴 Titreşim: Kapalı'}</div></button>
@@ -3670,7 +3675,6 @@ function settingsModal(m) {
       <textarea id="imCode" rows="3" placeholder="Kayıt kodunu yapıştır…" style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px;color:var(--text);font-size:16px;resize:none;width:100%"></textarea>
       <button class="mini" id="imBtn" style="margin-top:6px">Kaydı yükle</button></div>
     <div class="choices" style="margin:6px 0 6px"><button class="choice" id="setFb"><div class="ct">💬 Görüş ve öneri gönder</div><div class="cd">Hata, istek ya da beğendiğin bir şey: doğrudan geliştiriciye ulaşır.</div></button>
-      <button class="choice" id="setRate"><div class="ct">⭐ Oyunu değerlendir</div><div class="cd">Google Play'de puan ver ve yorum yaz.</div></button>
       <button class="choice" id="setShare"><div class="ct">📲 Oyunu arkadaşlarına öner</div><div class="cd">WhatsApp, Instagram ya da istediğin uygulamayla paylaş.</div></button></div>
     <div class="choices" style="margin:6px 0 14px"><button class="choice" id="newBtn"><div class="ct">↺ Yeni oyuna başla</div></button></div>
     <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px">Bu oyundaki tüm kişi, kurum, parti, haber ve sosyal medya paylaşımları tamamen kurgusaldır; gerçek kişi ve kuruluşlarla ilgisi yoktur. Oyun hiçbir kişisel veri toplamaz; görüş bildirdiğinde yalnızca yazdığın mesaj ve oyun durumu (sürüm, kademe, cihaz türü) geliştiriciye iletilir. · Sürüm ${APP_VERSION} · Yılmaz Creative</p>
