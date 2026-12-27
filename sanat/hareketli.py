@@ -4,7 +4,7 @@ import bpy, kit, cevre, numpy as np
 from mathutils import Vector, Matrix
 out = sys.argv[1]; smp = int(sys.argv[2]) if len(sys.argv) > 2 else 48; what = sys.argv[3] if len(sys.argv) > 3 else 'arac,insan,cimen'
 PPU = 256 / math.sqrt(2); r = Vector((-.70711, .70711, 0)); g = Vector((.70711, .70711, 0))
-def R(p): bpy.context.scene.render.filepath = p; bpy.ops.render.render(write_still=True)
+R = kit.cek
 def sheet(name, cols, rows, cw, ch, put, foot):
     """hücre (c,r): ayak noktası hücrenin (cw/2, ch-foot) pikselinde"""
     W, H = cols * cw, rows * ch; kit.reset(); k = kit.Kit(5)
@@ -15,7 +15,7 @@ def sheet(name, cols, rows, cw, ch, put, foot):
     k.home(); sc = kit.scene(smp, 1, W, H); obs = k.flush(sc.collection); sc.render.threads_mode = 'FIXED'; sc.render.threads = 4
     cam = sc.camera; cam.data.ortho_scale = max(W, H) / PPU; d = Vector((math.cos(kit.ELEV) * .7071, math.cos(kit.ELEV) * .7071, math.sin(kit.ELEV))); cam.location = d * 40; cam.data.clip_end = 200
     q = kit.Kit(); q.box('asphalt', 0, 0, -.034, 60, 60, .03); gr = q.flush(sc.collection)[0]; gr.visible_camera = False
-    R(f'{out}/{name}.png')
+    R(f'{out}/{name}.png', f'{out}/{name}.yuz.png')
     kit.set_day(False); kit.set_night(True); R(f'{out}/{name}.isik.png'); kit.set_day(True); kit.set_night(False)
     for o in obs: o.visible_camera = False
     gr.hide_render = True; c = kit.Kit(); c.face('white', [(-30, -30, 0), (30, -30, 0), (30, 30, 0), (-30, 30, 0)]); c.flush(sc.collection)[0].is_shadow_catcher = True; R(f'{out}/{name}.golge.png')

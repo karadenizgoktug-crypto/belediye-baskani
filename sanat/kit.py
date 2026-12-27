@@ -146,6 +146,9 @@ def mat(name, color='#ffffff', rough=.8, metal=0, var=.10, scale=14, kind=None, 
         lp = n.new('ShaderNodeLightPath'); gl = 'glass' in name or 'curtain' in name; vis = min(estr, 1.) if not gl else mathn('MULTIPLY_ADD', noise(26, 2), 1.15, .0) if estr > 1 else estr
         cam = mathn('MULTIPLY', lp.outputs['Is Camera Ray'], vis); oth = mathn('MULTIPLY', mathn('SUBTRACT', 1., lp.outputs['Is Camera Ray']), estr)
         l.new(mathn('MULTIPLY', mathn('ADD', cam, oth), on.outputs[0]), b.inputs['Emission Strength'])
+    # yüzey verisi (parlaklık, yansıtırlık): oyun içindeki ışık hesabı için ayrı katman
+    ao = n.new('ShaderNodeOutputAOV'); ao.aov_name = 'yuz'; cb = n.new('ShaderNodeCombineColor'); refl = 1. if (spec >= .8 or metal > .4) and rough < .4 else .35 if metal > .3 else 0.
+    cb.inputs[0].default_value = 1 - rough; cb.inputs[1].default_value = refl; cb.inputs[2].default_value = 0; l.new(cb.outputs[0], ao.inputs[0])
     MATS[name] = m; return m
 
 def set_night(on):
@@ -509,6 +512,50 @@ def getm(m):
     if m.startswith('car_'): return mat(m, '#' + m[4:], rough=.28, spec=.8, var=.05, snow=.8)
     return _getm0(m)
 
+# ---------------------------------------------------------------- HDR gökyüzü (hem pişirmede ışık kaynağı, hem oyunda yansıma)
+def gokyuzu(guc):
+    wd = bpy.data.worlds.new('w'); wd['guc'] = guc; wd.use_nodes = True; nt = wd.node_tree; n, l = nt.nodes, nt.links; bg = n['Background']; bg.inputs[1].default_value = guc
+    sky = n.new('ShaderNodeTexSky'); sky.sky_type = 'MULTIPLE_SCATTERING'; sky.sun_disc = False; sky.sun_elevation = math.radians(50); sky.sun_rotation = math.radians(117.5); sky.altitude = 300; sky.aerosol_density = 1.1; sky.ozone_density = 1.2
+    def m(op, *a):
+        q = n.new('ShaderNodeMath'); q.operation = op
+        for k, x in enumerate(a):
+            if isinstance(x, (int, float)): q.inputs[k].default_value = x
+            else: l.new(x, q.inputs[k])
+        return q.outputs[0]
+    def mix(f, a, b):
+        q = n.new('ShaderNodeMix'); q.data_type = 'RGBA'
+        for k, x in ((0, f), (6, a), (7, b)):
+            if isinstance(x, (int, float, tuple)): q.inputs[k].default_value = x
+            else: l.new(x, q.inputs[k])
+        return q.outputs[2]
+    sc_ = n.new('ShaderNodeVectorMath'); sc_.operation = 'SCALE'; l.new(sky.outputs[0], sc_.inputs[0]); sc_.inputs[3].default_value = SKYK
+    tc = n.new('ShaderNodeTexCoord'); sp = n.new('ShaderNodeSeparateXYZ'); l.new(tc.outputs['Generated'], sp.inputs[0]); z = m('MAXIMUM', sp.outputs[2], .03)
+    cv = n.new('ShaderNodeCombineXYZ'); l.new(m('DIVIDE', sp.outputs[0], m('ADD', z, .12)), cv.inputs[0]); l.new(m('DIVIDE', sp.outputs[1], m('ADD', z, .12)), cv.inputs[1])   # bulutlar düz bir tabakada
+    no = n.new('ShaderNodeTexNoise'); no.inputs['Scale'].default_value = .85; no.inputs['Detail'].default_value = 7; no.inputs['Roughness'].default_value = .58; l.new(cv.outputs[0], no.inputs['Vector'])
+    mr = n.new('ShaderNodeMapRange'); mr.inputs[1].default_value = .50; mr.inputs[2].default_value = .68; l.new(no.outputs[0], mr.inputs[0]); cov = m('MULTIPLY', mr.outputs[0], m('MINIMUM', m('MULTIPLY', z, 5.), .92))
+    c = mix(cov, sc_.outputs[0], (1.55, 1.50, 1.44, 1)); up = n.new('ShaderNodeMapRange'); up.inputs[1].default_value = -.02; up.inputs[2].default_value = .015; l.new(sp.outputs[2], up.inputs[0])
+    l.new(mix(up.outputs[0], (.36, .36, .27, 1), c), bg.inputs[0]); return wd   # ufkun altı: çimenden seken ışık
+SKYK = .135
+HR = .62     # parlak yerler için pay: resim bu katsayıyla yazılır, oyun geri açar
+CR, CU, CF = Vector((-.70711, .70711, 0)), Vector((-.35355, -.35355, .86603)), Vector((.61237, .61237, .5))
+def srgb8(x):
+    x = np.clip(x, 0, 1); return (np.where(x <= .0031308, x * 12.92, 1.055 * np.power(np.maximum(x, 1e-9), 1 / 2.4) - .055) * 255 + .5).astype(np.uint8)
+def cek(path, yuz=None):
+    """Sahneyi HDR olarak çizer; renk PNG'si ve istenirse yüzey verisi (kamera uzayında yön + parlaklık) yazar."""
+    import OpenEXR, os
+    from PIL import Image
+    sc = bpy.context.scene; im = sc.render.image_settings; im.media_type = 'MULTI_LAYER_IMAGE'; im.file_format = 'OPEN_EXR_MULTILAYER'; im.color_depth = '16'; im.exr_codec = 'NONE' if 'NONE' in [e.identifier for e in im.bl_rna.properties['exr_codec'].enum_items] else 'ZIPS'
+    t = f'/tmp/_exr{os.getpid()}.exr'; sc.render.filepath = t; bpy.ops.render.render(write_still=True)
+    with OpenEXR.File(t, separate_channels=True) as f: C = {k: v.pixels.astype(np.float32) for q in f.parts for k, v in q.channels.items() if 'Noisy' not in k}
+    g = lambda s_, ch: next(v for k, v in C.items() if s_ in k and k.endswith('.' + ch))
+    A = np.clip(g('Combined', 'A'), 0, 1); a = np.maximum(A, 1e-4)[..., None]; rgb = np.stack([g('Combined', c) for c in 'RGB'], -1) / a
+    Image.fromarray(np.dstack([srgb8(rgb * HR), (A * 255 + .5).astype(np.uint8)]), 'RGBA').save(path, compress_level=2)
+    if yuz:
+        N = np.stack([g('Normal', c) for c in 'XYZ'], -1); N /= np.maximum(np.linalg.norm(N, axis=2), 1e-4)[..., None]; Y = [g('yuz', c) / a[..., 0] for c in 'RG']
+        o = np.stack([N @ np.array(CR), N @ np.array(CU)], -1) * .5 + .5; b = np.clip(np.where(Y[1] > .2, .5 + .5 * Y[1] * np.clip(Y[0], 0, 1), .5 * np.clip(Y[0], 0, 1)), 0, 1)
+        Image.fromarray(np.dstack([(np.clip(o, 0, 1) * 255 + .5).astype(np.uint8), (b * 255 + .5).astype(np.uint8), (A * 255 + .5).astype(np.uint8)]), 'RGBA').save(yuz, compress_level=2)
+def temas_mat():
+    m = bpy.data.materials.new('temas'); m.use_nodes = True; n, l = m.node_tree.nodes, m.node_tree.links; ao = n.new('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = .30; ao.samples = 16; em = n.new('ShaderNodeEmission'); l.new(ao.outputs['AO'], em.inputs[0]); l.new(em.outputs[0], n['Material Output'].inputs[0]); return m
 # ---------------------------------------------------------------- sahne / ışık / kamera
 def scene(samples=32, scale=1.0, w=384, h=704, cy=.0):
     """w,h: tam çözünürlük pikseli. Arsa merkezi, karenin alttan 'anc' pikselindedir."""
@@ -519,11 +566,9 @@ def scene(samples=32, scale=1.0, w=384, h=704, cy=.0):
     sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGBA'; sc.render.image_settings.compression = 15; c.pixel_filter_type = 'BLACKMAN_HARRIS'; c.filter_width = 1.35
     cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); sc.camera = cam; cam.data.type = 'ORTHO'; cam.data.clip_end = 100
     d = Vector((math.cos(ELEV) * .7071, math.cos(ELEV) * .7071, math.sin(ELEV))); cam.location = d * 20; cam.rotation_euler = (math.pi / 2 - ELEV, 0, math.radians(135))
-    sun = bpy.data.objects.new('sun', bpy.data.lights.new('sun', 'SUN')); sc.collection.objects.link(sun); sun.data.angle = math.radians(1.6); sun.data.energy = 4.1; sun.data.color = (1, .93, .82)
+    sun = bpy.data.objects.new('sun', bpy.data.lights.new('sun', 'SUN')); sc.collection.objects.link(sun); sun.data.angle = math.radians(1.6); sun.data.energy = 4.25; sun.data.color = (1, .93, .82)
     tr = Vector((-1.0, .52, 0)).normalized() * math.cos(math.radians(50)); tr.z = -math.sin(math.radians(50)); sun.rotation_euler = tr.to_track_quat('-Z', 'Y').to_euler()
-    wd = bpy.data.worlds.new('w'); sc.world = wd; wd.use_nodes = True; nt = wd.node_tree; bg = nt.nodes['Background']; bg.inputs[1].default_value = .85
-    tc = nt.nodes.new('ShaderNodeTexCoord'); sp = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(tc.outputs['Generated'], sp.inputs[0]); rp = nt.nodes.new('ShaderNodeValToRGB'); e = rp.color_ramp.elements
-    e[0].position = 0; e[0].color = (.42, .40, .34, 1); e[1].position = 1; e[1].color = (.36, .55, .88, 1); q = e.new(.18); q.color = (.86, .88, .86, 1); nt.links.new(sp.outputs[2], rp.inputs[0]); nt.links.new(rp.outputs[0], bg.inputs[0])
+    sc.world = gokyuzu(.80); vl = sc.view_layers[0]; vl.use_pass_normal = True; a = vl.aovs.add(); a.name = 'yuz'; a.type = 'COLOR'
     frame(w, h, scale); return sc
 
 def frame(w, h, scale=1., anc=96):
@@ -534,4 +579,4 @@ def frame(w, h, scale=1., anc=96):
     d = Vector((math.cos(ELEV) * .7071, math.cos(ELEV) * .7071, math.sin(ELEV))); cam.location = d * 20 + f * up
 
 def set_day(on=True):
-    sc = bpy.context.scene; bpy.data.objects['sun'].hide_render = not on; sc.world.node_tree.nodes['Background'].inputs[1].default_value = .85 if on else 0
+    sc = bpy.context.scene; bpy.data.objects['sun'].hide_render = not on; sc.world.node_tree.nodes['Background'].inputs[1].default_value = sc.world['guc'] if on else 0

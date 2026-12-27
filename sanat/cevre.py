@@ -90,7 +90,7 @@ def intr(x):
     return -.03
 def bridge(k, front=False):
     """Kemerli, hafif kambur taş köprü. Su düzlemi z=0; gözlerin arasından dere görünür. front: yalnız öndeki korkuluk (araçların önüne çizilir)."""
-    k.ground = False; n = 150; L = 1.5; W = .235; xs = [-L + 2 * L * i / n for i in range(n + 1)]
+    k.ground = False; n = 150; L = 1.53; W = .235; xs = [-L + 2 * L * i / n for i in range(n + 1)]
     for a, b in zip(xs, xs[1:]):
         za, zb = bz(a), bz(b); end = max(abs(a), abs(b)) > 1.26   # uçlar: düz toprak yol
         if not front:
@@ -112,8 +112,8 @@ def bridge(k, front=False):
             t0, t1 = math.pi * (i + .06) / m, math.pi * (i + .94) / m; k.face('curb', [(c + rr * math.cos(t), W + .025, max(-.03, (h + rr - r) * math.sin(t))) for rr, t in ((r, t0), (r, t1), (r + .034, t1), (r + .034, t0))])
     for x in (-.40, .40): k.cyl('stone', x, W + .01, -.03, .062, .13, 10, .055); k.cyl('curb', x, W + .01, .10, .062, .03, 10, .01)   # sel yaran
     k.box('curb', 0, W + .024, bz(0) - .006, .05, .006, .045)
-    for i in range(12):
-        x = -1.375 + i * .25; h2 = .0625; k.face('line', [(x - h2, -.0055, bz(x - h2) + .0085), (x + h2, -.0055, bz(x + h2) + .0085), (x + h2, .0055, bz(x + h2) + .0085), (x - h2, .0055, bz(x - h2) + .0085)])
+    for i in range(13):
+        x = -1.5 + i * .25; h2 = .0625; k.face('line', [(x - h2, -.0055, bz(x - h2) + .0085), (x + h2, -.0055, bz(x + h2) + .0085), (x + h2, .0055, bz(x + h2) + .0085), (x - h2, .0055, bz(x - h2) + .0085)])
 
 def field(k, kind, *_):
     k.ground = True; R = k.rng; se = k.season

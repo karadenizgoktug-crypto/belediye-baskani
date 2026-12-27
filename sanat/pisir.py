@@ -15,7 +15,7 @@ for t in ('lamba0', 'lamba1', 'lamba2', 'lamba3', 'durak', 'insaat', 'koyevi', '
 E.append(('kopru', cevre.bridge, 420)); E.append(('kopruon', lambda k: cevre.bridge(k, True), 420))
 E = [e for i, e in enumerate(E) if (not flt or any(e[0].startswith(x) for x in flt))]
 E = [e for i, e in enumerate(E) if i % pn == pi]
-R = lambda p: (setattr(bpy.context.scene.render, 'filepath', p), bpy.ops.render.render(write_still=True))
+R = kit.cek
 meta = {}
 for name, fn, H in E:
     if os.path.exists(f'{out}/{name}.json'): continue
@@ -31,11 +31,11 @@ for name, fn, H in E:
         if se == 'kis': kit.set_snow(1)
         if O:
             for o in G: o.visible_camera = False
-            R(f'{out}/{name}.o.{se}.png')
+            R(f'{out}/{name}.o.{se}.png', f'{out}/{name}.o.yuz.png' if se == 'yaz' else None)
         if G:
             for o in G: o.visible_camera = True
             for o in O: o.hide_render = True
-            R(f'{out}/{name}.g.{se}.png')
+            R(f'{out}/{name}.g.{se}.png', f'{out}/{name}.g.yuz.png' if se == 'yaz' else None)
             for o in O: o.hide_render = False
         if se == 'yaz':
             lights = any('estr' in m and m['estr'] > .1 for o in obs for m in o.data.materials)
@@ -57,4 +57,5 @@ for name, fn, H in E:
                 gr.hide_render = True
                 c = kit.Kit(); c.face('white', [(-5, -5, 0), (5, -5, 0), (5, 5, 0), (-5, 5, 0)]); co = c.flush(sc.collection)[0]; co.is_shadow_catcher = True
                 kit.frame(1024, 512, .5, 200); sc.cycles.samples = 16; R(f'{out}/{name}.golge.png')
+                co.is_shadow_catcher = False; co.data.materials.clear(); co.data.materials.append(kit.temas_mat()); sc.cycles.samples = 8; R(f'{out}/{name}.temas.png')   # temas gölgesi (AO)
     info['W'], info['H'] = W, H; json.dump(info, open(f'{out}/{name}.json', 'w')); print(name, round(time.time() - t, 1), flush=True)
