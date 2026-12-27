@@ -1364,6 +1364,8 @@ const diffRamp   = s => clamp((s.m - 30) / 60, 0, 1);    // 0 → 1, 2,5. yılda
 // v1.9: şikayetlerin geliş aralığı. Köyde ve ilk yıllarda seyrek, şehir büyüdükçe eski temposuna döner
 const oldCmpPace = s => 1 + 0.3 * earlyBoost(s);
 const cmpPace    = s => (1 + 0.9 * earlyBoost(s)) * ([1.35, 1.15][s.tier] || 1);
+// Köy desteği: kuruluş desteği bitince küçük köy gelirsiz kalmasın. Nüfus 220'ye (Kasaba) yaklaştıkça sıfırlanır
+const villageAid = s => s.tier === 0 ? 0.3 * clamp(1 - (s.pop - 90) / 130, 0, 1) : 0;
 function compute(s) {
   const se = SEASONS[seasonOf(s.m)];
   const tx = s.taxes;
@@ -1416,7 +1418,7 @@ function compute(s) {
   const eb = earlyBoost(s), dr = diffRamp(s);
   const upkeep = up * se.upkeep * (1 + 0.25 * dr) * (s.perm.upk || 1);
   const megaInc = s.perm.megaInc || 0;
-  const support = (tax + property + business) * 0.6 * eb * ((s.chal || []).includes('kemer') ? 0.5 : 1) * (s.scen && s.scen.id === 'borc' ? 0 : 1);
+  const support = (tax + property + business) * 0.6 * Math.max(eb, villageAid(s)) * ((s.chal || []).includes('kemer') ? 0.5 : 1) * (s.scen && s.scen.id === 'borc' ? 0 : 1);
   const services = s.pop * (0.5 + 2.0 * dr); // kentsel hizmetler: şehir büyüdükçe pahalanır
   const heating = s.pop * se.heat;
   const net = tax + property + business + megaInc + support - upkeep - salaries - heating - services;
@@ -1501,6 +1503,36 @@ function tick(dt) {
   return changed;
 }
 
+/* ---------- Kalkınma desteği: Köy ve Kasaba'da kasa ilk kez eksiye düşünce bir kez verilir ---------- */
+const RESCUE_CASH = 2000; // en çok kazandıran yapıyı (fabrika) kurmaya yeter
+const canRescue = () => !S.rescued && S.tier <= 1 && !(S.scen && S.scen.id === 'borc');
+function rescue() {
+  const debt = S.money;
+  S.rescued = true; S.money = RESCUE_CASH;
+  logEv('🤝', `Kalkınma desteği: +${fmtMoney(RESCUE_CASH - debt)}`);
+  queueModal(m => rescueModal(m, debt));
+}
+// Yeni bir yapının aylık bütçeye yaklaşık katkısı (konut dolmuş sayılır)
+function monthlyGain(t) {
+  const sz = size(), at = activeIdx().filter(i => !S.grid[i] && neighbors(i, sz).some(n => S.grid[n] === 'road'));
+  if (!at.length) return 0;
+  const g = i => { const grid = S.grid.slice(); grid[i] = t; return compute({ ...S, grid, pop:S.pop + (B[t].cap || 0) }).net; };
+  return Math.max(...at.slice(0, 12).map(g)) - compute(S).net;
+}
+function rescueModal(m, debt) {
+  const r = compute(S), pay = r.salaries;
+  const best = ['factory', 'market', 'house'].map(t => ({ t, gain:monthlyGain(t) })).filter(x => x.gain > 20).sort((a, b) => b.gain - a.gain).slice(0, 2);
+  m.innerHTML = `<div class="m-ic">🤝</div><div class="kick gold">Kalkınma desteği</div><h3>Kasaya ${fmtMoney(RESCUE_CASH - debt)} destek geldi</h3>
+    <p>Kasa ${fmtMoney(debt)} olmuştu. Valilik borcu kapattı ve yeni bir başlangıç için <b>${fmtMoney(RESCUE_CASH)}</b> bıraktı. Bu destek bir kez verilir.</p>
+    <div class="report" style="margin-bottom:12px">
+      <div><span>Aylık gelir</span><b class="pos">+${fmtMoney(r.net + r.upkeep + r.salaries + r.heating + r.services)}</b></div>
+      <div><span>Ekip ve müdür maaşları</span><b class="neg">-${fmtMoney(pay)}</b></div>
+      <div><span>Bakım ve hizmetler</span><b class="neg">-${fmtMoney(r.upkeep + r.heating + r.services)}</b></div>
+      <div><span>Aylık sonuç</span><b class="${r.net >= 0 ? 'pos' : 'neg'}">${sgn(r.net)}${fmtMoney(r.net)}</b></div></div>
+    ${best.length ? `<p><b>Kasayı ne doldurur?</b> ${best.map(x => `${B[x.t].i} ${B[x.t].n}: ayda yaklaşık +${fmtMoney(x.gain)} (${fmtMoney(costOf(x.t))})`).join(' · ')}</p>` : ''}
+    <button class="btn-primary" id="rsOk">Teşekkürler, işe koyulalım</button>`;
+  m.querySelector('#rsOk').addEventListener('click', () => { closeModal(); renderAll(); save(); });
+}
 function simulateMonth() {
   const prevSeason = seasonOf(S.m - 1), season = seasonOf(S.m);
   const r = compute(S);
@@ -1526,6 +1558,10 @@ function simulateMonth() {
   }
   if (r.eff < 1 && !S.wasDeficit) { toast('⚡ Enerji yetersiz! Santral kur.', true); }
   S.wasDeficit = r.eff < 1;
+  if (S.m === 30) {
+    const rest = compute({ ...S, m:36 }).net;
+    toast(`🎁 Kuruluş desteği 6 ay sonra bitiyor. Bugünkü şehirle aylık sonuç ${sgn(Math.round(rest))}${fmtMoney(rest)} olur.`, rest < 0);
+  }
   if (S.m === 36) { toast('🎁 Kuruluş desteği sona erdi. Artık şehir kendi ayakları üzerinde!'); pressTweet(`🏛️ ${S.city} Belediyesi'nin kuruluş desteği bu ay sona erdi. Gözler bütçede! #${ascii(S.city)}`); }
   if (S.m === 48 || S.m === 72) toast('📈 Halkın beklentileri yükseldi: bakım giderleri ve krizler artıyor.', true);
   if (S.m % 12 === 0) pressTweet(`🎆 ${START_YEAR + S.m / 12} yılına girdik! ${S.city} nüfusu ${fmt(S.pop)} kişi. #YeniYıl`);
@@ -1563,6 +1599,7 @@ function simulateMonth() {
   const nx = TIERS[S.tier + 1];
   if (nx && S.pop >= nx.req.pop && S.money >= nx.req.money) { setTimeout(() => confetti(90), 400); S.tier++; logEv(nx.icon, `${S.city} artık bir ${nx.name}`); buildMap(true); queueModal(tierModal); }
 
+  if (S.money < 0 && canRescue()) rescue();
   if (S.money <= BANKRUPT) return gameOver('Belediye İflas Etti', '💸', 'Kasada para kalmadı, maaşlar ödenemedi. Bakanlık belediyeye kayyum atadı.');
   tickMega(); storyTick(); scenTick(); try { weatherTick(); } catch (e) {}
   Object.keys(S.mega || {}).forEach(k => { if (S.mega[k].st >= 3) placeLandmark(k, true); });
@@ -2859,6 +2896,11 @@ function renderBuild() {
     <div><div class="tn"><span>Yıkım</span><span class="price" style="color:var(--warn)">%50 iade</span></div><div class="tags"><span class="tag">Yapıyı kaldır</span></div></div></button>`;
   setHTML($('pane-build'), html);
 }
+// Bir ekip ya da müdür eklenince aylık sonucun ne olacağı: karar anında görünür
+function netAfter(change) {
+  const now = compute(S).net, next = compute({ ...S, ...change }).net, v = x => `${sgn(Math.round(x))}${fmtMoney(x)}`;
+  return `<span class="${next < 0 ? 'neg' : 'mut'}">Aylık sonuç ${v(now)} → ${v(next)}</span>`;
+}
 function renderTeams() {
   const html = TEAM_ORDER.map(k => {
     const n = S.teams[k], b = busyTeam(k);
@@ -2872,7 +2914,7 @@ function renderTeams() {
         <button class="mini" data-hire="${k}" ${S.money < HIRE_COST ? 'disabled' : ''}>+ ${fmtMoney(HIRE_COST)}</button>
         <button class="mini red" data-fire="${k}" ${n - b <= 0 ? 'disabled' : ''}>− Çıkar</button>
       </div></div>`;
-  }).join('') + `<div class="pane-note">👮🧹🔧🤝 ekipler vatandaş şikayetlerine, 🚒 Acil Müdahale ekipleri krizlere gönderilir. Her ekip ayda ${fmtMoney(SALARY)} maaş alır.</div>`;
+  }).join('') + `<div class="pane-note">👮🧹🔧🤝 ekipler vatandaş şikayetlerine, 🚒 Acil Müdahale ekipleri krizlere gönderilir. Her ekip ayda ${fmtMoney(SALARY)} maaş alır. Bir ekip daha alırsan: ${netAfter({ teams:{ ...S.teams, fen:S.teams.fen + 1 } })}</div>`;
   setHTML($('pane-teams'), html);
 }
 function renderManagers() {
@@ -2881,7 +2923,7 @@ function renderManagers() {
     return `<div class="row-card ${locked ? 'locked' : ''} ${has ? 'done' : ''}">
       <div class="si">${locked ? '🔒' : m.i}</div>
       <div style="min-width:0"><div class="sn">${m.n}</div><div class="ss">${m.d}</div>
-        <div class="ss" style="margin-top:4px">${locked ? `🔒 ${TIERS[m.tier].name} kademesinde` : has ? `✅ Görevde · ${fmtMoney(m.sal)}/ay` : `Maaş: ${fmtMoney(m.sal)}/ay`}</div></div>
+        <div class="ss" style="margin-top:4px">${locked ? `🔒 ${TIERS[m.tier].name} kademesinde` : has ? `✅ Görevde · ${fmtMoney(m.sal)}/ay` : `Maaş: ${fmtMoney(m.sal)}/ay<br>${netAfter({ managers:{ ...S.managers, [k]:true } })}`}</div></div>
       <div class="acts">${locked ? '' : has
         ? `<button class="mini red" data-unmgr="${k}">Görevden al</button>`
         : `<button class="mini primary" data-mgr="${k}" ${S.money < m.hire ? 'disabled' : ''}>Ata · ${fmtMoney(m.hire)}</button>`}</div></div>`;
@@ -3202,7 +3244,7 @@ function renderSide() {
     `<div class="row total"><span class="l">Hedef mutluluk</span><span class="${r.target >= 50 ? 'pos' : 'neg'}">%${Math.round(r.target)}</span></div>`);
 
   const fr = (l, v) => `<div class="row"><span class="l">${l}</span><span class="${v >= 0 ? 'pos' : 'neg'}">${sgn(v)}${fmtMoney(v)}</span></div>`;
-  setHTML($('finance'), fr('🏠 Vergi geliri', r.tax) + (r.parkSyn > 0.001 ? `<div class="row"><span class="l">🌳 Park sinerjisi (vergiye dahil)</span><span class="pos">+%${(r.parkSyn * 100).toFixed(1).replace('.', ',')}</span></div>` : '') + fr('🏘️ Emlak vergisi', r.property) + fr('🏭 İşletme gelirleri', r.business) + (r.megaInc ? fr('🏗️ Mega proje & festival gelirleri', r.megaInc) : '') + (r.support > 0.5 ? fr('🎁 Kuruluş desteği', r.support) : '') + fr('🔧 Bakım giderleri', -r.upkeep) + fr('🏙️ Kentsel hizmetler', -r.services) +
+  setHTML($('finance'), fr('🏠 Vergi geliri', r.tax) + (r.parkSyn > 0.001 ? `<div class="row"><span class="l">🌳 Park sinerjisi (vergiye dahil)</span><span class="pos">+%${(r.parkSyn * 100).toFixed(1).replace('.', ',')}</span></div>` : '') + fr('🏘️ Emlak vergisi', r.property) + fr('🏭 İşletme gelirleri', r.business) + (r.megaInc ? fr('🏗️ Mega proje & festival gelirleri', r.megaInc) : '') + (r.support > 0.5 ? fr(S.m < 36 ? '🎁 Kuruluş desteği' : '🎁 Köy desteği', r.support) : '') + fr('🔧 Bakım giderleri', -r.upkeep) + fr('🏙️ Kentsel hizmetler', -r.services) +
     (r.heating ? fr('🔥 Kış ısınma gideri', -r.heating) : '') + fr('👷 Ekip maaşları', -r.teamN * SALARY) + (r.mgrSal ? fr('🎖️ Müdür maaşları', -r.mgrSal) : '') +
     `<div class="row total"><span class="l">Net / ay</span><span class="${r.net >= 0 ? 'pos' : 'neg'}">${sgn(r.net)}${fmtMoney(r.net)}</span></div>
      <div class="pane-note">İşsizlik: <b style="color:${r.unemp > .25 ? 'var(--bad)' : 'var(--text)'}">%${Math.round(r.unemp * 100)}</b> · Enerji verimi: <b style="color:${r.eff < 1 ? 'var(--bad)' : 'var(--ok)'}">%${Math.round(r.eff * 100)}</b>${r.disc ? ` · <span class="neg">🚫 ${r.disc} bağlantısız yapı</span>` : ''}</div>`);
@@ -3717,7 +3759,8 @@ function advisorTips() {
   const r = compute(S), T = [], add = (pri, i, t, cls = '') => T.push({ pri, i, t, cls });
   const sz = size(), cityRes = activeIdx().filter(i => S.grid[i] && B[S.grid[i]].res);
   if (r.eff < 1) add(10, '⚡', `Başkanım, elektrik yetmiyor! Binaların bir kısmı karanlıkta. Bir <b>santral</b> ya da <b>rüzgâr türbini</b> şart.`, 'hot');
-  if (r.net < 0) add(9, '💸', `Kasadan ayda <b>${fmtMoney(-r.net)}</b> eksiliyor. Vergileri biraz artırmak ya da yeni iş yerleri açmak lazım.`, 'hot');
+  if (S.money < 0) add(10, '🏦', 'Kasa eksideyken yapı kurulamıyor. Boştaki bir <b>ekibi azaltmak</b> her ay maaş kazandırır; bir yapıyı kaldırınca da bedelinin yarısı geri gelir.', 'hot');
+  if (r.net < 0) add(9, '💸', `Kasadan ayda <b>${fmtMoney(-r.net)}</b> eksiliyor. Yeni bir <b>fabrika</b> ya da <b>pazar</b> gelir getirir; konutlar da vergi kazandırır.`, 'hot');
   const disc = activeIdx().filter(i => S.grid[i] && S.grid[i] !== 'road' && !connected(S, i)).length;
   if (disc) add(8, '🚫', `<b>${disc}</b> bina yola bağlı değil, boşa duruyor. Yanlarına bir parça yol döşeyelim mi?`, 'hot');
   const noisy = cityRes.filter(i => nearAny(S, i, isPoll, 1, sz)).length;
