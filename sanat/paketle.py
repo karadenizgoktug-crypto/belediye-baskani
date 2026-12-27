@@ -26,7 +26,7 @@ class Pack:
         s.n = pg + 1; return pos
 meta = {}; col, sh, imgs, shi = [], [], {}, {}
 for j in sorted(glob.glob(f'{src}/*.json')):
-    n = os.path.basename(j)[:-5]; I = json.load(open(j)); W, H = I['W'], I['H']; meta[n] = dict(h=I.get('hubs') or None, c=I.get('chim') or None)
+    n = os.path.basename(j)[:-5]; I = json.load(open(j)); W, H = I['W'], I['H']; ANC = I.get('anc', 96); meta[n] = dict(h=I.get('hubs') or None, c=I.get('chim') or None, f=I.get('fl') or None)
     for lay in 'og':
         S = {s: load(f'{src}/{n}.{lay}.{s}.png') or load(f'{src}/{n}.{lay}.yaz.png') if s != 'kis' else load(f'{src}/{n}.{lay}.{s}.png') for s in SE}; L = load(f'{src}/{n}.{lay}.isik.png')
         if L is not None and L.width != W: L = L.resize((W, H), Image.BILINEAR)
@@ -64,7 +64,7 @@ for pg in range(P2.n):   # R=gölge  (ışık lekeleri ayrı resimde)
         if k[1] == 's': A.paste(im.crop(bb).getchannel('A'), (x, y))
         else:   # ışık lekesi: kenarda yumuşakça sönsün, kırpma çizgisi görünmesin
             any_ = 1; q = np.asarray(im.crop(bb).convert('RGB').resize((w, h), Image.BOX)).astype(np.float32); fx, fy = np.minimum(np.arange(w), np.arange(w)[::-1]) / (w * .22), np.minimum(np.arange(h), np.arange(h)[::-1]) / (h * .22); f = np.clip(fx, 0, 1)[None, :] * np.clip(fy, 0, 1)[:, None]; f = f * f * (3 - 2 * f)
-            q = np.maximum(q - 3, 0) * f[..., None]; B.paste(Image.fromarray(np.clip(q, 0, 255).astype(np.uint8)), (x, y))
+            q = np.maximum(q - 3, 0); q = 165 * (1 - np.exp(-q / 170)) * f[..., None] * np.array([1.0, .86, .66]); B.paste(Image.fromarray(np.clip(q, 0, 255).astype(np.uint8)), (x, y))
     Image.merge('RGB', (A, A, A)).save(f'{dst}/golge-{pg}.webp', quality=80, method=4); B.save(f'{dst}/leke-{pg}.webp', quality=80, method=4)
 for k, (p, x, y, w, h) in ps.items(): meta[k[0]][k[1]] += [p, x, y, w, h]
 for m in meta.values():

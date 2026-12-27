@@ -81,20 +81,39 @@ def road(k, mask, city=True):
     if city and n and R.random() < 2: k.cyl('conc_d', .06, .08, 0, .026, z + .0002, 14)
     k.ground = False
 
-def bridge(k, *_):
-    """Oyun x ekseni boyunca akan derenin üstünden geçen taş köprü (yol oyun y ekseninde)."""
-    k.ground = False; a = .2
-    L = 2.2
-    k.box('asph_d', 0, 0, .02, L, .4, .02); 
-    for s in (-1, 1):
-        k.box('stone', 0, s * .225, -.17, L, .05, .26); k.box('curb', 0, s * .225, .09, L + .03, .062, .014)
-        for x in (-1.1, -.37, .37, 1.1): k.box('stone', x, s * .225, -.17, .07, .075, .31); k.box('curb', x, s * .225, .14, .085, .09, .016)
-    for x in (-.72, 0, .72): 
-        for i in range(12):
-            t0, t1 = math.pi * i / 12, math.pi * (i + 1) / 12; r = .27
-            k.face('kemer', [(x + r * math.cos(t0), .2515, -.17 + .2 * math.sin(t0)), (x + r * math.cos(t1), .2515, -.17 + .2 * math.sin(t1)), (x, .2515, -.17)][::-1])
-            q = [(x + rr * math.cos(t), .2530, -.17 + rr * .74 * math.sin(t)) for rr, t in ((r, t0 + .02), (r, t1 - .02), (r + .035, t1 - .02), (r + .035, t0 + .02))]; k.face('curb', q)   # kemer taşları
-    for i in range(9): k.box('line', -.96 + i * .24, 0, .04, .12, .011, .001)
+BH = .21
+def bz(x): return BH * (1 + math.cos(math.pi * x / 1.25)) / 2 if abs(x) < 1.25 else 0.
+ARCH = [(0, .30, .165), (-.66, .20, .085), (.66, .20, .085)]      # merkez, yarı açıklık, yükseklik
+def intr(x):
+    for c, r, h in ARCH:
+        if abs(x - c) < r: return h * math.sqrt(max(0, 1 - ((x - c) / r) ** 2))
+    return -.03
+def bridge(k, front=False):
+    """Kemerli, hafif kambur taş köprü. Su düzlemi z=0; gözlerin arasından dere görünür. front: yalnız öndeki korkuluk (araçların önüne çizilir)."""
+    k.ground = False; n = 150; L = 1.5; W = .235; xs = [-L + 2 * L * i / n for i in range(n + 1)]
+    for a, b in zip(xs, xs[1:]):
+        za, zb = bz(a), bz(b); end = max(abs(a), abs(b)) > 1.26   # uçlar: düz toprak yol
+        if not front:
+            for y0, y1, m, o in ((-.245, .245, 'dirt' if end else 'curb', .003), (-.2, .2, 'asph_d', .0062)): k.face(m, [(a, y0, za + o), (b, y0, zb + o), (b, y1, zb + o), (a, y1, za + o)], [(a, y0), (b, y0), (b, y1), (a, y1)])
+        if end: continue
+        for s in ((1,) if front else (-1, 1)):
+            y = s * W; q = lambda yy, z0, z1, z2, z3, m: k.face(m, ([(a, yy, z0), (b, yy, z1), (b, yy, z2), (a, yy, z3)][::-1] if s > 0 or yy > 0 else [(a, yy, z0), (b, yy, z1), (b, yy, z2), (a, yy, z3)]), [(a, z0), (b, z1), (b, z2), (a, z3)])
+            if not front: q(y + .022, intr(a), intr(b), zb, za, 'stone'); q(y - .022, za, zb, zb + .05, za + .05, 'stone') if s < 0 else None
+            if s < 0 or front:
+                q(y + .022, za, zb, zb + .05, za + .05, 'stone'); q(y - .022, za, zb, zb + .05, za + .05, 'stone') if front else None
+                k.face('curb', [(a, y - .03, za + .056), (b, y - .03, zb + .056), (b, y + .03, zb + .056), (a, y + .03, za + .056)]); k.face('curb', [(a, y + .03, za + .046), (b, y + .03, zb + .046), (b, y + .03, zb + .056), (a, y + .03, za + .056)][::-1])
+        if not front and intr((a + b) / 2) > -.02: k.face('stone', [(a, -W, intr(a)), (b, -W, intr(b)), (b, W, intr(b)), (a, W, intr(a))][::-1], [(a * 3, 0), (b * 3, 0), (b * 3, .5), (a * 3, .5)])
+    for x in (-1.25, 1.25):
+        for s in ((1,) if front else (-1,)): k.box('stone', x, s * W, 0, .075, .075, .10); k.box('curb', x, s * W, .10, .09, .09, .016); k.sph('curb', x, s * W, .125, .025, 1, 10)
+    if front: return
+    for c, r, h in ARCH:      # kemer taşları
+        m = 15
+        for i in range(m):
+            t0, t1 = math.pi * (i + .06) / m, math.pi * (i + .94) / m; k.face('curb', [(c + rr * math.cos(t), W + .025, max(-.03, (h + rr - r) * math.sin(t))) for rr, t in ((r, t0), (r, t1), (r + .034, t1), (r + .034, t0))])
+    for x in (-.40, .40): k.cyl('stone', x, W + .01, -.03, .062, .13, 10, .055); k.cyl('curb', x, W + .01, .10, .062, .03, 10, .01)   # sel yaran
+    k.box('curb', 0, W + .024, bz(0) - .006, .05, .006, .045)
+    for i in range(12):
+        x = -1.375 + i * .25; h2 = .0625; k.face('line', [(x - h2, -.0055, bz(x - h2) + .0085), (x + h2, -.0055, bz(x + h2) + .0085), (x + h2, .0055, bz(x + h2) + .0085), (x - h2, .0055, bz(x - h2) + .0085)])
 
 def field(k, kind, *_):
     k.ground = True; R = k.rng; se = k.season
@@ -117,7 +136,10 @@ def field(k, kind, *_):
         if se != 'kis':
             for i in range(9):
                 for j in range(13): k.leafblob(['leaf_fr', 'leaf', 'leaf_olive'][i % 3], -.44 + i * .11, -.46 + j * .077, .02, .024, 26, .012, core=False)
-    elif kind == 'nadas': k.box('soil', 0, 0, 0, 1., 1., .003); k.ground = False
+    elif kind == 'nadas':
+        k.box('soil' if se in ('ilkbahar', 'kis') else 'dirt', 0, 0, 0, 1., 1., .003); k.ground = False
+        if se in ('yaz', 'sonbahar'):
+            for i in range(22): rowleaf(k, 'basak', -.477 + i * .0455, 50, .012)
     elif kind == 'zeytin':
         k.ground = False
         for i in range(3):
@@ -152,8 +174,9 @@ def nature(k, kind, *_):
         if k.season in ('ilkbahar', 'yaz'): k.flowers(0, 0, .26, .26, 34 if k.season == 'ilkbahar' else 18, ('fl_r', 'fl_y', 'fl_w') if k.season == 'ilkbahar' else ('fl_y', 'fl_w', 'fl_p'))
     elif kind == 'tas':
         for i in range(4): k.sph('stone_r', R.uniform(-.06, .06), R.uniform(-.06, .06), 0, R.uniform(.015, .04), .75, 7, sx=1.2)
-    elif kind == 'balya':
-        for i, (x, y) in enumerate(((-.12, -.05), (.1, .1), (.05, -.16))): k.cyl('saman', x, y - .04, .045, .045, .08, 16, ax='y')
+    elif kind in ('balya', 'balya2'):
+        if k.season in ('ilkbahar', 'kis'): return
+        for i, (x, y) in enumerate(((-.12, -.05), (.1, .1)) if kind == 'balya' else ((.03, 0),)): k.cyl('saman', x, y - .04, .045, .045, .08, 16, ax='y')
     elif kind == 'saz':
         import numpy as np
         for i in range(7): x, y = R.uniform(-.08, .08), R.uniform(-.08, .08); k.leaves.setdefault(('leaf_fr' if k.season in ('yaz', 'ilkbahar') else 'basak', False), []); blade(k, 'leaf_fr' if k.season in ('yaz', 'ilkbahar') else 'basak', x, y, 14, .11)

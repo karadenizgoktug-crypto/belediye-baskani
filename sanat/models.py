@@ -118,6 +118,9 @@ def facade(k, side, f, u0, u1, z0, z1, nu, nz, frame='trim', m='curtain', mon='c
             else: k.box(mm, a, f + .002, b, du - gap, .006, dz - gap)
 
 def residence(k, v=0, lv=1):
+    if v == 2: return residence_round(k, lv)
+    if v == 3: return residence_slab(k, lv)
+    if v == 4: return residence_terrace(k, lv)
     n = (11, 14, 18)[lv - 1]; F = .125; lot(k, 'paver_g'); cx, cy = -.06, -.06; W = .50; H = F * n + .1; k.lit = .4; fr = 'white' if v == 0 else 'wall_grey'; gm, go = ('curtain', 'curtain_on') if v == 0 else ('curtain2', 'curtain_on')
     k.ground = True; k.box('grass', .36, 0, 0, .2, .9, .012); k.box('grass', -.1, .37, 0, .7, .18, .012); k.box('pool', .36, -.18, .012, .11, .3, .004); k.box('trim', .36, -.18, .011, .14, .33, .004); k.ground = False
     k.box('stone', cx, cy, 0, W + .06, W + .06, .10); facade(k, 'x', cx + W / 2 + .03, cy - .25, cy + .25, .015, .09, 5, 1, mon='glass_on', lit=1); facade(k, 'y', cy + W / 2 + .03, cx - .25, cx + .25, .015, .09, 5, 1, mon='glass_on', lit=1); k.box('trim', cx, cy, .10, W + .09, W + .09, .012)
@@ -181,7 +184,7 @@ def park(k, v=0, lv=1):
     lot(k, 'grass_r', 'curb'); k.ground = True
     if v == 0:   # süs havuzu + çınar
         k.box('paver', 0, 0, 0, .13, .97, .010); k.box('paver', 0, 0, 0, .97, .13, .010); k.cyl('paver', 0, 0, 0, .21, .012, 28); k.ground = False
-        k.cyl('stone', 0, 0, 0, .125, .034, 24); k.cyl('water', 0, 0, .034, .108, .002, 24); k.cyl('trim', 0, 0, .03, .018, .07, 12); k.cyl('trim', 0, 0, .1, .02, .012, 16, .05); k.cyl('water', 0, 0, .112, .045, .002, 16); k.cyl('white', 0, 0, .112, .006, .05, 8, .002); k.leafblob('fl_w', 0, 0, .13, .03, 60, .005, core=False)
+        k.cyl('stone', 0, 0, 0, .125, .034, 24); k.cyl('water', 0, 0, .034, .108, .002, 24); k.cyl('trim', 0, 0, .03, .018, .07, 12); k.cyl('trim', 0, 0, .1, .02, .012, 16, .05); k.cyl('water', 0, 0, .112, .045, .002, 16); None
         for a, b, t, h in ((-.33, -.32, 'oak', .50), (.33, -.33, 'fruit', .34), (-.34, .33, 'fruit', .36)): k.tree(a, b, h, t, limed=t == 'fruit')
         k.flowers(.30, .30, .22, .22, 130); k.flowers(-.18, -.18, .08, .08, 25); k.bush(.42, .13, .04); k.bush(.14, .42, .04)
         for x, y, r in ((.12, .3, 90), (.3, .1, 0), (-.12, -.28, 90)): bench(k, x, y, r)
@@ -247,9 +250,11 @@ def power(k, v=0, lv=1):
         k.cyl('dark', x, y, h * .93, pr[-1][0] * .95, .002, 28)
         for i in range(14): a = 2 * math.pi * i / 14; k.box('conc_d', x + math.cos(a) * r, y + math.sin(a) * r, 0, .01, .01, .03)
         k.chim.append((x, y, h))
-    if lv == 1: cool(-.20, -.18, .22, .52)
-    elif lv == 2: cool(-.25, -.25, .19, .50); cool(-.24, .18, .19, .50)
-    else: cool(-.25, -.25, .20, .60); cool(-.24, .19, .20, .60); 
+    if lv == 1: return powerhouse(k)
+    if lv == 2:
+        cool(-.24, -.24, .19, .44); k.box('brick', -.25, .20, 0, .26, .28, .16); k.gable('roof_grey', 'brick', -.25, .20, .16, .26, .28, .07, .025, 'y'); [k.win('x', -.12, .20 + u, .04, .05, .08, 'trim', True, 'glass_on') for u in (-.08, 0, .08)]; [k.win('y', .34, -.25 + u, .04, .05, .08, 'trim', True, 'glass_on') for u in (-.07, .07)]
+        k.cyl('white', -.02, .30, 0, .032, .56, 16, .022); k.cyl('red', -.02, .30, .45, .0245, .035, 16, .0235); k.chim.append((-.02, .30, .57))
+    else: cool(-.25, -.25, .19, .48); cool(-.24, .19, .19, .48)
     x0, y0 = (.12, .2) if lv == 1 else (.2, -.22)
     k.box('wall_cream', x0 + .05, y0, 0, .32, .34, .17); k.box('trim', x0 + .05, y0, .17, .34, .36, .012, top='roof_flat')
     for u in (-.1, 0, .1): k.win('x', x0 + .21, y0 + u, .06, .06, .07, 'dark'); k.win('y', y0 + .17, x0 + .05 + u, .06, .06, .07, 'dark')
@@ -262,6 +267,125 @@ def power(k, v=0, lv=1):
         k.box('metal', bx, y, .28, .15, .007, .007); k.box('metal', bx, y, .22, .12, .007, .007)
     for dx in (-.05, 0, .05): k.box('dark', bx + dx, by, .286, .002, .32, .002)
     k.fence('steel', [(.47, -.47), (.47, .47), (-.1, .47)], .06, .05); k.tree(-.42, .43, .28, 'cypress'); k.bush(-.3, .43, .035); k.person(.4, .4, 'yellow', 'blue', 30)
+
+def powerhouse(k):
+    """Köy santrali: tuğla makine binası, tek baca, küçük trafo sahası"""
+    k.ground = True; k.box('grass_r', .02, .40, 0, .96, .16, .012); k.ground = False
+    W, D, H, cx, cy = .40, .50, .20, -.20, -.14; X, Y = cx + W / 2, cy + D / 2
+    k.box('stone', cx, cy, 0, W + .014, D + .014, .035); k.box('brick', cx, cy, .03, W, D, H - .03); k.gable('roof', 'brick', cx, cy, H, W, D, .13, .035, 'y')
+    for u in (-.17, -.06, .05): k.win('x', X, cy + u, .055, .06, .10, 'trim', True, 'glass_on')
+    k.door('x', X, cy + .17, .012, .075, .115, 'teal'); [k.win('y', Y, cx + u, .06, .06, .10, 'trim', True, 'glass_on') for u in (-.10, .10)]; k.cyl('neon_w', cx, Y + .002, H + .045, .028, .006, 18, ax='y')
+    for q in (-.13, 0, .13): k.cyl('steel', cx, cy + q, H + .125, .014, .035, 10); k.cyl('steel', cx, cy + q, H + .16, .022, .008, 10, .012)
+    k.cyl('brick', -.36, .235, 0, .042, .50, 18, .027); k.cyl('trim', -.36, .235, .49, .033, .014, 18); k.chim.append((-.36, .235, .51))
+    k.box('wall_cream', .06, .24, 0, .18, .16, .12); k.hip('roof', .06, .24, .12, .18, .16, .06, .02); k.win('x', .15, .24, .04, .05, .05); k.door('y', .32, .06, .01, .045, .08)
+    bx, by = .30, -.22
+    for i in range(2): k.box('steel', bx, by - .09 + i * .16, 0, .09, .085, .075); [k.box('conc_d', bx + .048, by - .09 + i * .16 - .03 + q * .015, .01, .006, .008, .055) for q in range(5)]; [k.cyl('orange', bx - .025 + q * .025, by - .09 + i * .16, .075, .006, .03, 8) for q in range(3)]
+    for y in (by - .18, by + .17):
+        for dx in (-.055, .055): k.box('metal', bx + dx, y, 0, .007, .007, .27)
+        k.box('metal', bx, y, .25, .16, .007, .007); k.box('metal', bx, y, .20, .13, .007, .007)
+    for dx in (-.055, 0, .055): k.box('dark', bx + dx, by, .256, .002, .35, .002)
+    k.fence('steel', [(.47, -.47), (.47, .10)], .055, .05); k.fence('steel', [(.47, .10), (.16, .10)], .055, .05)
+    k.tree(.36, .36, .36, 'oak', limed=True); k.tree(-.42, .42, .28, 'cypress'); k.bush(-.12, .42, .035); k.bush(.2, .43, .03); k.person(.22, .17, 'yellow', 'blue', 30); k.box('wood_l', .16, -.02, 0, .05, .05, .04); k.box('wood_l', .17, .04, 0, .04, .04, .035)
+
+def tower_base(k, cx, cy, W, D, green=True):
+    k.ground = True; k.box('grass', .36, 0, 0, .2, .9, .012); k.box('grass', -.1, .37, 0, .7, .18, .012); k.ground = False
+    k.box('stone', cx, cy, 0, W + .06, D + .06, .10); facade(k, 'x', cx + W / 2 + .03, cy - D / 2, cy + D / 2, .015, .09, 5, 1, mon='glass_on', lit=.8); facade(k, 'y', cy + D / 2 + .03, cx - W / 2, cx + W / 2, .015, .09, 5, 1, mon='glass_on', lit=.8); k.box('trim', cx, cy, .10, W + .09, D + .09, .012); k.door('y', cy + D / 2 + .035, cx, .012, .1, .085, 'glass_on', canopy='trim')
+
+def residence_round(k, lv):
+    """Yuvarlak kule: her katta beyaz balkon halkası"""
+    n = (10, 14, 17)[lv - 1]; F = .125; lot(k, 'paver_g'); cx, cy, r = -.06, -.06, .25; k.lit = .4
+    k.ground = True; k.cyl('grass', .33, .33, 0, .13, .012, 24); k.box('grass', .38, -.16, 0, .16, .6, .012); k.box('grass', -.18, .38, 0, .56, .16, .012); k.ground = False
+    k.cyl('stone', cx, cy, 0, r + .05, .10, 36); k.cyl('trim', cx, cy, .10, r + .07, .012, 36)
+    for i in range(36):
+        a, b = 2 * math.pi * i / 36, 2 * math.pi * (i + .82) / 36; q = r + .052; k.face('glass_on' if i % 3 else 'glass', [(cx + q * math.cos(a), cy + q * math.sin(a), .018), (cx + q * math.cos(b), cy + q * math.sin(b), .018), (cx + q * math.cos(b), cy + q * math.sin(b), .088), (cx + q * math.cos(a), cy + q * math.sin(a), .088)])
+    N = 30; k.cyl('wall_grey', cx, cy, .1, r - .004, F * n, 30)
+    for f in range(n):
+        z = .112 + f * F; k.cyl('trim', cx, cy, z - .010, r + .035, .014, 40)
+        for i in range(N):
+            a, b = 2 * math.pi * (i + .06) / N, 2 * math.pi * (i + .94) / N; m = 'curtain_on' if k.rng.random() < .34 else 'curtain2'; k.face(m, [(cx + r * math.cos(a), cy + r * math.sin(a), z + .006), (cx + r * math.cos(b), cy + r * math.sin(b), z + .006), (cx + r * math.cos(b), cy + r * math.sin(b), z + F - .012), (cx + r * math.cos(a), cy + r * math.sin(a), z + F - .012)])
+        for i in range(40):
+            a, b = 2 * math.pi * i / 40, 2 * math.pi * (i + 1) / 40; q = r + .034
+            if (i + f * 2) % 10 < 7: k.face('trim', [(cx + q * math.cos(a), cy + q * math.sin(a), z + .002), (cx + q * math.cos(b), cy + q * math.sin(b), z + .002), (cx + q * math.cos(b), cy + q * math.sin(b), z + .036), (cx + q * math.cos(a), cy + q * math.sin(a), z + .036)])
+        if f % 2:
+            a = k.rng.uniform(-.3, 1.9); k.bush(cx + (r + .02) * math.cos(a), cy + (r + .02) * math.sin(a), .015, 'leaf', 60, z + .04)
+    H = .112 + n * F; k.cyl('trim', cx, cy, H - .01, r + .04, .02, 40, top='roof_flat'); k.cyl('wall_white', cx, cy, H, r * .6, .10, 30); k.cyl('trim', cx, cy, H + .10, r * .66, .012, 30, top='roof_flat'); [k.bush(cx + .19 * math.cos(a), cy + .19 * math.sin(a), .03, 'leaf', 130, H + .03) for a in (0, .8, 1.6, 2.4, -.8)]
+    k.cyl('metal', cx, cy, H + .11, .006, .14, 8, .003)
+    k.tree(.34, .34, .34, 'oak'); k.tree(.38, -.38, .32, 'pine'); k.tree(-.38, .40, .32, 'cypress'); k.tree(-.2, .40, .28, 'fruit', limed=True); k.lamp(.22, .42, .2, -45); k.hedge((.45, -.1), (.45, .12)); k.flowers(.38, -.16, .1, .2, 50)
+
+def residence_slab(k, lv):
+    """Sıcak renkli, köşe balkonlu dikdörtgen blok"""
+    n = (9, 12, 15)[lv - 1]; F = .125; cx, cy, W, D = -.06, -.06, .40, .56; lot(k, 'paver_g'); k.lit = .42; tower_base(k, cx, cy, W, D); H = .112 + n * F; X, Y = cx + W / 2, cy + D / 2
+    k.box('wall_cream', cx, cy, .1, W, D, H - .1); k.box('roof_new' if 0 else 'brick', X - .035, cy, .112, .085, .16, H - .06); k.box('brick', cx, Y - .035, .112, .12, .085, H - .06)
+    for f in range(n):
+        z = .118 + f * F
+        for u in (-.20, .20): k.balcony('x', X, cy + u, z, .14, .055, 'trim'); k.win('x', X, cy + u, z + .012, .10, .092, sill=False)
+        k.win('x', X + .0075, cy - .035, z + .03, .045, .07); k.win('x', X + .0075, cy + .035, z + .03, .045, .07)
+        for u in (-.135, .135): k.balcony('y', Y, cx + u, z, .115, .055, 'trim'); k.win('y', Y, cx + u, z + .012, .08, .092, sill=False)
+        k.win('y', Y + .0075, cx, z + .03, .05, .07)
+        if k.rng.random() < .35: k.bush(X + .035, cy + .2 + k.rng.uniform(-.04, .04), .013, k.rng.choice(['leaf', 'fl_r']), 50, z + .045)
+    k.box('trim', cx, cy, H, W + .03, D + .03, .014, top='roof_flat')
+    for a, b, w, d in ((cx, cy - .10, W * .7, .22), (cx, cy + .16, W * .5, .16)): k.box('wall_cream', a, b, H + .014, w, d, .10); k.hip('roof_new', a, b, H + .114, w, d, .06, .025)
+    k.box('steel', cx, cy + .02, H, .006, .006, .22); k.solar(cx + .1, cy + .05, H + .014)
+    k.tree(.36, .30, .36, 'oak', limed=True); k.tree(.38, -.34, .32, 'fruit', limed=True); k.tree(-.34, .38, .32, 'cypress'); k.tree(-.16, .39, .30, 'fruit', limed=True); k.car(.37, -.02, 90, 'car_2d6aa3'); k.car(.37, -.16, 90, 'car_e9e6de', 'hatch'); k.lamp(.22, .42, .2, -45)
+
+def residence_terrace(k, lv):
+    """Basamaklı yeşil teraslı ikiz kütle"""
+    n = (10, 13, 16)[lv - 1]; F = .125; cx, cy = -.06, -.06; lot(k, 'paver_g'); k.lit = .4; tower_base(k, cx, cy, .52, .52)
+    blocks = [(-.13, -.06, .34, .50, n), (.10, -.16, .24, .30, int(n * .72)), (.094, .08, .24, .22, int(n * .45))]
+    for bx, by, w, d, m in blocks:
+        H = .112 + m * F; X, Y = bx + w / 2, by + d / 2; k.box('wall_white', bx, by, .1, w, d, H - .1); nu, nv = max(2, round(d / .085)), max(2, round(w / .085))
+        for f in range(m):
+            z = .112 + f * F; facade(k, 'x', X, by - d / 2 + .012, by + d / 2 - .012, z + .022, z + F - .012, nu, 1, m='curtain4', mon='curtain4_on', lit=.32); facade(k, 'y', Y, bx - w / 2 + .012, bx + w / 2 - .012, z + .022, z + F - .012, nv, 1, m='curtain4', mon='curtain4_on', lit=.32)
+            k.box('wood_l', X + .004, by - d / 2 + .02, z, .012, .03, F); k.box('trim', bx, by, z, w + .034, d + .034, .012)
+        k.box('trim', bx, by, H, w + .034, d + .034, .012, top='grass_r')
+        for i in range(5): k.bush(bx + k.rng.uniform(-.4, .4) * w, by + k.rng.uniform(-.4, .4) * d, .030, k.rng.choice(['leaf', 'leaf_olive', 'leaf_fr']), 150, H + .03)
+        k.hedge((X - .01, by - d / 2 + .02), (X - .01, by + d / 2 - .02), .03, .02) if 0 else None
+    H = .112 + n * F; k.box('wall_white', -.16, -.1, H + .012, .2, .2, .09, top='roof_flat'); k.solar(-.16, -.12, H + .10); k.solar(-.16, -.02, H + .10)
+    k.tree(.37, .26, .34, 'oak'); k.tree(.38, -.36, .34, 'pine'); k.tree(-.36, .39, .30, 'cypress'); k.tree(-.12, .39, .30, 'fruit', limed=True); k.flowers(.38, -.1, .1, .24, 50); k.lamp(.22, .42, .2, -45); k.hedge((.45, -.2), (.45, .1))
+
+def finance_twist(k, lv):
+    """Dönerek yükselen kule"""
+    from mathutils import Matrix
+    n = (15, 18, 21)[lv - 1]; F = .10; lot(k, 'paver'); k.lit = .5; cx, cy = -.05, -.05; k.ground = True; k.box('grass_r', .39, 0, 0, .14, .9, .014); k.box('grass_r', -.05, .40, 0, .7, .12, .014); k.ground = False
+    k.cyl('stone', cx, cy, 0, .34, .09, 36); k.cyl('trim', cx, cy, .09, .355, .014, 36)
+    for i in range(36): a, b = 2 * math.pi * i / 36, 2 * math.pi * (i + .84) / 36; q = .342; k.face('glass_on', [(cx + q * math.cos(a), cy + q * math.sin(a), .014), (cx + q * math.cos(b), cy + q * math.sin(b), .014), (cx + q * math.cos(b), cy + q * math.sin(b), .082), (cx + q * math.cos(a), cy + q * math.sin(a), .082)])
+    for f in range(n):
+        w = .44 - .10 * f / n; z = .104 + f * F; ang = -20 + 75 * f / n
+        for q in range(4):
+            k.T = Matrix.Translation((cx, cy, 0)) @ Matrix.Rotation(math.radians(ang + 90 * q), 4, 'Z')
+            if q == 0: k.box('steel', 0, 0, z, w, w, F); k.box('trim', 0, 0, z - .004, w + .022, w + .022, .014)
+            facade(k, 'x', w / 2, -w / 2 + .006, w / 2 - .006, z + .012, z + F - .004, 6, 1, m='curtain4', mon='curtain4_on', lit=.3, gap=.006)
+    k.T = Matrix.Identity(4); H = .104 + n * F; k.T = Matrix.Translation((cx, cy, 0)) @ Matrix.Rotation(math.radians(55), 4, 'Z'); k.box('trim', 0, 0, H - .002, .36, .36, .016, top='roof_flat'); k.box('wall_white', 0, 0, H + .014, .2, .2, .07, top='roof_flat'); k.T = Matrix.Identity(4); k.cyl('metal', cx, cy, H + .08, .010, .24, 10, .003); k.box('neon_r', cx, cy, H + .32, .012, .012, .012)
+    for p in ((.39, -.32), (.39, -.05), (.39, .22), (-.3, .40), (-.02, .40)): k.tree(p[0], p[1], .27, 'fruit', limed=True)
+    k.lamp(.30, .34, .2, 45); k.person(.33, .1, 'dark', 'dark', 0); k.person(.31, -.2, 'blue', 'dark', 90); k.flowers(.39, .40, .1, .1, 40)
+
+def finance_twin(k, lv):
+    """Bronz camlı ikiz blok, aralarında köprü"""
+    H = (1.35, 1.65, 1.95)[lv - 1]; lot(k, 'paver'); k.lit = .5; k.ground = True; k.box('grass_r', .39, 0, 0, .14, .9, .014); k.box('grass_r', -.05, .40, 0, .7, .12, .014); k.ground = False
+    k.box('stone', -.06, -.06, 0, .62, .62, .10); facade(k, 'x', .25, -.33, .21, .012, .09, 6, 1, mon='glass_on', lit=.9); facade(k, 'y', .25, -.33, .21, .012, .09, 6, 1, mon='glass_on', lit=.9); k.box('trim', -.06, -.06, .10, .65, .65, .014, top='roof_flat')
+    for bx, by, w, d, h in ((-.18, -.06, .26, .50, H), (.10, -.10, .20, .36, H * .74)):
+        k.box('steel', bx, by, .11, w, d, h - .11); nz = round((h - .114) / .10); X, Y = bx + w / 2, by + d / 2
+        facade(k, 'x', X, by - d / 2, by + d / 2, .114, h, round(d / .05), nz, m='curtain3', mon='curtain3_on', lit=.3, gap=.007); facade(k, 'y', Y, bx - w / 2, bx + w / 2, .114, h, round(w / .05), nz, m='curtain3', mon='curtain3_on', lit=.3, gap=.007)
+        for q in range(0, nz, 5): z = .114 + q * (h - .114) / nz; k.box('trim', bx, by, z - .004, w + .02, d + .02, .010)
+        for a, b in ((X, by - d / 2), (X, by + d / 2), (bx - w / 2, Y)): k.box('trim', a, b, .11, .018, .018, h - .11 + .05)
+        k.box('trim', bx, by, h, w + .024, d + .024, .014, top='roof_flat'); k.box('trim', X, by, h + .04, .014, d, .010); k.box('trim', bx, Y, h + .04, w, .014, .010); k.box('conc_d', bx, by, h + .014, w * .5, d * .4, .05); [k.bush(bx + w * .3, by + u * d, .02, 'leaf', 90, h + .035) for u in (-.36, .36)]
+    k.cyl('metal', -.18, -.06, H + .06, .010, .26, 10, .003); k.box('neon_r', -.18, -.06, H + .32, .012, .012, .012)
+    for p in ((.39, -.32), (.39, -.05), (.39, .22), (-.3, .40), (-.02, .40)): k.tree(p[0], p[1], .27, 'fruit', limed=True)
+    k.lamp(.30, .34, .2, 45); k.person(.31, .1, 'dark', 'dark', 0); k.person(.31, -.2, 'teal', 'dark', 90); k.cyl('stone', .39, .41, 0, .05, .03, 18); k.cyl('water', .39, .41, .03, .04, .002, 18)
+
+def techpark_drum(k, lv):
+    """Yuvarlak, avlulu araştırma binası"""
+    n = (2, 3, 4)[lv - 1]; F = .13; lot(k, 'grass_r'); k.lit = .6; k.ground = True; k.box('paver_g', .08, .08, 0, .8, .8, .010); k.ground = False; cx, cy, r = -.10, -.10, .33; N = 30
+    for f in range(n):
+        z = f * F; q = r - .018 * f; k.cyl('white', cx, cy, z, q, F, 40, cap=False); 
+        for i in range(N): a, b = 2 * math.pi * (i + .05) / N, 2 * math.pi * (i + .95) / N; m = 'glass_cool' if k.rng.random() < .45 else 'curtain2'; e = q + .003; k.face(m, [(cx + e * math.cos(a), cy + e * math.sin(a), z + .022), (cx + e * math.cos(b), cy + e * math.sin(b), z + .022), (cx + e * math.cos(b), cy + e * math.sin(b), z + F - .026), (cx + e * math.cos(a), cy + e * math.sin(a), z + F - .026)])
+        k.cyl('trim', cx, cy, z + F - .012, q + .022, .014, 40, top='roof_flat')
+    H = F * n; k.cyl('trim', cx, cy, H, .19, .03, 30); k.sph('curtain2', cx, cy, H + .03, .17, .62, 22, True)
+    for i in range(11): a = 2 * math.pi * i / 11; [k.box('white', cx + math.cos(a) * .172 * math.cos(t), cy + math.sin(a) * .172 * math.cos(t), H + .03 + .107 * math.sin(t) - .003, .007, .007, .016) for t in [q * .13 for q in range(11)]]
+    for i in range(7): a = -.4 + i * .42; k.solar(cx + .255 * math.cos(a), cy + .255 * math.sin(a), H + .003, 0)
+    k.box('trim', cx + r + .03, cy, .10, .14, .16, .012); [k.box('trim', cx + r + .09, cy + u, 0, .01, .01, .10) for u in (-.06, .06)]; k.door('x', cx + r + .002, cy, .01, .09, .085, 'glass_cool')
+    if lv == 3: k.cyl('metal', cx, cy, H + .13, .006, .18, 8, .003); k.box('neon_b', cx, cy, H + .31, .012, .012, .012)
+    k.tree(.36, .36, .36, 'oak'); k.tree(-.4, .40, .32, 'cypress'); k.tree(.42, -.40, .32, 'pine'); k.tree(-.14, .41, .28, 'fruit', limed=True); k.flowers(.38, .06, .1, .16, 40); k.hedge((.46, -.24), (.46, .16)); k.person(.33, -.06, 'white', 'dark', 60); k.person(.34, -.14, 'blue', 'dark', 200); k.lamp(.26, .42, .2, 180)
 
 def school(k, v=0, lv=1):
     lot(k, 'paver_g'); k.lit = .75; F = .155; w = 'wall_yellow'
@@ -285,16 +409,19 @@ def school(k, v=0, lv=1):
 def mall(k, v=0, lv=1):
     lot(k, 'paver'); H = (.26, .32, .40)[lv - 1]; W, D, cx, cy = .78, .60, -.07, -.15; X, Y = cx + W / 2, cy + D / 2; k.lit = 1
     k.box('wall_grey', cx, cy, 0, W, D, H); k.box('white', cx, cy, H, W + .02, D + .02, .02, top='roof_flat'); k.box('purple', cx - .2, cy, .0, .30, D + .012, H + .03, top='roof_flat')
-    facade(k, 'x', X, cy - .27, cy + .27, .02, H - .05, 8, lv + 1, mon='curtain_on', lit=.75); facade(k, 'y', Y, cx - .04, X - .015, .02, H - .05, 6, lv + 1, mon='curtain_on', lit=.75)
+    facade(k, 'x', X, cy - .27, cy + .27, .02, H - .05, 8, lv + 1, mon='curtain_on', lit=.42); facade(k, 'y', Y, cx - .04, X - .015, .02, H - .05, 6, lv + 1, mon='curtain_on', lit=.42)
     # köşe cam silindir giriş
-    k.cyl('curtain_on', X - .03, Y - .03, 0, .12, H + .05, 24); 
+    k.cyl('steel', X - .03, Y - .03, 0, .117, H + .05, 24)
+    for i in range(24):
+        for q in range(lv + 2):
+            a, b, z0, z1 = 2 * math.pi * (i + .06) / 24, 2 * math.pi * (i + .94) / 24, (H + .05) * q / (lv + 2) + .005, (H + .05) * (q + 1) / (lv + 2) - .005; P = lambda t, z: (X - .03 + .12 * math.cos(t), Y - .03 + .12 * math.sin(t), z); k.face('curtain_on' if q == 0 or k.rng.random() < .35 else 'curtain', [P(a, z0), P(b, z0), P(b, z1), P(a, z1)])
     for z in (.10, .20, .30, .40): 
         if z < H: k.cyl('white', X - .03, Y - .03, z, .124, .010, 24)
     k.cyl('white', X - .03, Y - .03, H + .05, .135, .016, 24); k.cyl('steel', X - .03, Y - .03, H + .066, .09, .02, 20, .06)
     sign(k, 'AVM', 'y', Y + .012, cx - .2, H - .11, .085, 'neon_w'); sign(k, 'AVM', 'x', X + .010, cy - .08, H - .038, .035, 'neon_r')
     for i, c in enumerate(('red', 'yellow', 'blue')): k.box(c, cx - .31 + i * .085, Y + .012, .03, .06, .006, .10); 
     # çatı: tonoz ışıklık ve havalandırma
-    k.cyl('curtain_on', cx - .02, cy - .05, H + .02, .07, .46, 20, ax='x') if lv > 1 else None
+    [(k.cyl('curtain_on' if q % 3 == 1 else 'curtain', cx - .25 + q * .058, cy - .05, H + .02, .07, .050, 20, ax='x'), k.cyl('trim', cx - .20 + q * .058, cy - .05, H + .02, .073, .008, 20, ax='x')) for q in range(8)] if lv > 1 else None
     for i in range(2 + lv): k.box('metal', cx - .3 + i * .13, cy - .2, H + .02, .07, .07, .035); k.cyl('dark', cx - .3 + i * .13, cy - .2, H + .055, .024, .003, 14)
     for x in (-.4, -.24, -.08, .08): k.tree(x, .40, .25, 'fruit', limed=True)
     k.ground = True; k.box('asphalt', .40, -.1, 0, .16, .76, .011); [k.box('line', .40, -.44 + i * .11, 0, .14, .005, .012) for i in range(7)]; k.ground = False
@@ -349,6 +476,7 @@ def hospital(k, v=0, lv=1):
     k.tree(-.4, .36, .34, 'oak', limed=True); k.tree(-.22, .38, .3, 'fruit', limed=True); k.flowers(.32, .42, .18, .05, 40); k.hedge((-.44, .455), (-.14, .455)); k.person(.3, .1, 'white', 'white', 60); k.person(.34, .12, 'teal', 'teal', 200); k.lamp(.44, .1, .2, 180)
 
 def techpark(k, v=0, lv=1):
+    if v == 1: return techpark_drum(k, lv)
     lot(k, 'grass_r'); k.lit = .7; k.ground = True; k.box('paver_g', .1, .1, 0, .76, .76, .010); k.ground = False
     n = (3, 4, 5)[lv - 1]; F = .13; W, D, cx, cy = .50, .42, -.14, -.2
     for f in range(n):   # kaydırmalı katlar
@@ -369,7 +497,7 @@ def metro(k, v=0, lv=1):
     P = [(cy + W / 2 * math.cos(math.pi * i / n), .02 + .24 * math.sin(math.pi * i / n) ** .8) for i in range(n + 1)]
     for i in range(n):
         a, b = P[i], P[i + 1]
-        for q in range(5): x0, x1 = cx - L / 2 + q * L / 5 + .006, cx - L / 2 + (q + 1) * L / 5 - .006; k.face('curtain_on', [(x1, a[0], a[1]), (x1, b[0], b[1]), (x0, b[0], b[1]), (x0, a[0], a[1])])
+        for q in range(5): x0, x1 = cx - L / 2 + q * L / 5 + .006, cx - L / 2 + (q + 1) * L / 5 - .006; k.face('curtain_on' if (i * 2 + q) % 5 == 0 else 'curtain', [(x1, a[0], a[1]), (x1, b[0], b[1]), (x0, b[0], b[1]), (x0, a[0], a[1])])
         for q in range(6): xx = cx - L / 2 + q * L / 5; k.face('white', [(xx + .008, a[0], a[1] + .004), (xx + .008, b[0], b[1] + .004), (xx - .008, b[0], b[1] + .004), (xx - .008, a[0], a[1] + .004)]); k.face('white', [(xx + .008, a[0], a[1] - .012), (xx + .008, a[0], a[1] + .004), (xx + .008, b[0], b[1] + .004), (xx + .008, b[0], b[1] - .012)][::-1])
     k.face('dark', [(cx + L / 2 - .05, p[0] * 1.0, p[1]) for p in P]); 
     for i in range(6): k.box('concrete', cx + L / 2 + .02 - i * .012, cy, 0, .012, W * .7, .012 + .001 * i)
@@ -503,6 +631,8 @@ def lm_port(k, v=0, lv=1):
     k.person(.12, .3, 'orange', 'blue', 0); k.person(-.05, -.05, 'yellow', 'dark', 60); k.lamp(.13, -.44, .24, 180)
 
 def finance(k, v=0, lv=1):
+    if v == 1: return finance_twist(k, lv)
+    if v == 2: return finance_twin(k, lv)
     lot(k, 'paver'); k.lit = .5; H = (1.55, 1.85, 2.2)[lv - 1]; cx, cy = -.06, -.06; k.ground = True; k.box('grass_r', .39, 0, 0, .14, .9, .014); k.box('grass_r', -.05, .40, 0, .7, .12, .014); k.ground = False
     k.box('stone', cx, cy, 0, .62, .62, .09); facade(k, 'x', cx + .31, cy - .27, cy + .27, .012, .085, 6, 1, mon='glass_on', lit=1); facade(k, 'y', cy + .31, cx - .27, cx + .27, .012, .085, 6, 1, mon='glass_on', lit=1); k.box('trim', cx, cy, .09, .65, .65, .014)
     parts = [(.50, .104, H * .62), (.40, H * .62, H * .84), (.28, H * .84, H)]
@@ -515,4 +645,4 @@ def finance(k, v=0, lv=1):
     for p in ((.39, -.32), (.39, -.05), (.39, .22), (-.3, .40), (-.02, .40)): k.tree(p[0], p[1], .27, 'fruit', limed=True)
     k.cyl('stone', .39, .40, 0, .05, .03, 18); k.cyl('yellow', .39, .40, .03, .034, .008, 24); k.cyl('yellow', .385, .40, .075, .038, .012, 24, ax='x'); k.box('white', .399, .40, .055, .003, .008, .04); k.lamp(.28, .30, .2, 45); k.person(.28, .1, 'dark', 'dark', 0); k.person(.27, -.2, 'blue', 'dark', 90)
 
-BUILD = {'house': (house, 4, 3), 'apartment': (apartment, 3, 3), 'residence': (residence, 2, 3), 'market': (market, 1, 3), 'park': (park, 3, 1), 'factory': (factory, 1, 3), 'power': (power, 1, 3), 'school': (school, 1, 1), 'mall': (mall, 1, 3), 'wind': (wind, 1, 3), 'hospital': (hospital, 1, 1), 'techpark': (techpark, 1, 3), 'metro': (metro, 1, 1), 'stadium': (stadium, 1, 1), 'geo': (geo, 1, 1), 'cityhall': (cityhall, 1, 1), 'lm_rail': (lm_rail, 1, 1), 'lm_hosp': (lm_hosp, 1, 1), 'lm_port': (lm_port, 1, 1), 'finance': (finance, 1, 3)}
+BUILD = {'house': (house, 4, 3), 'apartment': (apartment, 3, 3), 'residence': (residence, 5, 3), 'market': (market, 1, 3), 'park': (park, 3, 1), 'factory': (factory, 1, 3), 'power': (power, 1, 3), 'school': (school, 1, 1), 'mall': (mall, 1, 3), 'wind': (wind, 1, 3), 'hospital': (hospital, 1, 1), 'techpark': (techpark, 2, 3), 'metro': (metro, 1, 1), 'stadium': (stadium, 1, 1), 'geo': (geo, 1, 1), 'cityhall': (cityhall, 1, 1), 'lm_rail': (lm_rail, 1, 1), 'lm_hosp': (lm_hosp, 1, 1), 'lm_port': (lm_port, 1, 1), 'finance': (finance, 3, 3)}

@@ -37,7 +37,7 @@ void main(){
   vec4 g=texture(uGrid,(w+24.)/64.);
   float macro=smoothstep(.30,.70,n1.r*.6+n2.g*.4);
   vec3 det=texture(uGrass,w*.5).rgb*2.*.6+texture(uGrass,mat2(.8,.6,-.6,.8)*w*.36+.37).rgb*2.*.4;
-  float fade=clamp(uTile/170.,.25,1.); det=mix(vec3(1.),det,.78*fade);
+  float fade=clamp(uTile/170.,.25,1.); det=mix(vec3(1.),det,.62*fade);
   vec3 c=season(uSea,macro,n2.r,0.);
   float dirt=smoothstep(.60,.72,n2.b*.55+n1.g*.45)*(1.-.8*g.r); vec3 dc=vec3(.66,.57,.40)*(.86+.28*n3.r);
   c=mix(c,dc,dirt*.55);
@@ -45,25 +45,26 @@ void main(){
   // uzak orman zemini
   c*=det;
   // kar
-  float sn=uSea.w; if(sn>.001){ float k=smoothstep(.36,.50,n2.r*.45+n3.g*.25+n1.b*.42+.09); vec3 sc=vec3(.915,.945,.99)*(.94+.09*n3.b)*mix(vec3(1.),det,.22); c=mix(c,sc,sn*k*.96); }
+  float sn=uSea.w; if(sn>.001){ float k=smoothstep(.30,.42,n2.r*.45+n3.g*.25+n1.b*.42+.09); vec3 sc=vec3(.915,.945,.99)*(.94+.09*n3.b)*mix(vec3(1.),det,.22); c=mix(c,sc,sn*k*.96); }
   // dere
   float dy=w.y-rc(w.x), sl=1./sqrt(1.+rcd(w.x)*rcd(w.x)); float hw=rw(w.x)+(n2.a-.5)*.22; float d=(abs(dy)-hw)*sl;
   if(d<.5){
-    float bank=smoothstep(.42+.2*(n3.r-.5),.02,d); vec3 sand=mix(vec3(.70,.62,.45),vec3(.55,.50,.40),n3.g)*(.8+.4*n3.b); sand=mix(sand,sand*vec3(.62,.60,.58),smoothstep(.12,.0,d)); 
-    if(sn>.001) sand=mix(sand,vec3(.80,.85,.93),sn*smoothstep(.03,.16,d)*.9);
+    float bw=.10+.52*smoothstep(.30,.72,n1.g*.6+n2.r*.4); float bank=smoothstep(bw,bw*.25,d+(n3.r-.5)*.16); vec3 sand=mix(vec3(.74,.66,.49),vec3(.60,.55,.44),n3.g)*(.84+.32*n3.b); float peb=smoothstep(.62,.70,texture(uNoise,w*1.9).b); sand=mix(sand,vec3(.72,.71,.68)*(.8+.4*n3.r),peb*.55); sand=mix(sand,sand*vec3(.60,.59,.58),smoothstep(.09,.0,d));
+    if(sn>.001) sand=mix(sand,vec3(.86,.90,.96)*(.95+.08*n3.b),sn*smoothstep(.0,.07,d+(n3.g-.5)*.08)*.95);
     c=mix(c,sand,bank);
-    float wm=smoothstep(.022,-.022,d);
+    float wm=smoothstep(.018,-.018,d);
     if(wm>0.){
-      float dep=smoothstep(0.,.55,-d); vec2 fl=vec2(1.,rcd(w.x)); vec2 q=vec2(w.x-uFlow*0.,dy);
-      float ph=fract(uT*.16), ph2=fract(uT*.16+.5), bl=abs(ph*2.-1.); vec2 a1=w-fl*(ph*1.5)*mix(.55,1.,dep), a2=w-fl*(ph2*1.5)*mix(.55,1.,dep)+.37;
-      vec3 r1=texture(uNoise,a1*vec2(.42,.62)).rgb*.6+texture(uNoise,a1*vec2(1.1,1.7)).gbr*.4, r2=texture(uNoise,a2*vec2(.42,.62)).rgb*.6+texture(uNoise,a2*vec2(1.1,1.7)).gbr*.4;
+      float dep=smoothstep(.02,.60,-d+(n2.g-.5)*.16); vec2 fl=vec2(1.,rcd(w.x));
+      float ph=fract(uT*.11), ph2=fract(uT*.11+.5), bl=abs(ph*2.-1.); float sp=mix(.45,1.,dep); vec2 a1=w-fl*ph*1.2*sp, a2=w-fl*ph2*1.2*sp+.37;
+      vec3 r1=texture(uNoise,a1*vec2(.30,.62)).rgb*.65+texture(uNoise,a1*vec2(.9,1.8)).gbr*.35, r2=texture(uNoise,a2*vec2(.30,.62)).rgb*.65+texture(uNoise,a2*vec2(.9,1.8)).gbr*.35;
       vec3 r=mix(r1,r2,bl); vec2 nn=(r.xy-.5)*2.;
-      vec3 shallow=vec3(.40,.62,.56), deep=vec3(.135,.375,.445); vec3 wc=mix(shallow,deep,dep);
-      wc=mix(wc,vec3(.56,.74,.84),clamp(.20+nn.x*.75+nn.y*.35,0.,.62));                     // gök yansıması
-      vec2 fw=w-fl*uT*.10; float g1=texture(uNoise,fw*vec2(1.9,3.1)+vec2(uT*.013,0.)).r, g2=texture(uNoise,fw*vec2(2.7,4.3)-vec2(0.,uT*.017)).g; float rip=g1*g2; wc*=.93+.30*(g1-.5); wc+=vec3(.95,.97,1.)*smoothstep(.40,.56,rip)*(.10+.42*smoothstep(.45,.70,r.z))*(1.-uNight*.75)*fade;   // güneş pırıltısı
-      float fo=smoothstep(.17,.0,-d-.015+(r.y-.5)*.24)*smoothstep(.44,.60,r.x); wc=mix(wc,vec3(.93,.97,.97),fo*.62);
+      vec3 bed=mix(sand*vec3(.62,.80,.74),vec3(.36,.60,.56),.55), mid=vec3(.20,.50,.545), deep=vec3(.115,.355,.450); vec3 wc=mix(bed,mid,smoothstep(.0,.42,dep)); wc=mix(wc,deep,smoothstep(.40,1.,dep));   // sığda taban görünür, ortada koyulaşır
+      wc=mix(wc,vec3(.52,.72,.83),clamp(.13+nn.x*.42+nn.y*.22,0.,.42));                      // gök yansıması
+      wc*=.95+.16*(r.z-.5);
+      vec2 fw=w-fl*uT*.09; float g1=texture(uNoise,fw*vec2(1.0,3.6)+vec2(uT*.010,0.)).r, g2=texture(uNoise,fw*vec2(1.7,5.2)-vec2(0.,uT*.013)).g; wc+=vec3(1.,.99,.94)*smoothstep(.66,.80,g1*.55+g2*.55)*smoothstep(.50,.66,n1.b*.5+r.x*.5)*.42*(1.-uNight*.8)*fade;   // seyrek, akıntı boyunca uzayan pırıltı
+      float fo=smoothstep(.075,.0,-d-.008+(r.y-.5)*.12)*smoothstep(.50,.62,r.x*.6+n3.r*.4); wc=mix(wc,vec3(.93,.97,.97),fo*.55);
       if(uRain>.01){ vec2 cell=floor(w*7.), f=fract(w*7.)-.5; float h=texture(uNoise,(cell+.5)/256.*9.).r; float rt=fract(uT*1.3+h*7.); float rr=length(f); wc+=uRain*.35*smoothstep(.06,.0,abs(rr-rt*.45))*(1.-rt); }
-      if(sn>.001) wc=mix(wc,mix(vec3(.72,.83,.90),vec3(.86,.92,.96),r1.x),sn*smoothstep(.30,.10,-d+(n3.r-.5)*.3)*.85);
+      if(sn>.001) wc=mix(wc,mix(vec3(.72,.83,.90),vec3(.86,.92,.96),r1.x),sn*smoothstep(.34,.24,-d+(n2.r-.5)*.5+(n3.r-.5)*.12)*.92); if(sn>.001) wc=mix(wc,wc*vec3(.80,.90,.98),sn*.5);
       c=mix(c,wc,wm);
     }
   }
@@ -137,10 +138,11 @@ function noiseTex() {
 }
 const tNoise = noiseTex();
 /* efekt atlası (512²): 0 duman, 1 parıltı, 2 pervane, 3 far, 4.. kuş, damla, kar */
-const FX = { smoke:[0, 0, 128, 128], glow:[128, 0, 128, 128], beam:[256, 0, 128, 64], rotor:[0, 128, 256, 256], bird0:[256, 128, 48, 32], bird1:[304, 128, 48, 32], bird2:[352, 128, 48, 32], rain:[256, 176, 8, 64], flake:[272, 176, 24, 24], dot:[304, 176, 64, 64], leaf:[384, 176, 24, 24], kite:[256, 256, 128, 128], sail:[384, 256, 64, 64], fire:[384, 64, 64, 64], petal:[416, 176, 24, 24] };
+const FX = { smoke:[0, 0, 128, 128], glow:[128, 0, 128, 128], beam:[256, 0, 128, 64], rotor:[0, 128, 256, 256], bird0:[256, 128, 48, 32], bird1:[304, 128, 48, 32], bird2:[352, 128, 48, 32], rain:[256, 176, 8, 64], flake:[272, 176, 24, 24], dot:[304, 176, 64, 64], leaf:[384, 176, 24, 24], kite:[256, 256, 128, 128], sail:[384, 256, 64, 64], fire:[384, 64, 64, 64], petal:[416, 176, 24, 24], flag:[4, 392, 180, 118] };
 const tFX = (() => {
   const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d'); let g; const rg = (cx, cy, r, st) => { g = x.createRadialGradient(cx, cy, 0, cx, cy, r); st.forEach(s => g.addColorStop(...s)); x.fillStyle = g; };
-  for (let i = 0; i < 15; i++) { const a = i * 2.4, r = 4 + i * 1.9; const cx = 64 + Math.cos(a) * r, cy = 64 + Math.sin(a) * r, R = 30; rg(cx, cy, R, [[0, 'rgba(255,255,255,.20)'], [.6, 'rgba(245,245,248,.11)'], [1, 'rgba(240,240,245,0)']]); x.fillRect(0, 0, 128, 128); }
+  { const q = document.createElement('canvas'); q.width = q.height = 128; const y = q.getContext('2d'), B = []; for (let i = 0; i < 26; i++) { const a = i * 2.4, r = 6.6 * Math.sqrt(i); B.push([64 + Math.cos(a) * r, 64 + Math.sin(a) * r * .92, 21 - i * .32]); }   // pamuk gibi topaklar: üstü aydınlık, altı gölgeli
+    B.sort((a, b) => a[1] - b[1]); for (const [bx, by, R] of B) { const g2 = y.createRadialGradient(bx - R * .25, by - R * .35, R * .1, bx, by, R), k = 1 - .13 * clamp((by - 30) / 70, 0, 1), v = f => Math.round(255 * k * f); g2.addColorStop(0, `rgba(${v(1)},${v(1)},${v(1)},.62)`); g2.addColorStop(.55, `rgba(${v(.965)},${v(.97)},${v(.985)},.40)`); g2.addColorStop(1, `rgba(${v(.93)},${v(.94)},${v(.965)},0)`); y.fillStyle = g2; y.fillRect(0, 0, 128, 128); } x.drawImage(q, 0, 0); }
   rg(192, 64, 62, [[0, 'rgba(255,255,255,1)'], [.12, 'rgba(255,255,255,.62)'], [.4, 'rgba(255,255,255,.16)'], [1, 'rgba(255,255,255,0)']]); x.fillRect(128, 0, 128, 128);
   { const im = x.createImageData(128, 64); for (let j = 0; j < 64; j++) for (let i = 0; i < 128; i++) { const u = i / 128, v = (j - 32) / 32, w = .16 + u * .8, e = Math.exp(-(v / w) * (v / w) * 2.4) * Math.pow(1 - u, 1.5) * smooth(0, .05, u); im.data.set([255, 255, 255, e * 235], (j * 128 + i) * 4); } x.putImageData(im, 256, 0); }
   x.save(); x.translate(128, 256); for (let i = 0; i < 3; i++) { x.rotate(Math.PI * 2 / 3); const q = x.createLinearGradient(-7, 0, 8, 0); q.addColorStop(0, '#ffffff'); q.addColorStop(1, '#c3ccd6'); x.fillStyle = q; x.beginPath(); x.moveTo(-3, 0); x.bezierCurveTo(-10, -24, -5, -70, -1.4, -122); x.lineTo(1.6, -122); x.bezierCurveTo(4, -70, 6, -24, 4, 0); x.fill(); } x.fillStyle = '#e9edf1'; x.beginPath(); x.arc(0, 0, 8, 0, 7); x.fill(); x.fillStyle = '#b4bdc7'; x.beginPath(); x.arc(1.5, 1.5, 4, 0, 7); x.fill(); x.restore();
@@ -153,6 +155,8 @@ const tFX = (() => {
   // uçurtma
   x.save(); x.translate(320, 300); x.rotate(.35); const kc = ['#e23b34', '#ffcf3a', '#2f86d0', '#f4f1e8']; [[0, -34], [24, 0], [0, 36], [-24, 0]].forEach((p, i, A) => { const q = A[(i + 1) % 4]; x.fillStyle = kc[i]; x.beginPath(); x.moveTo(0, 0); x.lineTo(...p); x.lineTo(...q); x.fill(); }); x.strokeStyle = '#e23b34'; x.lineWidth = 2.5; x.beginPath(); x.moveTo(0, 36); x.bezierCurveTo(14, 46, -12, 54, 4, 70); x.stroke(); x.restore();
   for (let i = 0; i < 7; i++) { rg(416 + Math.sin(i * 2) * 5, 118 - i * 7, 18 - i * 2, [[0, `rgba(255,${120 + i * 20},40,.8)`], [1, 'rgba(255,90,20,0)']]); x.fillRect(384, 64, 64, 64); }
+  { const [X, Y, w, h] = [4, 392, 180, 118]; x.fillStyle = '#d8101c'; x.fillRect(X, Y, w, h); x.fillStyle = '#fff'; x.beginPath(); x.arc(X + .5 * h, Y + h / 2, h * .25, 0, 7); x.fill(); x.fillStyle = '#d8101c'; x.beginPath(); x.arc(X + .5625 * h, Y + h / 2, h * .2, 0, 7); x.fill();
+    x.fillStyle = '#fff'; x.beginPath(); for (let i = 0; i < 10; i++) { const a = Math.PI + i * Math.PI / 5, q = h * (i % 2 ? .0478 : .125), cx = X + .8208 * h, cy = Y + h / 2; x[i ? 'lineTo' : 'moveTo'](cx + Math.cos(a) * q, cy + Math.sin(a) * q); } x.fill(); }
   return tex(c, { pre:true });
 })();
 const T = { A:blankA, B:blankA, L:blankA, V:blank, VL:blank, VS:blank, P:blank, PL:blank, PS:blank, S0:blank, SPL:blank, grass:blank };
@@ -166,29 +170,32 @@ const freeSeason = keep => { for (const s of Object.keys(cache)) if (!keep.inclu
 let st = { grid:[], lvl:{}, size:8, season:'spring', night:0, tool:null, tier:0, off:new Set(), disc:new Set(), score:null, poll:null, pop:0, city:false, weather:'', crisis:[], happy:60 };
 const cam = { x:0, y:4, T:80, vx:0, vy:0 }; let W = 1, H = 1, dpr = 1, time = 0, night = 0, rainK = 0, snowK = 0, gridK = 0, pollK = 0, hover = -1, dirty = true, quality = 1;
 const seaW = { spring:0, summer:0, autumn:0, winter:0 };
-let statics = [], grounds = [], roads = new Map(), cars = [], peds = [], anims = new Map(), runs = [], smokes = [], rotors = [], lampsN = 0, junk = [];
+let statics = [], grounds = [], roads = new Map(), cars = [], peds = [], anims = new Map(), runs = [], smokes = [], rotors = [], flags = [], lampsN = 0, junk = [];
 const rk = (x, y) => (x + 64) * 256 + y + 64;
 const M = () => AT.m;
 const scr = (wx, wy, z = 0) => [((wx - wy) * .5 - cam.x) * cam.T * dpr + W / 2, ((wx + wy) * .25 - z * ZH - cam.y) * cam.T * dpr + H / 2];
 const toWorld = (sx, sy) => { const qx = (sx * dpr - W / 2) / (cam.T * dpr) + cam.x, qy = (sy * dpr - H / 2) / (cam.T * dpr) + cam.y; return [qx + 2 * qy, 2 * qy - qx]; };
-function variant(t, i) { const V = { house:4, apartment:3, residence:2, park:3 }[t] || 1; return V > 1 ? Math.floor(hash(i % G, (i / G) | 0, 3) * V) : 0; }
+const VAR = { house:4, apartment:3, residence:5, park:3, finance:3, techpark:2 };
+const variant = (t, i) => { const V = VAR[t] || 1, x = i % G, y = (i / G) | 0; return V > 1 ? (x + y * 2 + Math.floor(hash(x >> 2, y >> 2, 3) * V)) % V : 0; };   // yan yana aynı görünüş gelmesin
+/* köprünün kamburu: araçlar da onunla yükselir */
+const BRY = -3.5, bridgeZ = (x, y) => { const d = Math.abs(y - BRY); return Math.abs(x - HWX - .5) < .5 && d < 1.25 ? .105 * (1 + Math.cos(Math.PI * d / 1.25)) : 0; };
 const LV = new Set(['house', 'apartment', 'residence', 'market', 'factory', 'power', 'mall', 'wind', 'techpark', 'finance']);
 const nameOf = (t, i, lv) => `${t}_${variant(t, i)}_${LV.has(t) ? lv : 1}`;
 
 /* çevre + şehir yerleşimini kur */
 function rebuild() {
-  dirty = false; statics = []; grounds = []; smokes = []; rotors = []; roads = new Map(); junk = [];
+  dirty = false; statics = []; grounds = []; smokes = []; rotors = []; flags = []; roads = new Map(); junk = [];
   const sz = st.size, R = 15, at = (x, y) => x >= 0 && y >= 0 && x < sz && y < sz ? st.grid[y * G + x] : null, city = st.city;
   const isR = (x, y) => at(x, y) === 'road';
   for (let y = 0; y < sz; y++) for (let x = 0; x < sz; x++) if (isR(x, y)) roads.set(rk(x, y), { x, y, m:(isR(x, y - 1) ? 1 : 0) | (isR(x + 1, y) ? 2 : 0) | (isR(x, y + 1) ? 4 : 0) | (isR(x - 1, y) ? 8 : 0), c:city });
   // çevre yolu ve şehre bağlantılar
   for (let y = -R - 6; y < sz + R; y++) roads.set(rk(HWX, y), { x:HWX, y, m:5, c:false, hw:true });
   for (let y = 0; y < sz; y++) if (isR(0, y) && !(isR(0, y - 1) && isR(0, y + 1) && !isR(1, y))) { const v = roads.get(rk(0, y)); if (!(isR(0, y - 1) || isR(0, y + 1)) || isR(1, y)) { if (roads.has(rk(-1, y - 1))) continue; v.m |= 8; roads.set(rk(-1, y), { x:-1, y, m:10, c:false, link:true }); roads.get(rk(HWX, y)).m |= 2; } }
-  const S_ = (n, wx, wy, o = {}) => { const m = M()[n]; if (!m) return; statics.push({ m, n, x:wx, y:wy, k:wx + wy + (o.dk || 0), s:o.s || 1, a:o.a || 1, sw:o.sw || 0, ph:o.ph || 0, tint:o.tint || 1, i:o.i ?? -1, off:o.off ? 1 : 0, lit:o.lit ?? 1, tall:o.tall || 0, fade:o.fade || 0, flat:0, tr:o.tr || 0 }); };
+  const S_ = (n, wx, wy, o = {}) => { const m = M()[n]; if (!m) return; statics.push({ m, n, x:wx, y:wy, k:wx + wy + (o.dk || 0), s:o.s || 1, a:o.a || 1, sw:o.sw || 0, ph:o.ph || 0, tint:o.tint || 1, i:o.i ?? -1, off:o.off ? 1 : 0, lit:o.lit ?? 1, tall:o.tall || 0, fade:o.fade || 0, flat:0, tr:o.tr || 0, low:/^(d_ot|d_cicek|d_tas)$/.test(n) ? 1 : 0 }); };
   const G_ = (n, wx, wy, o = {}) => { const m = M()[n]; if (m && (m.g || m.i)) grounds.push({ m, n, tint:o.tint || 1, x:wx, y:wy, k:wx + wy, i:o.i ?? -1, off:o.off ? 1 : 0, lit:o.lit ?? 1 }); };
   const tr = (n, wx, wy, h, o = {}) => S_('d_' + n, wx, wy, { s:(.86 + h * .3) * (o.s || 1), sw:o.sw ?? 1, ph:h * 40, tint:.92 + ((h * 7.3) % 1) * .16, fade:o.fade || 0, tr:1 });
   for (const r of roads.values()) {
-    G_(`yol${r.c ? 1 : 0}_${r.m}`, r.x + .5, r.y + .5);
+    if (!(r.hw && Math.abs(r.y + .5 - BRY) < 1.4)) G_(`yol${r.c ? 1 : 0}_${r.m}`, r.x + .5, r.y + .5);
     const h = hash(r.x, r.y, 9), str = r.m === 5 || r.m === 10;
     if (r.c && str) { const odd = (r.x + r.y) % 2 === 0; if (odd) { const s = h < .5 ? 1 : -1; if (r.m === 10) S_(s > 0 ? 'p_lamba1' : 'p_lamba0', r.x + .5, r.y + .5 + s * .325, { lamp:1 }); else S_(s > 0 ? 'p_lamba3' : 'p_lamba2', r.x + .5 + s * .325, r.y + .5, {}); }
       else if (h > .35) { const s = hash(r.x, r.y, 4) < .5 ? 1 : -1; const [a, b] = r.m === 10 ? [r.x + .5, r.y + .5 + s * .42] : [r.x + .5 + s * .42, r.y + .5]; tr('cadde', a, b, h, { s:.74, sw:.7 }); } }
@@ -204,8 +211,9 @@ function rebuild() {
       const lv = st.lvl[i] || 1, n = nameOf(t, i, lv), m = M()[n]; if (!m) continue; const off = st.off.has(i), an = anims.get(i);
       if (an && an.scaf) { G_('p_insaat', cx, cy); S_('p_insaat', cx, cy, { i }); continue; }
       G_(n, cx, cy, { i, off, lit:off ? 0 : 1 }); S_(n, cx, cy, { i, off, lit:off ? 0 : 1, tall:m.o ? -m.o[1] / PX : 0 });
-      if (m.c && !off) for (const c of m.c) smokes.push({ x:cx + c[1], y:cy + c[0], z:c[2], k:cx + cy + .3, big:t === 'power' ? 1.9 : t === 'geo' ? 1.3 : 1, w:t === 'factory' ? 0 : 1, ph:h * 9 });
+      if (m.c && !off) for (const c of m.c) smokes.push({ x:cx + c[1], y:cy + c[0], z:c[2], k:cx + cy + .3, big:t === 'power' && c[2] < .52 && lv > 1 ? 1.75 : t === 'geo' ? 1.3 : 1, w:t === 'factory' ? 0 : 1, ph:h * 9 });
       if (m.h) for (const c of m.h) rotors.push({ x:cx + c[1], y:cy + c[0], z:c[2], k:cx + cy + .02, ph:h * 6 + c[2] * 9, off });
+      if (m.f) for (const c of m.f) flags.push({ x:cx + c[1], y:cy + c[0], z:c[2], w:c[3], k:cx + cy + c[0] + c[1] + .02, ph:h * 6, off });
       if (t === 'house' && !off && h < .8) smokes.push({ x:cx - .1, y:cy - .17, z:.42 + (lv - 1) * .15, k:cx + cy + .3, big:.42, w:1, ph:h * 9, winter:1 });
       continue;
     }
@@ -222,7 +230,7 @@ function rebuild() {
     const cx = x + .5, cy = y + .5, h = hash(x, y, 2), dr = Math.abs(cy - riverC(cx)) - riverW(cx); const jx = (hash(x, y, 11) - .5) * .6, jy = (hash(x, y, 12) - .5) * .6;
     if (dr < 1.05 && y < 0) {      // dere kenarı
       const side = cy > riverC(cx) ? 1 : -1, by = riverC(cx + jx) + side * (riverW(cx + jx) + .06 + h * .1); if (Math.abs(cx - HWX - .5) < 1.1) continue;
-      if (Math.abs(by - cy) < .9 && dr > -.8) { if (h < .5) S_('d_saz', cx + jx, by, { sw:.8, ph:h * 20 }); else if (h < .75) S_('d_tas', cx + jx, by - side * .08); if (dr > .55 && h > .55) tr(h > .8 ? 'kavak' : 'mese', cx + jx, cy + side * .15, h, {}); }
+      if (Math.abs(by - cy) < .9 && dr > -.8) { if (h < .42) { const n = 2 + Math.floor(hash(x, y, 61) * 4); for (let q = 0; q < n; q++) { const bx = cx + jx + (hash(x, y, 62 + q) - .5) * .7; S_('d_saz', bx, riverC(bx) + side * (riverW(bx) + (hash(x, y, 72 + q) - .5) * .16), { sw:.8, ph:h * 20 + q, s:.7 + hash(x, y, 82 + q) * .45 }); } } else if (h < .62) S_('d_tas', cx + jx, by - side * .08); if (dr > .55 && h > .55) tr(h > .8 ? 'kavak' : 'mese', cx + jx, cy + side * .15, h, {}); }
       continue; }
     if (x === -1 || (x === HWX - 1)) { if (h < .3) tr(h < .15 ? 'cali' : 'meyve', cx + jx * .5 + (x === -1 ? .15 : -.15), cy + jy, h, {}); else if (h < .6) S_('d_ot', cx + jx * .5, cy + jy); continue; }
     if (y < 0 || x < 0) {          // orman ve yayla
@@ -234,11 +242,12 @@ function rebuild() {
       continue; }
     // tarlalar: 3x3 parseller, aralarında otlu ve ağaçlı sınırlar
     const mod = (v, n) => ((v % n) + n) % n, lx = mod(x - sz - 1, 4), ly = mod(y - sz - 1, 4), px = x - lx, py = y - ly, inCity = px < sz + 1 && py < sz + 1, fh = inCity ? .9 + hash(px, py, 15) * .1 : hash(px, py, 15);
-    if (fh < .74) { const f = 'tarla_' + FT[Math.floor(hash(px, py, 16) * 6)]; if (ly === 3 || lx === 3) { if (h < .35) tr(h < .2 ? 'kavak' : 'cali', cx, cy + .2, h * 3, { s:.8 }); else S_('d_ot', cx + jx, cy + jy); } else { G_(f, cx, cy); S_(f, cx, cy, { sw:.25, ph:x * .7 + y * .4 }); if (f === 'tarla_nadas' && h < .3) S_('d_balya', cx, cy); } }
+    if (fh < .74) { const f = 'tarla_' + FT[Math.floor(hash(px, py, 16) * 6)]; if (ly === 3 || lx === 3) { if (h < .35) tr(h < .2 ? 'kavak' : 'cali', cx, cy + .2, h * 3, { s:.8 }); else S_('d_ot', cx + jx, cy + jy); } else { G_(f, cx, cy); S_(f, cx, cy, { sw:.25, ph:x * .7 + y * .4 }); if (f === 'tarla_nadas' && h < .3) S_(h < .13 ? 'd_balya' : 'd_balya2', cx + jx * .5, cy + jy * .5);
+      for (const [on, ex, ey, vx, vy] of [[lx === 0, x, cy, 0, 1], [lx === 2, x + 1, cy, 0, 1], [ly === 0, cx, y, 1, 0], [ly === 2, cx, y + 1, 1, 0]]) if (on) for (let q = 0; q < 3; q++) { const e = (q + .5) / 3 - .5 + (hash(x, y, 90 + q) - .5) * .25, n = (hash(x, y, 95 + q) - .5) * .12; S_(hash(x, y, 99 + q) < .10 ? 'd_cali' : 'd_ot', ex + vx * e + vy * n, ey + vy * e + vx * n, { s:.75, sw:.3 }); } } }
     else if (fh < .80 && lx === 1 && ly === 1) { S_('p_koyevi', cx, cy); smokes.push({ x:cx - .05 + .02, y:cy - .05, z:.36, k:cx + cy + .3, big:.42, w:1, ph:h * 9, winter:1 }); }
     else { if (h < .30) tr(['mese', 'cinar', 'kavak', 'cam2', 'meyve'][Math.floor(h * 16.6)], cx + jx, cy + jy, h * 3, { s:x - sz < 2 && y - sz < 2 ? .75 : 1 }); else { S_('d_ot', cx + jx, cy + jy); if (h > .8) S_('d_cicek', cx - jx, cy - jy); if (h < .36) S_('d_tas', cx, cy); } }
   }
-  S_('kopru', HWX + .5, riverC(HWX + .5), { dk:-.4 });
+  S_('kopru', HWX + .5, BRY, { dk:-1.7 }); S_('kopruon', HWX + .5, BRY, { dk:1.6 });
   S_('p_kayik', 3.4, riverC(3.4) + .25, { sw:-1 });
   statics.sort((a, b) => a.k - b.k); grounds.sort((a, b) => a.k - b.k);
   uploadGrid(); buildRuns(); trimAgents();
@@ -339,13 +348,13 @@ function spr(e, K, layer) {   // atlas parçası
   const tr_ = e.fade ? 1 - .62 * gridK : e.tall > .55 && gridK > 0 ? 1 - .5 * gridK * clamp((e.tall - .55) * 2, 0, 1) : 1; al *= tr_;
   const pg = A[2], u0 = A[3] / 2048, v0 = A[4] / 2048, u1 = (A[3] + A[5]) / 2048, v1 = (A[4] + A[6]) / 2048, t = e.tint || 1;
   const hv = e.i >= 0 ? hash(e.i, 77) : .5, hw = e.i >= 0 ? hash(e.i, 78) : .5, tr1 = t * (.955 + .075 * hv), tg1 = t * (.965 + .05 * hw), tb1 = t * (1.03 - .085 * hv);   // komşu aynı binalar birebir kopya durmasın
-  quad(xx + sh, yy, xx + ww + sh, yy, xx + ww, yy + hh, xx, yy + hh, u0, v0, u1, v1, tr1, tg1, tb1, al, 10 + pg, layer === 'g' ? 1 : 0, e.off * .5, e.lit ?? 1, e.x, e.y);
+  quad(xx + sh, yy, xx + ww + sh, yy, xx + ww, yy + hh, xx, yy + hh, u0, v0, u1, v1, tr1, tg1, tb1, al, 10 + pg, layer === 'g' || e.low ? 1 : 0, e.off * .5, e.lit ?? 1, e.x, e.y);
 }
 function shq(e, K, al = 1) { const A = e.m.s; if (!A || !al) return; const [sx, sy] = scr(e.x, e.y), s = K * (e.s || 1), x = sx + A[0] * s, y = sy + A[1] * s, w = A[2] * s, h = A[3] * s; if (x > W || y > H || x + w < 0 || y + h < 0) return; const an = e.i >= 0 && anims.get(e.i); quad(x, y, x + w, y, x + w, y + h, x, y + h, A[5] / 2048, A[6] / AT.sh, (A[5] + A[7]) / 2048, (A[6] + A[8]) / AT.sh, 1, 1, 1, al * (e.fade ? 1 - .6 * gridK : 1) * (an && an.pop ? clamp(an.q * 2, 0, 1) : 1), 0, 0, 0, 0, 0, 0); }
 function splq(e, K) { const A = e.m.i; if (!A || !e.lit) return; const [sx, sy] = scr(e.x, e.y), x = sx + A[0] * K, y = sy + A[1] * K, w = A[2] * K, h = A[3] * K; if (x > W || y > H || x + w < 0 || y + h < 0) return; quad(x, y, x + w, y, x + w, y + h, x, y + h, A[5] / 2048, A[6] / AT.sh, (A[5] + A[7]) / 2048, (A[6] + A[8]) / AT.sh, 1, 1, 1, 1, 5, 0, 0, 0, e.x, e.y); }
 const VC = [88, 76, 28, 1408, 988], PC = [22, 26, 7, 1056, 208];
 const angIdx = (hx, hy, n) => { let a = Math.atan2(hx, hy) / (2 * Math.PI) * n; return ((Math.round(a) % n) + n) % n; };
-function carq(c, K, shadow) { const [sx, sy] = scr(c.x, c.y), k = K * 1.0, x = sx - 44 * k, y = sy - (76 - 28) * k; if (x > W || y > H || x + 88 * k < 0 || y + 76 * k < 0) return; const d = angIdx(c.hx, c.hy, 16), u = d * 88 / VC[3], v = c.t * 76 / VC[4]; quad(x, y, x + 88 * k, y, x + 88 * k, y + 76 * k, x, y + 76 * k, u, v, u + 88 / VC[3], v + 76 / VC[4], 1, 1, 1, 1, 2, 0, 0, 1.2, c.x, c.y); }
+function carq(c, K, shadow) { const bz = bridgeZ(c.x, c.y); if (shadow && bz > .02) return; const [sx, sy] = scr(c.x, c.y, bz), k = K * 1.0; if (bz > .02) fxq('dot', sx + 4 * K, sy, 58 * K, 27 * K, .04, .05, .08, .42); const x = sx - 44 * k, y = sy - (76 - 28) * k; if (x > W || y > H || x + 88 * k < 0 || y + 76 * k < 0) return; const d = angIdx(c.hx, c.hy, 16), u = d * 88 / VC[3], v = c.t * 76 / VC[4]; quad(x, y, x + 88 * k, y, x + 88 * k, y + 76 * k, x, y + 76 * k, u, v, u + 88 / VC[3], v + 76 / VC[4], 1, 1, 1, 1, 2, 0, 0, 1.2, c.x, c.y); }
 function pedq(p, K) { const r = p.run, side = p.side * r.off + p.o * .6, wx = r.x + .5 * r.dy + r.dx * p.s + (r.dy ? side : 0), wy = r.y + .5 * r.dx + r.dy * p.s + (r.dx ? side : 0); p.x = wx; p.y = wy; const [sx, sy] = scr(wx, wy), k = K, x = sx - 11 * k, y = sy - 19 * k; if (x > W || y > H || x + 22 * k < 0 || y + 26 * k < 0) return; const d = angIdx(r.dx * p.d, r.dy * p.d, 8), f = p.w > 0 ? 0 : ((p.ph % 6) + 6) % 6 | 0, u = (d * 6 + f) * 22 / PC[3], v = p.t * 26 / PC[4]; quad(x, y, x + 22 * k, y, x + 22 * k, y + 26 * k, x, y + 26 * k, u, v, u + 22 / PC[3], v + 26 / PC[4], 1, 1, 1, p.al, 3, 0, 0, 0, wx, wy); }
 /* gölge tamponu */
 const sFB = gl.createFramebuffer(); let sT = null, sW = 0, sH = 0;
@@ -369,7 +378,7 @@ function frame(dt) {
   // 1) gölgeler
   gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.bindFramebuffer(gl.FRAMEBUFFER, sFB); gl.viewport(0, 0, sW, sH); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.blendEquation(gl.MAX); gl.blendFunc(gl.ONE, gl.ONE);
   gl.useProgram(pSh.p); gl.bindVertexArray(vao); gl.uniform4f(pSh.u.uView, 0, 0, W, H); bind(pSh, { uS0:T.S0, uVS:T.VS, uPS:T.PS, uFX:tFX });
-  const wn = (mixK > 0 ? seasonNext : seasonNow) === 'winter'; for (const e of statics) shq(e, K, wn ? (/^(d_ot|d_cicek|tarla_[^z].*)$/.test(e.n) ? 0 : e.tr && !/cam|selvi/.test(e.n) ? .5 : 1) : 1); for (const c of cars) carq(c, K); if (cam.T * dpr > 60) for (const p of peds) pedq(p, K);
+  const wn = (mixK > 0 ? seasonNext : seasonNow) === 'winter'; for (const e of statics) shq(e, K, e.low ? 0 : wn ? (/^tarla_[^z]/.test(e.n) ? 0 : e.tr && !/cam|selvi/.test(e.n) ? .5 : 1) : 1); for (const c of cars) carq(c, K, true); if (cam.T * dpr > 60) for (const p of peds) pedq(p, K);
   for (const b of birds) { const [x, y] = scr(b.x + b.z * .8, b.y - b.z * .4); fxq('dot', x, y, 16 * K, 8 * K, 1, 1, 1, .28); }
   flush();
   // 2) zemin
@@ -386,8 +395,8 @@ function frame(dt) {
   if (lit > 0) for (const e of statics) if (e.n.startsWith('p_lamba')) { const d = LAMP[e.n[7]], [x, y] = scr(e.x + d[0] * 2.6, e.y + d[1] * 2.6), w = cam.T * dpr; if (x > -w && y > -w && x < W + w && y < H + w) { fxq('glow', x, y, w * 1.25, w * .625, 1, .74, .40, .30 * lit, 2, 0, e.x, e.y); fxq('glow', x, y, w * .7, w * .35, 1, .80, .50, .22 * lit, 2, 0, e.x, e.y); } }
   if (lit > 0) { for (const e of grounds) splq(e, K); for (const e of statics) if (e.i < 0) splq(e, K); for (const c of cars) beam(c, lit); }
   const dyn = []; for (const c of cars) dyn.push({ k:c.x + c.y, f:0, c }); if (cam.T * dpr > 44) for (const p of peds) { dyn.push({ k:(p.x ?? p.run.x) + (p.y ?? p.run.y), f:1, c:p }); }
-  for (const s of smokes) if (!s.winter || snowK > .4) dyn.push({ k:s.k, f:2, c:s }); for (const r of rotors) dyn.push({ k:r.k, f:3, c:r }); if (snowK < .5 && cam.T * dpr > 90) for (const e of statics) if (e.n === 'park_0_1') dyn.push({ k:e.k + .01, f:4, c:e }); dyn.sort((a, b) => a.k - b.k);
-  let j = 0; const D = d => { if (d.f === 0) carq(d.c, K); else if (d.f === 1) pedq(d.c, K); else if (d.f === 2) smoke(d.c, K); else if (d.f === 3) rotor(d.c); else fountain(d.c); };
+  for (const s of smokes) if (!s.winter || snowK > .4) dyn.push({ k:s.k, f:2, c:s }); for (const r of rotors) dyn.push({ k:r.k, f:3, c:r }); for (const f of flags) dyn.push({ k:f.k, f:5, c:f }); if (snowK < .5 && cam.T * dpr > 90) for (const e of statics) if (e.n === 'park_0_1') dyn.push({ k:e.k + .01, f:4, c:e }); dyn.sort((a, b) => a.k - b.k);
+  let j = 0; const D = d => { if (d.f === 0) carq(d.c, K); else if (d.f === 1) pedq(d.c, K); else if (d.f === 2) smoke(d.c, K); else if (d.f === 3) rotor(d.c); else if (d.f === 5) flagq(d.c, K); else fountain(d.c); };
   for (const e of statics) { while (j < dyn.length && dyn[j].k < e.k) D(dyn[j++]); spr(e, K, 'o'); } while (j < dyn.length) D(dyn[j++]);
   if (lit > 0) for (const e of statics) if (e.n.startsWith('p_lamba')) { const d = LAMP[e.n[7]], [x, y] = scr(e.x + d[0], e.y + d[1], .232), w = cam.T * dpr; if (x > -w && y > -w && x < W + w && y < H + w) fxq('glow', x, y, w * .22, w * .22, 1, .82, .52, .85 * lit, 2, 0, e.x, e.y); }
   if (st.tool && hover >= 0 && !st.grid[hover]) ghost(K, false);
@@ -402,13 +411,20 @@ function frame(dt) {
 const LAMP = [[0, .07], [0, -.07], [.07, 0], [-.07, 0]];   // lamba kolu yönleri
 function ghost(K, g) { const t = st.tool; if (t === 'demolish') return; const x = hover % G, y = (hover / G) | 0; const n = t === 'road' ? `yol${st.city ? 1 : 0}_10` : nameOf(t, hover, 1), m = M()[n]; if (!m) return; const e = { m, x:x + .5, y:y + .5, s:1, i:-1, tint:1.08, off:0, lit:1, tall:0 }; const a = nq; spr(e, K, g ? 'g' : 'o'); for (let q = a; q < nq; q++) for (let i = 0; i < 4; i++) buf[(q * 4 + i) * FL + 7] = .72; }
 function beam(c, lit) { const hl = HL[c.t] * .95, L = .62, w = .17; for (const s of [-1, 1]) { const rx = -c.hy, ry = c.hx, ox = c.x + c.hx * hl + rx * .024 * s, oy = c.y + c.hy * hl + ry * .024 * s; const p = (a, b) => scr(ox + c.hx * a + rx * b, oy + c.hy * a + ry * b); const A = p(0, -w), B = p(L, -w), C = p(L, w), D = p(0, w), f = FX.beam; quad(...A, ...B, ...C, ...D, f[0] / 512, f[1] / 512 + .001, (f[0] + f[2]) / 512, (f[1] + f[3]) / 512 - .001, 1, .86, .58, .30 * lit, 4, 2, 0, 0, c.x, c.y); } }
-function smoke(s, K) {   // yükseldikçe açılan, rüzgârla hafif kayan yumuşak bulutçuklar
-  const N = 10; for (let i = 0; i < N; i++) { const u = time * .085 + s.ph + i / N, q = u % 1, id = Math.floor(u) * N + i, j1 = hash(id, 3) - .5, j2 = hash(id, 5) - .5; const a = smooth(0, .10, q) * Math.pow(1 - q, 1.3) * (s.w ? .62 : .46), lift = Math.pow(q, .8);
-    const [x, y] = scr(s.x + q * q * .34 * s.big + j1 * .05 * s.big, s.y - q * q * .14 * s.big, s.z + lift * (.42 + .30 * s.big)); const z = (.075 + q * .24) * s.big * cam.T * dpr, c = s.w ? 1 : .74; fxq('smoke', x + (j2 * .5 + Math.sin(q * 5 + s.ph + i) * .10) * z, y, z * (1.35 + j1 * .3), z * (1.3 + j2 * .3), c, c, c * 1.01, a, 0, id * 1.7 + q * .8, s.x, s.y); } }
+function smoke(s, K) {   // bacadan sıkı çıkan, yükseldikçe açılıp dağılan topaklar
+  const N = s.w && s.big > 1 ? 9 : 8, col = s.w ? 1 : .80; for (let i = N - 1; i >= 0; i--) { const u = time * .075 + s.ph + i / N, q = u % 1, id = Math.floor(u) * N + i, j1 = hash(id, 3) - .5, j2 = hash(id, 5) - .5;
+    const a = smooth(0, .06, q) * (1 - smooth(.38, 1, q)) * (s.big > 1 ? .62 : .50), lift = 1 - Math.pow(1 - q, 1.6), z = (.085 + .15 * Math.pow(q, .8)) * s.big * cam.T * dpr;
+    const [x, y] = scr(s.x + q * q * .24 * s.big + j1 * .03 * s.big, s.y - q * q * .12 * s.big + j2 * .03 * s.big, s.z + lift * .40 * s.big); fxq('smoke', x + j2 * .18 * z, y, z * (1.1 + j1 * .25), z * (1 + j2 * .2), col, col, col, a, 0, (j1 * .7), s.x, s.y); } }
 function fountain(e) {   // fıskiye: ortadan yükselip kenara düşen damlalar
   for (let i = 0; i < 18; i++) { const q = (time * .95 + i / 18) % 1, a = i * 2.4 + e.x, r = .058 * q, z = .115 + .30 * q - .345 * q * q; const [x, y] = scr(e.x + Math.cos(a) * r, e.y + Math.sin(a) * r, z), s = (.020 + .010 * q) * cam.T * dpr; fxq('dot', x, y, s, s * 1.25, .93, .98, 1, .85 * (1 - q * .5), 0, 0, e.x, e.y); }
 }
-function rotor(r) { const a = r.off ? r.ph : time * 1.15 + r.ph, R = .36, f = FX.rotor, c = Math.cos(a) * R, s = Math.sin(a) * R; const p = (u, v) => scr(r.x + u, r.y, r.z + v); const A = p(-c - s, c - s), B = p(c - s, c + s), C = p(c + s, -c + s), D = p(-c + s, -c - s); quad(...A, ...B, ...C, ...D, f[0] / 512, f[1] / 512, (f[0] + f[2]) / 512, (f[1] + f[3]) / 512, 1, 1, 1, 1, 4, 0, 0, 0, r.x, r.y); }
+function rotor(r) { const a = time * (r.off ? .22 : 1.15) + r.ph, R = .36, f = FX.rotor, c = Math.cos(a) * R, s = Math.sin(a) * R; const p = (u, v) => scr(r.x + u, r.y, r.z + v); const A = p(-c - s, c - s), B = p(c - s, c + s), C = p(c + s, -c + s), D = p(-c + s, -c - s); quad(...A, ...B, ...C, ...D, f[0] / 512, f[1] / 512, (f[0] + f[2]) / 512, (f[1] + f[3]) / 512, 1, 1, 1, 1, 4, 0, 0, 0, r.x, r.y); }
+function flagq(f, K) {   // dalgalanan bayrak: 12 dilim, uçta büyüyen salınım
+  const N = 12, F = FX.flag, h = f.w * .66, am = f.off ? .5 : 1; let P = null;
+  for (let i = 0; i <= N; i++) { const u = i / N, ph = time * 4.2 + f.ph - u * 6.2, wv = Math.sin(ph) * .5 + Math.sin(ph * 1.7 + 1) * .2, d = f.w * u * (.97 - .02 * wv), z = f.z - .035 * u * f.w / .16 + wv * .016 * u * am, side = wv * .030 * u;
+    const A = scr(f.x + d * .7071 + side, f.y - d * .7071 + side, z), B = scr(f.x + d * .7071 + side, f.y - d * .7071 + side, z - h), sh = .92 + .20 * Math.cos(ph) * Math.min(1, u * 2.5);
+    if (P) quad(...P[0], ...A, ...B, ...P[1], (F[0] + F[2] * (i - 1) / N) / 512, F[1] / 512, (F[0] + F[2] * u) / 512, (F[1] + F[3]) / 512, sh, sh, sh, 1, 4, 0, 0, 0, f.x, f.y); P = [A, B]; }
+}
 /* tek seferlik parçacıklar */
 let parts = [];
 function stepParts(dt) { for (const p of parts) { p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.z = Math.max(.01, p.z + p.vz * dt); p.vz += (p.gr || 0) * dt; if (p.spin) p.rot = (p.rot || 0) + p.spin * dt; } parts = parts.filter(p => p.t < p.l);

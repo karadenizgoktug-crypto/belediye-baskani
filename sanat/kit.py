@@ -160,15 +160,17 @@ def M(name):
         'wall_blue': dict(color='#9cc3cf', color2='#77a2b0', var=.5, scale=7), 'wall_green': dict(color='#b5c99a', color2='#8fa877', var=.5, scale=7), 'wall_pink': dict(color='#e3a7a0', color2='#c4837c', var=.5, scale=7),
         'wall_grey': dict(color='#c9c9c4', color2='#a5a6a3', var=.5, scale=7),
         'stone': dict(color='#b9ab92', color2='#8d8069', kind='brick', su=1.1), 'brick': dict(color='#b4583f', color2='#8f4230', kind='brick', su=1.3),
-        'roof': dict(color='#b9593a', color2='#7f4a36', kind='tile'), 'roof_old': dict(color='#a8684b', color2='#7a5f4a', kind='tile'), 'roof_new': dict(color='#c4633f', color2='#985039', kind='tile'),
+        'roof': dict(color='#b9593a', color2='#7f4a36', kind='tile', snow=.45), 'roof_old': dict(color='#a8684b', color2='#7a5f4a', kind='tile', snow=.45), 'roof_new': dict(color='#c4633f', color2='#985039', kind='tile', snow=.45),
         'roof_grey': dict(color='#7d8388', color2='#5f666b', kind='corr', rough=.55), 'roof_blue': dict(color='#41749c', color2='#2f5877', kind='corr', rough=.5),
+        'kar': dict(color='#bfc5d0', color2='#aeb6c6', var=.4, scale=12, rough=.95, spec=.1, snow=0),
         'roof_flat': dict(color='#a7a49c', color2='#87847c', var=.7, scale=10),
         'trim': dict(color='#f7f4ec', var=.1), 'wood': dict(color='#6d4327', color2='#4a2c19', var=.7, scale=30), 'wood_l': dict(color='#a97747', color2='#7f5530', var=.7, scale=30),
         'dark': dict(color='#33363b', rough=.6), 'metal': dict(color='#b9c0c6', rough=.35, metal=.7), 'steel': dict(color='#7f8a93', rough=.45, metal=.5),
         'concrete': dict(color='#b8b5ac', color2='#96938a', var=.8, scale=10), 'conc_d': dict(color='#8f8d86', color2='#716f69', var=.8, scale=10),
-        'glass': dict(color='#4d7286', color2='#38596c', rough=.12, spec=.9, snow=0, emit='#ffd08a', estr=0.05), 'glass_on': dict(color='#4d7286', color2='#38596c', rough=.12, spec=.9, snow=0, emit='#ffc273', estr=5.5),
-        'glass_cool': dict(color='#4d7286', color2='#38596c', rough=.12, spec=.9, snow=0, emit='#d9e8ff', estr=4),
-        'curtain': dict(color='#3b6582', color2='#7ba0b3', rough=.08, spec=1., var=.8, scale=4, snow=0), 'curtain_on': dict(color='#3b6582', color2='#7ba0b3', rough=.08, spec=1., var=.8, scale=4, snow=0, emit='#ffdca6', estr=2.6),
+        'glass': dict(color='#4d7286', color2='#38596c', rough=.12, spec=.9, snow=0, emit='#ffd08a', estr=0.05), 'glass_on': dict(color='#4d7286', color2='#38596c', rough=.12, spec=.9, snow=0, emit='#ffc273', estr=3.4),
+        'glass_cool': dict(color='#4d7286', color2='#38596c', rough=.12, spec=.9, snow=0, emit='#e6ecf6', estr=1.7),
+        'curtain': dict(color='#3b6582', color2='#7ba0b3', rough=.08, spec=1., var=.8, scale=4, snow=0), 'curtain_on': dict(color='#3b6582', color2='#7ba0b3', rough=.08, spec=1., var=.8, scale=4, snow=0, emit='#ffd79a', estr=1.7),
+        'curtain3': dict(color='#8c6c46', color2='#c39a68', rough=.08, spec=1., var=.8, scale=4, snow=0), 'curtain3_on': dict(color='#8c6c46', color2='#c39a68', rough=.08, spec=1., var=.8, scale=4, snow=0, emit='#ffd79a', estr=1.7), 'curtain4_on': dict(color='#24425f', color2='#4f7696', rough=.08, spec=1., var=.8, scale=4, snow=0, emit='#ffd79a', estr=1.7), 'curtain4': dict(color='#24425f', color2='#4f7696', rough=.08, spec=1., var=.8, scale=4, snow=0),
         'curtain2': dict(color='#3d7f80', color2='#7fb5ae', rough=.08, spec=1., var=.8, scale=4, snow=0),
         'lamp': dict(color='#fff3cf', emit='#ffcf85', estr=26, snow=0), 'neon_b': dict(color='#5db4e8', emit='#59b8ff', estr=9, snow=0), 'neon_r': dict(color='#e6493b', emit='#ff5a45', estr=9, snow=0), 'neon_g': dict(color='#3aa866', emit='#4dff9b', estr=6, snow=0), 'neon_w': dict(color='#fbf7ee', emit='#fff0d0', estr=6, snow=0),
         'red': dict(color='#cf3329', rough=.6), 'flag': dict(color='#d8101c', rough=.7, snow=0, var=.05), 'blue': dict(color='#2f6fb0', rough=.6), 'yellow': dict(color='#f1b62c', rough=.6), 'green': dict(color='#3f8f4d', rough=.6), 'orange': dict(color='#e87f2e', rough=.6), 'purple': dict(color='#8a56b0', rough=.6), 'white': dict(color='#fbfaf5', rough=.6), 'teal': dict(color='#2f9b98', rough=.6),
@@ -181,9 +183,9 @@ def M(name):
         'water': dict(color='#3f9ab0', color2='#2f7f99', rough=.06, spec=1., snow=.6), 'pool': dict(color='#52c3d6', color2='#3aa9c4', rough=.06, spec=1., snow=.6),
         'bark': dict(color='#6b4c34', color2='#4b3423', var=1, scale=40, snow=0), 'lime': dict(color='#efece2', snow=0),
         'leaf': dict(color='#7fae3c', color2='#3c6b22', kind='leaf', snow=1.1), 'leaf_oak': dict(color='#6a9a35', color2='#2f5a1f', kind='leaf', snow=1.1), 'leaf_pine': dict(color='#4d7d3e', color2='#1f4326', kind='leaf', snow=1.3), 'leaf_cyp': dict(color='#456f35', color2='#1f3f22', kind='leaf', snow=.8), 'leaf_olive': dict(color='#93a274', color2='#5a6a45', kind='leaf', snow=1.1),
-        'leaf_fr': dict(color='#93ba45', color2='#527d29', kind='leaf', snow=1.1), 'leaf_bl': dict(color='#ffe3ea', color2='#eda3b8', kind='leaf'), 'leaf_blw': dict(color='#ffffff', color2='#e9dcd2', kind='leaf'), 'leaf_sp': dict(color='#a9cf55', color2='#6a9a34', kind='leaf'), 'leaf_au1': dict(color='#d9912f', color2='#9c5222', kind='leaf'), 'leaf_au2': dict(color='#dcb53d', color2='#a87e26', kind='leaf'), 'leaf_au3': dict(color='#c4602f', color2='#83351c', kind='leaf'),
+        'leaf_fr': dict(color='#93ba45', color2='#527d29', kind='leaf', snow=1.1), 'leaf_bl': dict(color='#f9c3d2', color2='#d9799a', kind='leaf'), 'leaf_blw': dict(color='#fbf3f0', color2='#e2bfc2', kind='leaf'), 'leaf_sp': dict(color='#a9cf55', color2='#6a9a34', kind='leaf'), 'leaf_au1': dict(color='#d9912f', color2='#9c5222', kind='leaf'), 'leaf_au2': dict(color='#dcb53d', color2='#a87e26', kind='leaf'), 'leaf_au3': dict(color='#c4602f', color2='#83351c', kind='leaf'),
         'fl_r': dict(color='#e8433f', kind='leaf', color2='#b0222a'), 'fl_y': dict(color='#ffd23c', kind='leaf', color2='#e09a1c'), 'fl_p': dict(color='#e77fc0', kind='leaf', color2='#a8468a'), 'fl_w': dict(color='#ffffff', kind='leaf', color2='#dcd6ee'),
-        'solar': dict(color='#1d3557', color2='#28487a', rough=.12, spec=1.), 'fruit_o': dict(color='#f28a24'), 'fruit_g': dict(color='#7fb23c'), 'fruit_r': dict(color='#d8352c'), 'fruit_y': dict(color='#f5cf45'), 'fruit_p': dict(color='#6d3a72'), 'skin': dict(color='#e0ac85'), 'tire': dict(color='#1f2022', snow=0),
+        'solar': dict(color='#1d3557', color2='#28487a', rough=.12, spec=1., snow=.6), 'fruit_o': dict(color='#f28a24'), 'fruit_g': dict(color='#7fb23c'), 'fruit_r': dict(color='#d8352c'), 'fruit_y': dict(color='#f5cf45'), 'fruit_p': dict(color='#6d3a72'), 'skin': dict(color='#e0ac85'), 'tire': dict(color='#1f2022', snow=0),
     }
     return mat(name, **OVER.get(name, P[name]))
 
@@ -192,7 +194,7 @@ class Kit:
     """Yüzleri malzemeye göre biriktirir; sonunda her malzeme için tek ağ kurar."""
     def __init__(s, seed=1):
         s.g = {}; s.rng = random.Random(seed); s.nr = np.random.default_rng(seed); s.ground = False; s.T = Matrix.Identity(4); s.leaves = {}
-        s.lit = .45; s.season = 'yaz'; s.nb = 0
+        s.lit = .45; s.season = 'yaz'; s.nb = 0; s.flags = []
     def at(s, x=0, y=0, z=0, r=0, sc=1): s.T = Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(r), 4, 'Z') @ Matrix.Scale(sc, 4); return s
     def home(s): s.T = Matrix.Identity(4); return s
     def face(s, m, pts, uv=None):
@@ -231,6 +233,17 @@ class Kit:
                 p, q = 2 * math.pi * k / n, 2 * math.pi * (k + 1) / n
                 f = lambda e, g: (x + r * sx * math.cos(e) * math.cos(g), y + r * sy * math.cos(e) * math.sin(g), z + r * sz * math.sin(e))
                 s.face(m, [f(a, p), f(a, q), f(b, q), f(b, p)] if i < rows - 1 else [f(a, p), f(a, q), f(b, p)], None)
+    def snowcap(s, p, th=.016, step=.03):
+        """Çatı yüzüne (ilk kenar saçak) dalgalı kenarlı kalın kar örtüsü."""
+        q = [Vector(a) for a in p]; e = q[1] - q[0]; L = e.length; e /= L; nrm = (q[1] - q[0]).cross(q[2] - q[0]).normalized(); 
+        if nrm.z < 0: nrm = -nrm
+        up = (q[2] - q[0]) - e * (q[2] - q[0]).dot(e); H = up.length; up /= H; k = max(4, int(L / step)); R = s.rng; ph = R.random() * 6; a0 = (q[-1] - q[0]).dot(e) / H; a1 = (q[2] - q[1]).dot(e) / H
+        low = []; 
+        for i in range(k + 1):
+            f = i / k; v = min(H * .5, H * (.10 + .055 * math.sin(f * 9 + ph) + .05 * R.random())); u0, u1 = a0 * v, L + a1 * v; low.append(q[0] + e * (u0 + (u1 - u0) * f) + up * v)
+        top = [Vector(a) for a in q[2:]]; O = nrm * th
+        s.face('kar', [tuple(a + O) for a in low] + [tuple(a + O * .8) for a in top], [(0, 0)] * (len(low) + len(top)))
+        for a, b in zip(low, low[1:]): s.face('kar', [tuple(a - up * .004), tuple(b - up * .004), tuple(b + O), tuple(a + O)], [(0, 0)] * 4)
     def hip(s, m, x, y, z, w, d, h, over=.035, ridge=None, eave='trim', th=.012):
         """Kırma çatı; uzun kenar boyunca mahya."""
         W, D = w / 2 + over, d / 2 + over; rl = abs(W - D) if ridge is None else ridge
@@ -242,13 +255,19 @@ class Kit:
         def F(*p):
             e = Vector(p[1]) - Vector(p[0]); L = e.length; e = e / L; o = Vector(p[0]); nrm = e.cross(Vector(p[2]) - o).normalized(); up = nrm.cross(e)
             s.face(m, list(p), [((Vector(q) - o).dot(e), (Vector(q) - o).dot(up)) for q in p])
+            if s.season == 'kis': s.snowcap(p)
         if W >= D: F(c[0], c[1], B, A); F(c[2], c[3], A, B); F(c[1], c[2], B); F(c[3], c[0], A)
         else: F(c[1], c[2], B, A); F(c[3], c[0], A, B); F(c[0], c[1], A); F(c[2], c[3], B)
         def rid(p, q):
             p, q = Vector(p), Vector(q); dirr = (q - p); L = dirr.length; k = max(2, int(L / .035))
+            if s.season == 'kis': s.tube('kar', p + Vector((0, 0, .008)), q + Vector((0, 0, .008)), .013); return
             for i in range(k): s.sph(m, *(p.lerp(q, (i + .5) / k)), .012, .7, 6)
         rid(A, B) if rl > .01 else None
         for a, b in ((c[0], A), (c[1], B if W >= D else A), (c[2], B), (c[3], A if W >= D else B)): rid(a, b)
+    def tube(s, m, p, q, r, r2=None, n=6):
+        d = (q - p); d.normalize(); ax = d.orthogonal().normalized(); bx = d.cross(ax); r2 = r if r2 is None else r2
+        c = [(ax * math.cos(2 * math.pi * i / n) + bx * math.sin(2 * math.pi * i / n)) for i in range(n)]
+        for i in range(n): j = (i + 1) % n; s.face(m, [tuple(p + c[i] * r), tuple(p + c[j] * r), tuple(q + c[j] * r2), tuple(q + c[i] * r2)])
     def gable(s, m, wall, x, y, z, w, d, h, over=.03, axis='x'):
         """axis: mahya yönü"""
         W, D = w / 2, d / 2; o = over
@@ -258,14 +277,15 @@ class Kit:
             for sg in (1, -1):
                 p = [(x + W + o, y + sg * (D + o), z - k), (x - W - o, y + sg * (D + o), z - k), (x - W - o, y, z + h), (x + W + o, y, z + h)]
                 if sg < 0: p = [p[1], p[0], p[3], p[2]]
-                s.face(m, [(a, b, c + .008) for a, b, c in p], [(0, 0), (w, 0), (w, L), (0, L)]); s.face('trim', [(a, b, c - .008) for a, b, c in p][::-1])
+                s.face(m, [(a, b, c + .008) for a, b, c in p], [(0, 0), (w, 0), (w, L), (0, L)]); s.face('trim', [(a, b, c - .008) for a, b, c in p][::-1]); s.season == 'kis' and s.snowcap([(a, b, c + .010) for a, b, c in p])
         else:
             s.face(wall, [(x + W, y + D, z), (x - W, y + D, z), (x, y + D, z + h)]); s.face(wall, [(x - W, y - D, z), (x + W, y - D, z), (x, y - D, z + h)])
             L = math.hypot(W + o, h); k = h / W * o
             for sg in (1, -1):
                 p = [(x + sg * (W + o), y - D - o, z - k), (x + sg * (W + o), y + D + o, z - k), (x, y + D + o, z + h), (x, y - D - o, z + h)]
                 if sg < 0: p = [p[1], p[0], p[3], p[2]]
-                s.face(m, [(a, b, c + .008) for a, b, c in p], [(0, 0), (d, 0), (d, L), (0, L)]); s.face('trim', [(a, b, c - .008) for a, b, c in p][::-1])
+                s.face(m, [(a, b, c + .008) for a, b, c in p], [(0, 0), (d, 0), (d, L), (0, L)]); s.face('trim', [(a, b, c - .008) for a, b, c in p][::-1]); s.season == 'kis' and s.snowcap([(a, b, c + .010) for a, b, c in p])
+        if s.season == 'kis': s.tube('kar', Vector((x - W - o * (axis == 'x'), y, z + h + .012)) if axis == 'x' else Vector((x, y - D - o, z + h + .012)), Vector((x + W + o, y, z + h + .012)) if axis == 'x' else Vector((x, y + D + o, z + h + .012)), .017)
     # --- cephe
     def gl(s): return 'glass_on' if s.rng.random() < s.lit else 'glass'
     def win(s, side, fx, u, z, w=.05, h=.07, frame='trim', sill=True, g=None, shutter=None):
@@ -315,7 +335,7 @@ class Kit:
             if cap: s.box(cap, cx, cy, h + 0, L + t + .008, t + .008, .008, r)
     def leafblob(s, m, x, y, z, r, n=900, size=.013, sz=1., core=True, shell=.55, up=.35):
         """Yaprak bulutu: rastgele yönlü küçük yapraklar."""
-        d = s.nr.normal(size=(n, 3)); d /= np.linalg.norm(d, axis=1)[:, None]; rad = r * (shell + (1 - shell) * s.nr.random(n) ** .5)
+        d = s.nr.normal(size=(n, 3)); d /= np.linalg.norm(d, axis=1)[:, None]; rad = (r if r < .035 else r * (1 + .13 * np.sin(d @ s.nr.normal(size=3) * 3.4 + s.nr.random() * 6) + .09 * np.sin(d @ s.nr.normal(size=3) * 6 + s.nr.random() * 6))[:, ]) * (shell + (1 - shell) * s.nr.random(n) ** .5)
         c = d * rad[:, None]; c[:, 2] *= sz; nrm = d + s.nr.normal(size=(n, 3)) * .55; nrm[:, 2] += up; nrm /= np.linalg.norm(nrm, axis=1)[:, None]
         t = np.cross(nrm, s.nr.normal(size=(n, 3))); t /= np.linalg.norm(t, axis=1)[:, None]; b = np.cross(nrm, t)
         sc = size * (.6 + .8 * s.nr.random(n))[:, None]; c += np.array([x, y, z])
@@ -329,6 +349,8 @@ class Kit:
         L = math.dist(a, b); k = max(2, int(L / .03))
         for i in range(k): f = (i + .5) / k; s.leafblob(m, a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, h * .55, t * .62, 110, .009, h / t * .8)
     def flowers(s, x, y, w, d, n=60, cols=('fl_r', 'fl_y', 'fl_p', 'fl_w')):
+        if s.season == 'kis': return
+        if s.season == 'sonbahar': cols = ('leaf_au2', 'fl_y', 'leaf_olive', 'leaf_au3'); n = n // 2
         for i in range(n): s.leafblob(s.rng.choice(cols), x + (s.rng.random() - .5) * w, y + (s.rng.random() - .5) * d, .014 + .008 * s.rng.random(), .006, 7, .007, core=False)
         for i in range(n // 3): s.leafblob('leaf', x + (s.rng.random() - .5) * w, y + (s.rng.random() - .5) * d, .006, .01, 12, .007, core=False)
     def trunk(s, x, y, h, r, lean=0, limed=False):
@@ -355,28 +377,35 @@ class Kit:
                 f = i / 7; rr = h * .30 * (1 - f) ** .85 + .012; zz = h * (.2 + .74 * f); k = 7 if i < 5 else 4
                 for j in range(k): a = 2 * math.pi * (j / k) + i * .7; s.leafblob(lf, x + math.cos(a) * rr * .55, y + math.sin(a) * rr * .55, zz + R.uniform(-.008, .008) - rr * .12, max(rr * .55, h * .030), int(120 * dens), .0115, .5 if i < 5 else 1.3, up=.6, core=i < 6)
         else:
-            lf = leaf or 'leaf_oak'; s.trunk(x, y, h * .55, h * .042, limed=limed)
-            # Kubbemsi, düzensiz taç: dalların ucunda öbek öbek yaprak; altı düzleşir, tepesi yuvarlak
-            cr = h * (.37 if kind == 'oak' else .31); cz = h * .64; k = 15 if kind == 'oak' else 10; tw = R.uniform(0, 6.28); ov = R.uniform(.86, 1.12)
-            s.leafblob(lf, x, y, cz + cr * .06, cr * .62, int(420 * dens), .013, .92)
-            for j in range(k):
-                a = 2.399 * j + tw; u = .96 - 1.55 * (j + .5) / k; q = math.sqrt(max(0, 1 - u * u)); d = cr * R.uniform(.56, .76); rr = cr * R.uniform(.26, .44) * (1.12 - .25 * abs(u))
-                bx, by, bz = x + math.cos(a) * q * d * ov, y + math.sin(a) * q * d / ov, cz + u * cr * .66 * (1 if u > 0 else .6)
-                s.leafblob(lf, bx, by, bz, rr, int(400 * dens * (rr / cr / .35) ** 2), .0125, .86)
-    def baretree(s, x, y, h=.42, limed=False, slim=False):
-        """Kışın yapraksız ağaç"""
+            # Gövde çatallanır, her dalın ucunda ayrı büyüklükte yaprak kümesi; arada gökyüzü görünür
+            if kind == 'fruit' and se == 'ilkbahar': s.baretree(x, y, h * .98, limed, bloom=leaf); return
+            lf = leaf or 'leaf_oak'; big = kind == 'oak'; fork = Vector((x + R.uniform(-.03, .03) * h, y + R.uniform(-.03, .03) * h, h * R.uniform(.27, .33))); r0 = h * (.043 if big else .036)
+            base = Vector((x, y, 0)); mid = base.lerp(fork, .5) + Vector((R.uniform(-.012, .012), R.uniform(-.012, .012), 0)) * h * 2; bm = 'lime' if limed else 'bark'
+            s.tube(bm, base - Vector((0, 0, .004)), base + Vector((0, 0, h * .03)), r0 * 1.45, r0, 8); s.tube(bm, base + Vector((0, 0, h * .03)), mid, r0, r0 * .84, 8); s.tube('bark', mid, fork, r0 * .84, r0 * .74, 8)
+            k = 6 if big else 5; tw = R.uniform(0, 6.28); lobes = [(R.uniform(-.05, .05), R.uniform(-.05, .05), R.uniform(.76, .82), R.uniform(.17, .20))]
+            for q in range(k): a = tw + 2 * math.pi * q / k + R.uniform(-.28, .28); d = R.uniform(.19, .29) * (1 if big else .82); lobes.append((math.cos(a) * d, math.sin(a) * d, R.uniform(.50, .70), R.uniform(.125, .185) * (1 if big else .9)))
+            if big: a = tw + 1; lobes += [(math.cos(a) * .12, math.sin(a) * .12, .62, .18), (-math.cos(a) * .14, -math.sin(a) * .14, .60, .17)]
+            for lx, ly, lz, lr in lobes:
+                c = Vector((x + lx * h, y + ly * h, lz * h)); s.tube('bark', fork, c, r0 * .42, r0 * .16, 6); rr = lr * h
+                s.leafblob(lf, c.x, c.y, c.z, rr, int(900 * dens * (rr / .06) ** 1.6), .0092, .80, shell=.5)
+                for q in range(4): a = R.uniform(0, 6.28); e = rr * R.uniform(.62, .92); s.leafblob(lf, c.x + math.cos(a) * e, c.y + math.sin(a) * e, c.z + rr * R.uniform(-.25, .45), rr * R.uniform(.34, .52), int(210 * dens), .0088, .85, core=False, shell=.2)
+    def baretree(s, x, y, h=.42, limed=False, slim=False, bloom=None):
+        """Kışın yapraksız ağaç; bloom verilirse dalları çiçekle dolar"""
+        R_ = s.rng.uniform
         def br(p, d, L, r, lv):
             q = p + d * L; k = 5; ax = d.orthogonal().normalized(); bx = d.cross(ax)
             P = [p + (ax * math.cos(2 * math.pi * i / k) + bx * math.sin(2 * math.pi * i / k)) * r for i in range(k)]; Q = [q + (ax * math.cos(2 * math.pi * i / k) + bx * math.sin(2 * math.pi * i / k)) * r * .66 for i in range(k)]
             for i in range(k): j = (i + 1) % k; s.face('lime' if limed and lv == 0 else 'barkw', [tuple(P[i]), tuple(P[j]), tuple(Q[j]), tuple(Q[i])])
-            if lv >= 5: return
+            if bloom and lv >= 2: s.leafblob(bloom, *(p.lerp(q, .55)), h * R_(.072, .105) * (1.1 if lv >= 4 else .85), 62 if lv >= 4 else 40, .0074, .8, core=False, shell=.15)
+            if bloom and lv >= 4 and s.rng.random() < .16: s.leafblob('leaf_sp', *q, h * .03, 8, .008, .8, core=False, shell=.2)
+            if lv >= (4 if bloom else 5): return
             for i in range(3 if lv in (0, 1, 2) else 2):
                 a = 2 * math.pi * (i / 3 + s.rng.random() * .25); sp = s.rng.uniform(.45, .85) * (.42 if slim else 1); nd = (d + (ax * math.cos(a) + bx * math.sin(a)) * sp + Vector((0, 0, .18))).normalized(); br(q, nd, L * s.rng.uniform(.62, .8), r * .62, lv + 1)
         br(Vector((x, y, 0)), Vector((0, 0, 1)), h * .34, h * .036, 0)
     def lamp(s, x, y, h=.2, r=0, arm=.05):
         s.cyl('dark', x, y, 0, .006, h, 6, .004); a = math.radians(r); s.box('dark', x + math.cos(a) * arm / 2, y + math.sin(a) * arm / 2, h - .004, arm, .005, .005, r); s.box('lamp', x + math.cos(a) * arm, y + math.sin(a) * arm, h - .012, .022, .012, .008, r)
     def flag(s, x, y, h=.5, w=.13):
-        s.cyl('metal', x, y, 0, .006, h, 8, .004); s.sph('yellow', x, y, h, .009)
+        s.cyl('metal', x, y, 0, .006, h, 8, .004); s.sph('yellow', x, y, h, .009); s.flags = getattr(s, 'flags', []) + [(x, y, h - .012, w)]; return
         k = 8; hh = w * .62; f = lambda i: (x + .006 + w * i / k * .72, y + .006 - w * i / k * .72 * -.0 + .02 * math.sin(i * 1.0) , h - .012 - .010 * i / k)
         P = [f(i) for i in range(k + 1)]
         # ekrana dönük dalgalanan bayrak (−X+Y yönünde)

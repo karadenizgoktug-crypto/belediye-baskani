@@ -3,3 +3,4 @@ android/keystore.properties
 *.jks
 *.keystore
 .DS_Store
+sanat/__pycache__/
