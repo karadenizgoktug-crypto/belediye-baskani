@@ -1269,7 +1269,7 @@ function freshState() {
     grid, teams:{ zabita:1, temizlik:1, fen:1, sosyal:1, acil:1 }, managers:{}, projects:{},
     perm:{ happy:0, transport:0, tax:1, poll:1, ttl:1, income:1, buildDisc:0, vote:0, crisisDisc:0, cap:1, facBonus:0, cmpReward:1, clean:1, salary:1, parkUp:1, upk:1, megaInc:0 },
     complaints:[], crises:[], cid:1,
-    timers:{ complaint:4, crisis:rand(105,125), decision:55, tweet:1 },
+    timers:{ complaint:4, crisis:rand(105,125), decision:130, tweet:1 },
     corruption:0, rivals:genRivals(), poll:null, pendingElection:false,
     stats:{ resolved:0, expired:0, crisesSolved:0, crisesFailed:0, bribes:0, refused:0, bestPop:50, elections:[] },
     feed:[], usedDecisions:[], speed:1, over:false, seenIntro:false, wasDeficit:false,
@@ -1365,7 +1365,9 @@ const diffRamp   = s => clamp((s.m - 30) / 60, 0, 1);    // 0 → 1, 2,5. yılda
 const oldCmpPace = s => 1 + 0.3 * earlyBoost(s);
 const cmpPace    = s => (1 + 0.9 * earlyBoost(s)) * ([1.35, 1.15][s.tier] || 1);
 // Köy desteği: kuruluş desteği bitince küçük köy gelirsiz kalmasın. Nüfus 220'ye (Kasaba) yaklaştıkça sıfırlanır
-const villageAid = s => s.tier === 0 ? 0.3 * clamp(1 - (s.pop - 90) / 130, 0, 1) : 0;
+const villageShare = s => s.tier === 0 ? clamp(1 - (s.pop - 90) / 130, 0, 1) : 0;
+const villageAid = s => 0.3 * villageShare(s);
+const villagePay = (s, salaries) => 0.4 * salaries * villageShare(s) * (1 - earlyBoost(s));
 function compute(s) {
   const se = SEASONS[seasonOf(s.m)];
   const tx = s.taxes;
@@ -1418,7 +1420,7 @@ function compute(s) {
   const eb = earlyBoost(s), dr = diffRamp(s);
   const upkeep = up * se.upkeep * (1 + 0.25 * dr) * (s.perm.upk || 1);
   const megaInc = s.perm.megaInc || 0;
-  const support = (tax + property + business) * 0.6 * Math.max(eb, villageAid(s)) * ((s.chal || []).includes('kemer') ? 0.5 : 1) * (s.scen && s.scen.id === 'borc' ? 0 : 1);
+  const support = ((tax + property + business) * 0.6 * Math.max(eb, villageAid(s)) + villagePay(s, salaries)) * ((s.chal || []).includes('kemer') ? 0.5 : 1) * (s.scen && s.scen.id === 'borc' ? 0 : 1);
   const services = s.pop * (0.5 + 2.0 * dr); // kentsel hizmetler: şehir büyüdükçe pahalanır
   const heating = s.pop * se.heat;
   const net = tax + property + business + megaInc + support - upkeep - salaries - heating - services;
@@ -1453,9 +1455,10 @@ function compute(s) {
   return { mktNear, megaInc, property, services, support, eb, dr, parkSyn, P, exposure, air, se, cnt, prod, cons, eff, cap, jobs, up, upkeep, salaries, mgrSal, teamN, unemp, tax, business, heating, net, F, target, disc, pending, pos, neg, units };
 }
 
+const MOOD_MAX = 12; // iyi haberlerin mutluluğa en çok katkısı; üstü birikmez, kalıcı mutluluk şehrin kendisinden gelir
 function moodChange(v) {
   if (v < 0 && S.managers.basin) v *= 0.6;
-  S.mood += v;
+  S.mood = Math.min(S.mood + v, MOOD_MAX);
   S.happiness = clamp(S.happiness + v * 0.5, 0, 100);
 }
 
@@ -1494,7 +1497,7 @@ function tick(dt) {
   T.tweet -= dt;
   if (T.tweet <= 0) { T.tweet = rand(2.2, 4.2); autoTweet(); }
   T.decision -= dt;
-  if (T.decision <= 0 && !busy()) { T.decision = rand(45, 75); triggerDecision(); }
+  if (T.decision <= 0 && !busy()) { T.decision = rand(45, 75) * (S.m < 36 ? 1.5 : 1); triggerDecision(); }
 
   while (Math.floor(S.t / MONTH_SEC) > S.m && !S.over) {
     S.m++; simulateMonth(); changed = true;
@@ -1600,12 +1603,15 @@ function simulateMonth() {
   if (nx && S.pop >= nx.req.pop && S.money >= nx.req.money) { setTimeout(() => confetti(90), 400); S.tier++; logEv(nx.icon, `${S.city} artık bir ${nx.name}`); buildMap(true); queueModal(tierModal); }
 
   if (S.money < 0 && canRescue()) rescue();
+  if (S.money >= 0) S.debtWarn = false;
+  else if (S.money < BANKRUPT / 2 && !S.debtWarn) { S.debtWarn = true; toast(`⚠️ Kasa ${fmtMoney(S.money)}. ${fmtMoney(BANKRUPT)} olursa görevin biter; Belediye Binası'na dokun, danışman çıkış yolu göstersin.`, true); }
   if (S.money <= BANKRUPT) return gameOver('Belediye İflas Etti', '💸', 'Kasada para kalmadı, maaşlar ödenemedi. Bakanlık belediyeye kayyum atadı.');
   tickMega(); storyTick(); scenTick(); try { weatherTick(); } catch (e) {}
   Object.keys(S.mega || {}).forEach(k => { if (S.mega[k].st >= 3) placeLandmark(k, true); });
   if (S.m > 0 && S.m % TERM === TERM - 3 && !S.over) queueModal(debateModal);
   if (S.m > 0 && S.m % TERM === 0) { S.pendingElection = true; queueModal(electionModal); }
-  if (showHeadline && !S.over) queueModal(headlineModal); // seçim gecesinden sonra gösterilir
+  if (showHeadline && !S.over && S.m <= 24) { const h = HEADLINES[S.headline.id]; toast(`📰 Yılın manşeti: ${h.i} ${h.t}`, !h.good); }
+  else if (showHeadline && !S.over) queueModal(headlineModal); // seçim gecesinden sonra gösterilir
 }
 
 /* ---------- Şikayetler ---------- */
@@ -1730,7 +1736,7 @@ function fxTags(fx) {
   return out.map(([t, k]) => `<span class="tag ${k}">${t}</span>`).join('');
 }
 function triggerDecision() {
-  let pool = DECISIONS.filter(d => (d.tier || 0) <= S.tier);
+  let pool = DECISIONS.filter(d => (d.tier || 0) <= S.tier && (d.kind !== 'bribe' || S.m >= 24));
   const fresh = pool.filter(d => !S.usedDecisions.includes(d.id));
   if (!fresh.length) S.usedDecisions = []; else pool = fresh;
   // rüşvet ağırlığı biraz daha yüksek
@@ -3707,7 +3713,7 @@ const STORIES = {
 };
 function storyTick() {
   if (S.over || busy()) return;
-  if (!S.story) { const done = S.storiesDone || []; const free = Object.keys(STORIES).filter(k => !done.includes(k)); if (!free.length) return; S.story = { id:pick(free), step:'a', at:S.m + (done.length ? rand(8, 14) | 0 : 4) }; return; }
+  if (!S.story) { const done = S.storiesDone || []; const free = Object.keys(STORIES).filter(k => !done.includes(k)); if (!free.length) return; S.story = { id:pick(free), step:'a', at:S.m + (done.length ? rand(8, 14) | 0 : 9) }; return; }
   if (S.m < S.story.at) return;
   const st = STORIES[S.story.id]; if (!st) { S.story = null; return; }
   const sp = st.steps[S.story.step]; if (!sp) { S.story = null; return; }
