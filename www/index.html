@@ -2690,7 +2690,7 @@ function glSync(force) {
   if (!GLM) return;
   const sz = size(), r = compute(S), off = new Set(), pins = new Map(), season = seasonOf(S.m), night = document.body.classList.contains('light') ? 0 : 1;
   let npow = 0; const act = activeIdx(); let sig = sz + '|' + S.tier + '|';
-  for (const i of act) { const t = S.grid[i]; sig += (t ? t + (S.lvl && S.lvl[i] || '') : '') + ','; if (t && t !== 'road') { if (!connected(S, i)) { off.add(i); pins.set(i, ['🚫', 'disc']); } else if (r.eff < 1 && B[t].en < 0) { off.add(i); if (B[t].en <= -4 ? npow++ < 5 : npow < 1 && ++npow) pins.set(i, ['⚡', 'pow']); } } }
+  for (const i of act) { const t = S.grid[i]; sig += (t ? t + (S.lvl && S.lvl[i] || '') : '') + ','; if (t && t !== 'road') { if (!connected(S, i)) { off.add(i); pins.set(i, ['🚫', 'disc']); } else if (r.eff < 1 && B[t].en < 0 && ((Math.imul(i + 1, 2654435761) >>> 0) / 4294967296 > r.eff - .04 || r.eff < .35)) { off.add(i); if (B[t].en <= -4 ? npow++ < 5 : npow < 1 && ++npow) pins.set(i, ['⚡', 'pow']); } } }
   sig += '|' + [...off].join();
   const o = { tool, tier:S.tier, pop:S.pop, season, night, dusk:duskNow(), poll:pollView ? r.P : null, crisis:S.crises.map(c => ({ i:c.tile, k:c.k })) };
   if (sig !== glSig || force) { glSig = sig; Object.assign(o, { grid:S.grid.slice(), lvl:{ ...(S.lvl || {}) }, size:sz, city:S.tier >= 1, off }); }
