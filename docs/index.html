@@ -2000,7 +2000,11 @@ function tierModal(m) {
     <p>Nüfus ve bütçede gösterdiğin başarıyla şehrin bir üst kademeye yükseldi. Haritan <b>${size()}×${size()}</b> alana genişledi ve yeni imkanların kilidi açıldı:</p>
     <div class="unlocks">${unlocked.map(u => `<span>${u}</span>`).join('')}</div>
     <button class="btn-primary" id="ok">Harika, devam!</button>`;
-  m.querySelector('#ok').addEventListener('click', () => { closeModal(); renderAll(); save(); });
+  m.querySelector('#ok').addEventListener('click', () => {
+    // kutlamanın hemen ardından puan iste; seçim gecesiyle aynı aya denk gelirse sorma
+    if (!S.pendingElection && canAskRate()) modalQ.unshift(rateAskModal);
+    closeModal(); renderAll(); save();
+  });
 }
 
 /* ---------- Seçim ---------- */
@@ -3089,19 +3093,31 @@ async function shareApp() {
   try { await navigator.clipboard.writeText(text); toast('📋 Paylaşım metni kopyalandı, arkadaşına yapıştırabilirsin.'); }
   catch (e) { toast('Paylaşım bu cihazda desteklenmiyor.', true); }
 }
-// v1.9: harita ekranının üstündeki "Puan ver" kartı. Öğreticiden sonra çıkar; kapatılırsa 3 gün görünmez,
-// puan verildikten ya da "Bir daha sorma" dendikten sonra bir daha çıkmaz
-const RATE_CARD_WAIT = 3;
-function renderRateCard() {
+// v1.9: puan isteği. Haritanın üstündeki kart ile kademe atlama penceresi aynı durumu paylaşır:
+// "Daha sonra" ya da ✕ ikisini de 3 gün gizler; puan verildikten ya da "Bir daha sorma"dan sonra hiç çıkmazlar
+const RATE_WAIT = 3;
+const RATE_TEXT = `Başkanım, bu oyunu sizinle birlikte geliştiriyoruz! 💙 Google Play'de puan verin, istediğiniz yenilikleri yazın. Fikirleriniz sonraki sürümlere yol göstersin.`;
+function canAskRate() {
   const md = metaGet();
-  const show = !S.over && S.tut >= TUTORIAL.length && !S.rated && !md.rated && !md.noRate && !(md.rcDay && dayNum() - md.rcDay < RATE_CARD_WAIT);
-  setHTML($('rateCard'), show ? `<div class="rate-card"><p>Başkanım, bu oyunu sizinle birlikte geliştiriyoruz! 💙 Google Play'de puan verin, istediğiniz yenilikleri yazın. Fikirleriniz sonraki sürümlere yol göstersin.</p>
+  return !S.over && !S.rated && !md.rated && !md.noRate && !(md.rateLater && dayNum() - md.rateLater < RATE_WAIT);
+}
+function rateLater() { metaSet({ rateLater:dayNum() }); renderRateCard(); }
+function renderRateCard() {
+  setHTML($('rateCard'), canAskRate() && S.tut >= TUTORIAL.length ? `<div class="rate-card"><p>${RATE_TEXT}</p>
     <button class="rc-go" id="rateGo">⭐ Puan ver</button><button class="rc-x" aria-label="Kapat">✕</button></div>` : '');
 }
 $('rateCard').addEventListener('click', e => {
   if (e.target.closest('#rateGo')) openStore();
-  else if (e.target.closest('.rc-x')) { metaSet({ rcDay:dayNum() }); renderRateCard(); }
+  else if (e.target.closest('.rc-x')) rateLater();
 });
+function rateAskModal(m) {
+  m.innerHTML = `<div class="m-ic">⭐</div><div class="kick gold">Şehrin seninle büyüyor</div><h3>Birlikte geliştirelim</h3>
+    <p style="margin-bottom:12px">${RATE_TEXT}</p>
+    <button class="btn-primary" id="raGo">⭐ Puan ver</button>
+    <button class="choice" id="raLater" style="margin-top:8px;width:100%"><div class="ct">Daha sonra</div></button>`;
+  m.querySelector('#raGo').addEventListener('click', () => { closeModal(); openStore(); });
+  m.querySelector('#raLater').addEventListener('click', () => { rateLater(); closeModal(); });
+}
 function rateModal(m, stars) {
   m.innerHTML = `<div class="m-ic">⭐</div><div class="kick gold">Çok teşekkürler!</div><h3>Google Play'de de puan verir misin?</h3>
     <p style="margin-bottom:12px">${stars ? `${stars} yıldız verdin. ` : ''}Play Store'daki puanın, oyunun daha çok kişiye ulaşmasını sağlar. Yalnızca birkaç saniye sürer.</p>
@@ -3298,17 +3314,19 @@ function weeklyHTML() {
     : `<div class="quest weekly"><div class="qh"><span>🏅 Haftanın görevi: ${def.i} ${def.t}</span><span class="pos">+${fmtMoney(weeklyReward())}</span></div><div class="bar"><i style="width:${p * 100}%;background:#a78bfa"></i></div><div class="mut" style="font-size:11.5px;margin-top:4px">${left} gün kaldı · rozet: ${metaGet().wbadge || 0}</div></div>`;
 }
 // --- Google Play puanı: uygulama içi değerlendirme penceresi ---
+function reviewDue() {
+  const md = metaGet(), asked = md.reviewAsked || 0;
+  return !!NPl().InAppReview && asked < 2 && !(asked === 1 && (md.wins || 0) < 4);
+}
 async function askReview(why) {
-  const md = metaGet(), wins = md.wins || 0, asked = md.reviewAsked || 0;
-  if (asked >= 2 || (asked === 1 && wins < 4)) return;
-  const IR = NPl().InAppReview; if (!IR) return;
-  metaSet({ reviewAsked:asked + 1 });
-  try { await IR.requestReview(); } catch (e) {}
+  if (!reviewDue()) return;
+  metaSet({ reviewAsked:(metaGet().reviewAsked || 0) + 1 });
+  try { await NPl().InAppReview.requestReview(); } catch (e) {}
 }
 // --- yorum hatırlatması: soru sormadan, ödülsüz, en fazla 3 kez ---
 function rateNudge(why) {
-  const md = metaGet(); if (S.rated || md.rated || md.noRate || (md.nudges || 0) >= 3) return;
-  if (why === 'win' && (md.wins || 0) < 2) return;
+  const md = metaGet(); if (!canAskRate() || (md.nudges || 0) >= 3) return;
+  if (why === 'win' && ((md.wins || 0) < 2 || reviewDue())) return; // Google'ın kendi penceresiyle üst üste gelmesin
   if (md.nudgeDay && dayNum() - md.nudgeDay < 3) return;
   metaSet({ nudges:(md.nudges || 0) + 1, nudgeDay:dayNum() });
   queueModal(m => {
@@ -3318,8 +3336,8 @@ function rateNudge(why) {
       <button class="choice" id="rnLater" style="margin-top:8px;width:100%"><div class="ct">Daha sonra</div></button>
       <button class="choice" id="rnNever" style="margin-top:8px;width:100%"><div class="ct">Bir daha sorma</div></button>`;
     m.querySelector('#rnGo').addEventListener('click', () => { closeModal(); openStore(); });
-    m.querySelector('#rnLater').addEventListener('click', () => closeModal());
-    m.querySelector('#rnNever').addEventListener('click', () => { metaSet({ noRate:true }); closeModal(); });
+    m.querySelector('#rnLater').addEventListener('click', () => { rateLater(); closeModal(); });
+    m.querySelector('#rnNever').addEventListener('click', () => { metaSet({ noRate:true }); renderRateCard(); closeModal(); });
   });
 }
 // --- hatırlatma bildirimleri (yerel, internetsiz) ---
