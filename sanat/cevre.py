@@ -87,12 +87,13 @@ def bridge(k, *_):
     L = 2.2
     k.box('asph_d', 0, 0, .02, L, .4, .02); 
     for s in (-1, 1):
-        k.box('stone', 0, s * .225, -.10, L, .05, .19); k.box('curb', 0, s * .225, .09, L + .03, .062, .014)
-        for x in (-1.1, -.37, .37, 1.1): k.box('stone', x, s * .225, -.1, .07, .075, .24); k.box('curb', x, s * .225, .14, .085, .09, .016)
+        k.box('stone', 0, s * .225, -.17, L, .05, .26); k.box('curb', 0, s * .225, .09, L + .03, .062, .014)
+        for x in (-1.1, -.37, .37, 1.1): k.box('stone', x, s * .225, -.17, .07, .075, .31); k.box('curb', x, s * .225, .14, .085, .09, .016)
     for x in (-.72, 0, .72): 
         for i in range(12):
             t0, t1 = math.pi * i / 12, math.pi * (i + 1) / 12; r = .27
-            k.face('dark', [(x + r * math.cos(t0), .2515, -.16 + .2 * math.sin(t0)), (x + r * math.cos(t1), .2515, -.16 + .2 * math.sin(t1)), (x, .2515, -.16)][::-1])
+            k.face('kemer', [(x + r * math.cos(t0), .2515, -.17 + .2 * math.sin(t0)), (x + r * math.cos(t1), .2515, -.17 + .2 * math.sin(t1)), (x, .2515, -.17)][::-1])
+            q = [(x + rr * math.cos(t), .2530, -.17 + rr * .74 * math.sin(t)) for rr, t in ((r, t0 + .02), (r, t1 - .02), (r + .035, t1 - .02), (r + .035, t0 + .02))]; k.face('curb', q)   # kemer taşları
     for i in range(9): k.box('line', -.96 + i * .24, 0, .04, .12, .011, .001)
 
 def field(k, kind, *_):
@@ -101,7 +102,7 @@ def field(k, kind, *_):
         k.box('dirt', 0, 0, 0, 1., 1., .003); k.ground = False
         m = {'ilkbahar': 'leaf_sp', 'yaz': 'basak', 'sonbahar': None, 'kis': None}[se]
         if m:
-            for i in range(34): rowleaf(k, m, -.485 + i * .0294, 135 if se == 'yaz' else 60, .055 if se == 'yaz' else .03)
+            for i in range(34): rowleaf(k, m, -.485 + i * .0294, 150 if se == 'yaz' else 60, .048 if se == 'yaz' else .03)
         else:
             for i in range(20): rowleaf(k, 'basak', -.47 + i * .05, 26, .014)
     elif kind == 'aycicegi':

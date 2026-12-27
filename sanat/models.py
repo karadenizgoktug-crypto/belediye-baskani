@@ -357,7 +357,7 @@ def techpark(k, v=0, lv=1):
     # kubbe laboratuvar
     k.cyl('white', .28, .24, 0, .165, .035, 28); k.sph('curtain2', .28, .24, .035, .155, .85, 20, True)
     for i in range(10): a = 2 * math.pi * i / 10; [k.box('white', .28 + math.cos(a) * .157 * math.cos(t), .24 + math.sin(a) * .157 * math.cos(t), .035 + .135 * math.sin(t) - .004, .008, .008, .02) for t in [q * .13 for q in range(11)]]
-    k.cyl('steel', -.28, .28, 0, .012, .15, 8); k.cyl('white', -.28, .28, .15, .02, .045, 18, .09); k.box('neon_g', -.02, cy + D / 2 + .008, F * n - .03, .12, .006, .012)
+    k.cyl('steel', -.28, .28, 0, .012, .15, 8); k.cyl('wall_grey', -.28, .28, .15, .012, .032, 20, .075); k.sph('steel', -.28, .28, .185, .010); k.box('neon_g', -.02, cy + D / 2 + .008, F * n - .03, .12, .006, .012)
     if lv == 3: k.cyl('white', cx - .1, cy - .1, H, .012, .30, 8, .004); k.box('neon_b', cx - .1, cy - .1, H + .3, .014, .014, .014)
     k.tree(-.42, .1, .32, 'cypress'); k.tree(-.42, .42, .3, 'fruit'); k.tree(.42, -.40, .3, 'fruit'); k.tree(.42, -.15, .28, 'cypress'); k.hedge((.02, .45), (.44, .45)); k.person(.04, .16, 'blue', 'dark', 40); k.person(.08, .18, 'white', 'dark', 200); k.lamp(.08, .4, .2, 180)
 

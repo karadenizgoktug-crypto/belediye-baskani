@@ -23,8 +23,11 @@ for name, fn, H in E:
     for se in SE:
         kit.reset(); kit.OVER.clear(); kit.set_season(se); k = kit.Kit(sum(map(ord, name)) * 7 + 1); k.season = se; fn(k)
         sc = kit.scene(smp, 1, W, H); sc.render.threads_mode = 'FIXED'; sc.render.threads = TH; obs = k.flush(sc.collection)
+        if name.startswith(('yol', 'tarla')):   # karo kenarı komşunun altına bir piksel girsin: dikişten çimen sızmasın
+            for o in obs:
+                if o['ground']: o.scale = (1.012, 1.012, 1)
         G = [o for o in obs if o['ground']]; O = [o for o in obs if not o['ground']]
-        g = kit.Kit(); g.box('grass', 0, 0, -.034, 8, 8, .03); gr = g.flush(sc.collection)[0]; gr.visible_camera = False
+        g = kit.Kit(); g.box('grass', 0, 0, -.034 if name != 'kopru' else -.40, 8, 8, .03); gr = g.flush(sc.collection)[0]; gr.visible_camera = False
         if se == 'kis': kit.set_snow(1)
         if O:
             for o in G: o.visible_camera = False

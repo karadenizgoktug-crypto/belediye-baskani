@@ -80,12 +80,14 @@ if os.path.exists(f'{src}/cimen.png'):
 ik = {}
 for n in sorted(meta):
     parts = n.split('_'); 
-    if not (n.endswith('_0_1') or n in ('yol1_10',)): continue
+    if not ((len(parts) == 3 and not n.startswith(('d_', 'p_'))) or n in ('yol1_10',)): continue
     o, g = load(f'{src}/{n}.o.yaz.png'), load(f'{src}/{n}.g.yaz.png'); H = json.load(open(f'{src}/{n}.json'))['H']; C = Image.new('RGBA', (384, H))
     if not g or n.startswith(('house', 'wind')):   # çimen altlık
         from PIL import ImageDraw
         D = Image.new('RGBA', (384 * 3, H * 3)); cy = (H - ANC) * 3; ImageDraw.Draw(D).polygon([(576, cy - 190), (576 + 380, cy), (576, cy + 190), (576 - 380, cy)], fill=(139, 171, 84, 255)); C = D.resize((384, H), Image.LANCZOS)
     if g: C.alpha_composite(g)
     if o: C.alpha_composite(o)
-    bb = bbox(C); c = C.crop(bb); m = max(c.size); m = max(m, 250); Z = Image.new('RGBA', (m, m)); Z.paste(c, ((m - c.width) // 2, m - c.height - (m - c.height) // 2)); Z.resize((144, 144), Image.LANCZOS).save(f"{dst}/ikon-{'road' if n == 'yol1_10' else n[:-4]}.webp", quality=86)
+    bb = bbox(C); c = C.crop(bb); m = max(c.size); m = max(m, 250); Z = Image.new('RGBA', (m, m)); Z.paste(c, ((m - c.width) // 2, m - c.height - (m - c.height) // 2)); 
+    if len(parts) == 3: b = c.copy(); b.thumbnail((250, 330), Image.LANCZOS); b.save(f'{dst}/bina-{n}.webp', quality=84, method=4)   # bilgi penceresindeki büyük resim
+    if n.endswith('_0_1') or n == 'yol1_10': Z.resize((144, 144), Image.LANCZOS).save(f"{dst}/ikon-{'road' if n == 'yol1_10' else n[:-4]}.webp", quality=86)
 print(sum(os.path.getsize(f) for f in glob.glob(f'{dst}/*')) / 1e6, 'MB')

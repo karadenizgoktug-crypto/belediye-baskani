@@ -676,11 +676,22 @@
   body.gl #pins{display:block;position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
   body.gl .gl-load{display:grid;position:absolute;inset:0;place-items:center;font-weight:800;color:#fff;background:linear-gradient(180deg,#9bb765,#7f9a4b);z-index:3;transition:opacity .6s}
   .gl-load.gone{opacity:0;pointer-events:none}
+  .bsahne{display:flex;align-items:flex-end;justify-content:center;gap:4px;margin:-6px -4px 14px;padding:14px 8px 8px;border-radius:18px;background:linear-gradient(180deg,#bfe0f5 0%,#dff0f4 38%,#a9c46c 39%,#8bab54 100%);overflow:hidden}
+  body:not(.light) .bsahne{background:linear-gradient(180deg,#22305e 0%,#3a4a78 38%,#4c6540 39%,#3d5433 100%)}
+  .bsahne figure{margin:0;flex:0 1 46%;text-align:center;min-width:0} .bsahne img{max-width:100%;max-height:190px;height:auto;display:block;margin:0 auto;filter:drop-shadow(5px 4px 4px rgba(30,45,20,.28))} .bsahne .sim-di:not(:only-child) img{max-height:150px} .bsahne>svg{width:26px;flex:none;align-self:center;filter:drop-shadow(0 1px 3px rgba(0,0,0,.4))}
+  .bsahne figcaption{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:800;color:#fff;background:rgba(24,34,50,.55);padding:2px 9px;border-radius:99px}
+  .bsahne .son-ra{animation:pinIn .5s cubic-bezier(.2,1.6,.4,1)}
+  #upClose{text-align:center;justify-content:center}
+  .row.total{font-size:16px!important}
+  input[type=range]{-webkit-appearance:none;appearance:none;height:26px;background:none;cursor:pointer}
+  input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,#34c98e,#ffcf4a 45%,#ff7a59);opacity:.9} input[type=range]::-moz-range-track{height:8px;border-radius:9px;background:linear-gradient(90deg,#34c98e,#ffcf4a 45%,#ff7a59)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-7px;border-radius:50%;background:#fff;border:5px solid #4a7bf7;box-shadow:0 2px 6px rgba(20,30,70,.35)} input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:#fff;border:5px solid #4a7bf7}
   .pin{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
   .pin b{position:absolute;left:-17px;bottom:6px;width:34px;height:34px;border-radius:50% 50% 50% 6px;rotate:-45deg;display:grid;place-items:center;font-size:17px;font-weight:400;background:#fff;box-shadow:0 3px 8px rgba(20,25,50,.38);line-height:1;animation:pinIn .35s cubic-bezier(.2,1.6,.4,1)}
   .pin b{transform:none;overflow:hidden}
   .pin.cmp b{background:linear-gradient(135deg,#ff7a6b,#e5383b)} .pin.working b{background:linear-gradient(135deg,#ffd76a,#f4a621)} .pin.crisis b{background:linear-gradient(135deg,#ff5d5d,#b3121d);width:42px;height:42px;left:-21px;font-size:21px;animation:pinBob 1s ease-in-out infinite}
   .pin.pow b,.pin.disc b{width:26px;height:26px;left:-13px;font-size:13px} .pin.pow b{background:#ffe08a} .pin.adv b{background:#fff6cf;animation:pinBob 1.6s ease-in-out infinite}
+  .pin b i{font-style:normal;rotate:45deg;display:grid;place-items:center;width:100%;height:100%} .pin b svg{width:72%;height:72%}
   @keyframes pinIn{0%{scale:.2;opacity:0}} @keyframes pinBob{50%{translate:0 -6px}}
   #pins .dlab{left:0;top:0;transition:opacity .3s;font-size:12px}
   .gt{position:absolute;pointer-events:none}
@@ -688,7 +699,9 @@
   .ikon{width:100%;height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none}
   body.gl .tool{grid-template-columns:58px 1fr} body.gl .tool .ti{width:58px;height:58px;background:none!important;border-radius:0;box-shadow:none} body.gl .tool.locked .ikon{filter:grayscale(.8)}
   body.gl .m-ic .art{width:112px!important;height:112px!important}
+  .quest .qh .pos{white-space:nowrap}
   body.gl .map-wrap{height:max(460px,calc(100vh - 290px))} .col.right>.quests{margin:0}
+  @media (min-width:821px){body.gl .map-head{flex-wrap:nowrap} body.gl .map-head h2{flex:none} body.gl .map-tools{flex:1;min-width:0;justify-content:flex-end} body.gl .map-tools .hint{flex:1;min-width:0;text-align:right} body.gl .map-tools .btn{flex:none;white-space:nowrap;display:flex;align-items:center;gap:6px}}
   @media (min-width:1181px){body.gl main{grid-template-columns:290px minmax(0,1fr) 330px}}
   @media (max-width:820px), (pointer:coarse) and (max-width:1180px){
     body.gl[data-mtab="map"]{overflow:hidden;padding:0}
@@ -705,6 +718,7 @@
     body.gl:not(.light) [data-m="map"] .map-tools .btn{background:rgba(24,31,54,.94);color:#fff}
     body.gl [data-m="map"] .map-tools .bl{display:none} body.gl [data-m="map"] .zoom{flex-direction:column;gap:8px} body.gl [data-m="map"] .zoom .btn{font-size:20px}
     body.gl [data-m="map"] .map-tools .btn.on{background:#5b8cff}
+    body.gl[data-mtab="map"] .toast{bottom:calc(238px + env(safe-area-inset-bottom));max-width:calc(100vw - 90px)} body.gl[data-mtab="map"] .toast:not(.show){opacity:0}
     body.gl [data-m="map"] .hint{display:none}
     body.gl.building [data-m="map"] .hint{display:block;order:9;align-self:center;flex:none;background:rgba(20,25,48,.86);color:#fff;padding:8px 14px;border-radius:99px;font-size:12.5px;max-width:100%} body.gl.building .hint b{color:#fff}
     body.gl.building [data-m="map"] #toolCancel{width:auto;padding:0 14px;font-size:14px;font-weight:800;background:#e5383b;color:#fff}
@@ -2407,6 +2421,11 @@ let tileEls = [];
 let GLM = null, glSig = '', pinEls = new Map(), glOK = false;
 const glCam = { T0:40, vx:0, vy:0 };
 const IKON = t => `<img class="ikon" src="sehir/ikon-${t}.webp" alt="" draggable="false">`;
+// bilgi penceresi: haritadaki binanın kendisi, yanında bir sonraki seviyesi
+function binaSahne(t, i, lv, nx) {
+  const im = (l, c) => `<figure class="${c}"><img src="sehir/bina-${GLM.nameOf(t, i, l)}.webp" alt="" draggable="false">${nx ? `<figcaption>${c === 'sim-di' ? 'Şimdi' : 'Seviye ' + l}</figcaption>` : ''}</figure>`;
+  return `<div class="bsahne">${im(lv, 'sim-di')}${nx ? '<svg viewBox="0 0 24 24"><path d="M5 12h13M12.500 6l6 6-6 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>' + im(nx, 'son-ra') : ''}</div>`;
+}
 const artOf = t => GLM ? IKON(t) : ART[t];
 function glInit() {
   if (!window.SehirMotor) return;
@@ -2423,9 +2442,9 @@ function glLayout() {
   if (!GLM) return;
   const h = document.querySelector('header'); if (h) document.documentElement.style.setProperty('--hdr', Math.round(h.getBoundingClientRect().height) + 'px');
   const w = $('mapWrap'); if (!w.clientWidth) return;
-  GLM.resize(w.clientWidth, w.clientHeight, Math.min(2, window.devicePixelRatio || 1) * glQ); fitMap();
+  GLM.resize(w.clientWidth, w.clientHeight, Math.min(2, window.devicePixelRatio || 1) * glQ); fitMap(); if (glOK) GLM.frame(0); // boyut değişince tuval silinir: aynı anda yeniden çiz
 }
-function glCenter() { const sz = size(); GLM.cam.x = 0; GLM.cam.y = sz * .25; const i = S.grid.indexOf('cityhall'), r = S.grid.indexOf('road'); if (zsOf() > 1.15 && r >= 0) { let sx = 0, sy = 0, n = 0; for (let k = 0; k < S.grid.length; k++) if (S.grid[k] && (k % MAXG) < sz && k / MAXG < sz) { sx += k % MAXG + .5; sy += Math.floor(k / MAXG) + .5; n++; } if (n) { GLM.cam.x = (sx - sy) / n * .5; GLM.cam.y = (sx + sy) / n * .25; } } glClamp(); }
+function glCenter() { if (typeof S.zs !== 'number' && !S.zoom && size() <= 8) { S.zs = isMobile() ? 1.42 : 1.3; fitMap(); } const sz = size(); GLM.cam.x = 0; GLM.cam.y = sz * .25; const i = S.grid.indexOf('cityhall'), r = S.grid.indexOf('road'); if (zsOf() > 1.15 && r >= 0) { let sx = 0, sy = 0, n = 0; for (let k = 0; k < S.grid.length; k++) if (S.grid[k] && (k % MAXG) < sz && k / MAXG < sz) { sx += k % MAXG + .5; sy += Math.floor(k / MAXG) + .5; n++; } if (n) { GLM.cam.x = (sx - sy) / n * .5; GLM.cam.y = (sx + sy) / n * .25; } } glClamp(); }
 function glClamp() { const sz = size(), c = GLM.cam, w = $('mapWrap'); const hw = w.clientWidth / c.T / 2, hh = w.clientHeight / c.T / 2; const mx = Math.max(0, sz * .5 + 1.2 - hw * .8), t = -1.2 + hh * .72, b = sz * .5 + 1.2 - hh * .72; c.x = clamp(c.x, -mx, mx); c.y = t < b ? clamp(c.y, t, b) : (t + b) / 2 + clamp(c.y - (t + b) / 2, -.6, .6); }
 function glSync(force) {
   if (!GLM) return;
@@ -2441,12 +2460,16 @@ function glSync(force) {
   for (const c of S.complaints) if (c.tile >= 0) pins.set(c.tile, [c.team ? TEAMS[c.team].i : '❗', c.team ? 'cmp working' : 'cmp']);
   for (const c of S.crises) if (c.tile >= 0) pins.set(c.tile, [c.i, 'crisis']);
   for (const [i, el] of pinEls) if (el._kind === 'pin' && !pins.has(i)) { el.remove(); pinEls.delete(i); }
-  for (const [i, [tx, cl]] of pins) { let el = pinEls.get(i); if (!el || el._kind !== 'pin') { if (el) el.remove(); el = document.createElement('div'); el._kind = 'pin'; el.innerHTML = '<b></b>'; $('pins').appendChild(el); pinEls.set(i, el); } if (el._t !== tx + cl) { el._t = tx + cl; el.className = 'pin ' + cl; el.firstChild.textContent = tx; } }
+  for (const [i, [tx, cl]] of pins) { let el = pinEls.get(i); if (!el || el._kind !== 'pin') { if (el) el.remove(); el = document.createElement('div'); el._kind = 'pin'; el.innerHTML = '<b><i></i></b>'; $('pins').appendChild(el); pinEls.set(i, el); } if (el._t !== tx + cl) { el._t = tx + cl; el.className = 'pin ' + cl; el.firstChild.firstChild.innerHTML = PINS[tx] || tx; } }
   document.querySelectorAll('#pins .dlab').forEach(e => e.remove());
   if (!tool) districtsOf(S).forEach(d => { const el = document.createElement('span'); el.className = 'dlab'; el.innerHTML = `${DKIND[d.k].i} ${d.name}`; el._w = [d.bx + d.w / 2, d.by + d.h / 2]; el.title = `${d.name} ${DKIND[d.k].n}: ${DKIND[d.k].b}`; $('pins').appendChild(el); });
   glPins();
 }
 const duskNow = () => { const m = SET.theme || 'auto'; if (m !== 'auto') return 0; const h = new Date().getHours() + new Date().getMinutes() / 60; return Math.max(0, 1 - Math.abs(h - 18) / 1.6, 1 - Math.abs(h - 7.4) / 1.2); };
+const PINS = {
+  '❗':'<svg viewBox="0 0 24 24"><path d="M10 3h4l-.7 11h-2.6zM12 16.500a2.200 2.200 0 1 1 0 4.400 2.200 2.200 0 0 1 0-4.400z" fill="#fff"/></svg>',
+  '⚡':'<svg viewBox="0 0 24 24"><path d="M13.600 2 5 13.400h6L9.600 22 19 9.600h-6.400z" fill="#d97706"/></svg>',
+  '🚫':'<svg viewBox="0 0 24 24"><path d="M4 21 9.500 3h1.200L9.200 21zM20 21 14.500 3h-1.200l1.500 18z" fill="#64748b"/><path d="M12 4v3M12 10v3M12 16v4" stroke="#64748b" stroke-width="1.800"/><path d="m3.500 3.500 17 17" stroke="#e5383b" stroke-width="3" stroke-linecap="round"/></svg>' };
 function glPins() {
   const w = $('mapWrap').clientWidth, h = $('mapWrap').clientHeight, T = GLM.cam.T, sc = clamp(T / 74, .62, 1.25);
   for (const [i, el] of pinEls) { const p = el._kind === 'pin' ? GLM.top(i) : GLM.scr(i % MAXG + .5, Math.floor(i / MAXG) + .5); const on = p[0] > -40 && p[0] < w + 40 && p[1] > -40 && p[1] < h + 60; el.style.visibility = on ? '' : 'hidden'; if (on) el.style.transform = `translate3d(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px,0) scale(${el._kind === 'pin' ? sc.toFixed(3) : 1})`; }
@@ -2759,7 +2782,7 @@ function tileModal(m, i) {
   else if (next > maxLv) btn = `<p style="font-size:13px;color:var(--muted);margin:10px 0">🔒 Seviye 3 için şehrin <b>Kasaba</b> olması gerekir.</p>`;
   else btn = `<button class="btn-primary" id="upBtn" ${S.money < cost ? 'disabled style="opacity:.5"' : ''}>⬆️ Seviye ${next}'e yükselt · ${fmtMoney(cost)}</button>`;
   m.innerHTML = `
-    <div class="m-ic"><span class="art" style="display:inline-block;width:64px;height:64px">${artOf(t)}</span></div>
+    ${GLM ? binaSahne(t, i, L.lv, can && next <= 3 ? next : 0) : `<div class="m-ic"><span class="art" style="display:inline-block;width:64px;height:64px">${artOf(t)}</span></div>`}
     <div class="kick">Seviye ${L.lv}${L.lv > 1 ? ' ' + '★'.repeat(L.lv - 1) : ''}${conn ? '' : ' · 🚫 Yola bağlı değil'}</div>
     <h3>${b.n}</h3>
     <div class="fin" style="margin:10px 0">${rows.join('')}</div>

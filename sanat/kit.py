@@ -21,6 +21,18 @@ MATS = {}
 SNOWG = None
 NIGHT = {'on': 0.0}
 
+def edge_mix(n, l, val, mean):
+    """Karo kenarında (|x|,|y| → .5) gürültüyü ortalamaya çeker: yan yana karolar dikişsiz birleşir."""
+    g = n.new('ShaderNodeNewGeometry'); s = n.new('ShaderNodeSeparateXYZ'); l.new(g.outputs['Position'], s.inputs[0]); out = []
+    def m(op, a, b=0.):
+        q = n.new('ShaderNodeMath'); q.operation = op
+        for k, x in enumerate((a, b)):
+            if isinstance(x, (int, float)): q.inputs[k].default_value = x
+            else: l.new(x, q.inputs[k])
+        return q.outputs[0]
+    e = m('MAXIMUM', m('ABSOLUTE', s.outputs[0]), m('ABSOLUTE', s.outputs[1])); r = n.new('ShaderNodeMapRange'); r.inputs[1].default_value = .30; r.inputs[2].default_value = .49; r.inputs[3].default_value = 1; r.inputs[4].default_value = 0; l.new(e, r.inputs[0])
+    return m('ADD', m('MULTIPLY', m('SUBTRACT', val, mean), r.outputs[0]), mean)
+
 def snow_group():
     """Yukarı bakan yüzeylere kar serpen ortak düğüm grubu."""
     global SNOWG
@@ -35,11 +47,11 @@ def snow_group():
     v = n.new('ShaderNodeValue'); v.name = 'KAR'; v.outputs[0].default_value = 0
     geo = n.new('ShaderNodeNewGeometry'); sep = n.new('ShaderNodeSeparateXYZ'); l.new(geo.outputs['True Normal'], sep.inputs[0])
     noi = n.new('ShaderNodeTexNoise'); noi.inputs['Scale'].default_value = 9; noi.inputs['Detail'].default_value = 5; l.new(geo.outputs['Position'], noi.inputs['Vector'])
-    ad = n.new('ShaderNodeMath'); ad.operation = 'MULTIPLY_ADD'; ad.inputs[1].default_value = .55; l.new(noi.outputs[0], ad.inputs[0]); l.new(sep.outputs[2], ad.inputs[2])
+    ad = n.new('ShaderNodeMath'); ad.operation = 'MULTIPLY_ADD'; ad.inputs[1].default_value = .55; l.new(edge_mix(n, l, noi.outputs[0], .5), ad.inputs[0]); l.new(sep.outputs[2], ad.inputs[2])
     mr = n.new('ShaderNodeMapRange'); mr.inputs[1].default_value = .82; mr.inputs[2].default_value = 1.02; l.new(ad.outputs[0], mr.inputs[0])
     m1 = n.new('ShaderNodeMath'); m1.operation = 'MULTIPLY'; l.new(mr.outputs[0], m1.inputs[0]); l.new(v.outputs[0], m1.inputs[1])
     m2 = n.new('ShaderNodeMath'); m2.operation = 'MULTIPLY'; l.new(m1.outputs[0], m2.inputs[0]); l.new(i.outputs['Tut'], m2.inputs[1])
-    mx = n.new('ShaderNodeMix'); mx.data_type = 'RGBA'; l.new(m2.outputs[0], mx.inputs[0]); l.new(i.outputs['Renk'], mx.inputs[6]); mx.inputs[7].default_value = srgb('#d3dce8')
+    mx = n.new('ShaderNodeMix'); mx.data_type = 'RGBA'; l.new(m2.outputs[0], mx.inputs[0]); l.new(i.outputs['Renk'], mx.inputs[6]); mx.inputs[7].default_value = srgb('#c0c5cf')
     l.new(mx.outputs[2], o.inputs['Renk']); l.new(m2.outputs[0], o.inputs['Kar'])
     SNOWG = g; return g
 
@@ -79,7 +91,8 @@ def mat(name, color='#ffffff', rough=.8, metal=0, var=.10, scale=14, kind=None, 
         l.new(vec or geo.outputs['Position'], q.inputs['Vector']); return q.outputs[0]
     uvn = n.new('ShaderNodeUVMap'); uvn.uv_map = 'UVMap'; sep = n.new('ShaderNodeSeparateXYZ'); l.new(uvn.outputs[0], sep.inputs[0]); U, V = sep.outputs[0], sep.outputs[1]
     nz = noise(scale); rng = n.new('ShaderNodeMapRange'); rng.inputs[1].default_value = .3; rng.inputs[2].default_value = .7; l.new(nz, rng.inputs[0])
-    col = mixc(mathn('MULTIPLY', rng.outputs[0], var), c0, c1); height = None
+    rv_ = edge_mix(n, l, rng.outputs[0], .5) if name in ('asphalt', 'asph_d', 'curb', 'dirt', 'line') else rng.outputs[0]
+    col = mixc(mathn('MULTIPLY', rv_, var), c0, c1); height = None
     if kind in ('tile', 'corr'):
         ru, rv = (34 * su, 26 * sv) if kind == 'tile' else (30 * su, 1)
         uu = mathn('MULTIPLY', U, ru); vv = mathn('MULTIPLY', V, rv)
@@ -120,7 +133,7 @@ def mat(name, color='#ffffff', rough=.8, metal=0, var=.10, scale=14, kind=None, 
     if kind not in ('leaf', 'grass') and emit is None:   # zemine yakın hafif kir
         sp = n.new('ShaderNodeSeparateXYZ'); l.new(geo.outputs['Position'], sp.inputs[0])
         dr = n.new('ShaderNodeMapRange'); dr.inputs[1].default_value = .09; dr.inputs[2].default_value = .0; dr.inputs[3].default_value = 0; dr.inputs[4].default_value = .28; l.new(sp.outputs[2], dr.inputs[0])
-        col = mixc(mathn('MULTIPLY', dr.outputs[0], rng.outputs[0]), col, (.12, .09, .06, 1))
+        col = mixc(mathn('MULTIPLY', dr.outputs[0], rv_), col, (.12, .09, .06, 1))
     sg = n.new('ShaderNodeGroup'); sg.node_tree = snow_group(); l.new(col, sg.inputs['Renk']); sg.inputs['Tut'].default_value = snow
     l.new(sg.outputs['Renk'], b.inputs['Base Color'])
     if kind == 'leaf':
@@ -161,7 +174,7 @@ def M(name):
         'red': dict(color='#cf3329', rough=.6), 'flag': dict(color='#d8101c', rough=.7, snow=0, var=.05), 'blue': dict(color='#2f6fb0', rough=.6), 'yellow': dict(color='#f1b62c', rough=.6), 'green': dict(color='#3f8f4d', rough=.6), 'orange': dict(color='#e87f2e', rough=.6), 'purple': dict(color='#8a56b0', rough=.6), 'white': dict(color='#fbfaf5', rough=.6), 'teal': dict(color='#2f9b98', rough=.6),
         'awn_r': dict(color='#d23b30', color2='#f7f1e4', kind='stripe'), 'awn_g': dict(color='#2f8a52', color2='#f7f1e4', kind='stripe'), 'awn_b': dict(color='#2f74b5', color2='#f7f1e4', kind='stripe'), 'awn_y': dict(color='#efaa27', color2='#f7f1e4', kind='stripe'),
         'grass': dict(color='#75923f', color2='#8f9a4c', kind='grass'), 'grass_r': dict(color='#64903c', color2='#739c44', kind='grass'), 'pitch': dict(color='#4f9a3a', color2='#5da845', kind='grass'), 'pitch2': dict(color='#63ac48', color2='#6fb552', kind='grass'),
-        'basak': dict(color='#ead79c', color2='#bfa062', kind='leaf'), 'cayir': dict(color='#b6c268', color2='#7f9a42', kind='leaf'), 'cayir_s': dict(color='#cdbd7c', color2='#9c9450', kind='leaf'), 'fl_yy': dict(color='#ffcb2b', var=.05), 'saman': dict(color='#e0bd62', color2='#b98f3f', var=1, scale=40), 'stone_r': dict(color='#b3aa9a', color2='#857c6d', var=1, scale=20),
+        'kemer': dict(color='#33454b', color2='#25343a', snow=0), 'basak': dict(color='#fbe29a', color2='#dcb568', kind='leaf'), 'cayir': dict(color='#b6c268', color2='#7f9a42', kind='leaf'), 'cayir_s': dict(color='#cdbd7c', color2='#9c9450', kind='leaf'), 'fl_yy': dict(color='#ffcb2b', var=.05), 'saman': dict(color='#e0bd62', color2='#b98f3f', var=1, scale=40), 'stone_r': dict(color='#b3aa9a', color2='#857c6d', var=1, scale=20),
         'soil': dict(color='#8a6340', color2='#6a4a2f', kind='soil'), 'dirt': dict(color='#b39a6e', color2='#94804f', var=1, scale=9), 'gravel': dict(color='#c4b89c', color2='#a29676', var=1, scale=40),
         'paver': dict(color='#c9beaa', color2='#b4a48e', kind='paver'), 'paver_r': dict(color='#b4705a', color2='#c58a72', kind='paver', su=1.3), 'paver_g': dict(color='#b9b8b2', color2='#a2a19b', kind='paver', su=1.0),
         'asphalt': dict(color='#6e7074', color2='#5b5d61', var=1, scale=26, rough=.9, snow=.24), 'asph_d': dict(color='#606267', color2='#505257', var=1, scale=6, rough=.9, snow=.30), 'line': dict(color='#ecebe4', color2='#c9c8c2', var=1, scale=40, snow=.3), 'curb': dict(color='#d5d1c5', color2='#b6b2a6', var=.8, scale=20),
@@ -339,14 +352,17 @@ class Kit:
         elif kind == 'pine':
             lf = leaf or 'leaf_pine'; s.trunk(x, y, h * .5, .017)
             for i in range(8):
-                f = i / 7; rr = h * .30 * (1 - f) ** .85 + .012; zz = h * (.2 + .76 * f); k = 7 if i < 5 else 4
-                for j in range(k): a = 2 * math.pi * (j / k) + i * .7; s.leafblob(lf, x + math.cos(a) * rr * .55, y + math.sin(a) * rr * .55, zz + R.uniform(-.008, .008) - rr * .12, rr * .55, int(120 * dens), .0115, .5, up=.6, core=i < 6)
+                f = i / 7; rr = h * .30 * (1 - f) ** .85 + .012; zz = h * (.2 + .74 * f); k = 7 if i < 5 else 4
+                for j in range(k): a = 2 * math.pi * (j / k) + i * .7; s.leafblob(lf, x + math.cos(a) * rr * .55, y + math.sin(a) * rr * .55, zz + R.uniform(-.008, .008) - rr * .12, max(rr * .55, h * .030), int(120 * dens), .0115, .5 if i < 5 else 1.3, up=.6, core=i < 6)
         else:
             lf = leaf or 'leaf_oak'; s.trunk(x, y, h * .55, h * .042, limed=limed)
-            cr = h * (.36 if kind == 'oak' else .30); cz = h * .66; k = 11 if kind == 'oak' else 7
+            # Kubbemsi, düzensiz taç: dalların ucunda öbek öbek yaprak; altı düzleşir, tepesi yuvarlak
+            cr = h * (.37 if kind == 'oak' else .31); cz = h * .64; k = 15 if kind == 'oak' else 10; tw = R.uniform(0, 6.28); ov = R.uniform(.86, 1.12)
+            s.leafblob(lf, x, y, cz + cr * .06, cr * .62, int(420 * dens), .013, .92)
             for j in range(k):
-                a = 2.399 * j; u = 1 - 2 * (j + .5) / k; q = math.sqrt(1 - u * u); rr = cr * R.uniform(.44, .6)
-                s.leafblob(lf, x + math.cos(a) * q * cr * .62, y + math.sin(a) * q * cr * .62, cz + u * cr * .52, rr, int(520 * dens), .0135, .86)
+                a = 2.399 * j + tw; u = .96 - 1.55 * (j + .5) / k; q = math.sqrt(max(0, 1 - u * u)); d = cr * R.uniform(.56, .76); rr = cr * R.uniform(.26, .44) * (1.12 - .25 * abs(u))
+                bx, by, bz = x + math.cos(a) * q * d * ov, y + math.sin(a) * q * d / ov, cz + u * cr * .66 * (1 if u > 0 else .6)
+                s.leafblob(lf, bx, by, bz, rr, int(400 * dens * (rr / cr / .35) ** 2), .0125, .86)
     def baretree(s, x, y, h=.42, limed=False, slim=False):
         """Kışın yapraksız ağaç"""
         def br(p, d, L, r, lv):
