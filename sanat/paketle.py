@@ -30,6 +30,7 @@ for j in sorted(glob.glob(f'{src}/*.json')):
     for lay in 'og':
         S = {s: load(f'{src}/{n}.{lay}.{s}.png') or load(f'{src}/{n}.{lay}.yaz.png') if s != 'kis' else load(f'{src}/{n}.{lay}.{s}.png') for s in SE}; L = load(f'{src}/{n}.{lay}.isik.png')
         if L is not None and L.width != W: L = L.resize((W, H), Image.BILINEAR)
+        if L is not None and n.startswith('factory'): L = L.convert('RGB').point(lambda v: int(v * .45))   # çatı pencereleri fener gibi parlamasın
         if lay == 'g' and L is not None:   # ışığın yayıldığı zemin: kırp
             la = np.asarray(L.convert('RGB')).max(2); m = la > 5; ys, xs = np.nonzero(m); lb = (int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1) if len(xs) > 40 else None
             lb = (max(lb[0], 20), max(lb[1], H - 220), min(lb[2], W - 20), lb[3]) if lb else None
@@ -83,7 +84,7 @@ for m in meta.values():
 json.dump(dict(pages=P.n, sp=P2.n, sh=hh, hr=HR, yz=1, m=meta), open(f'{dst}/atlas.json', 'w'), separators=(',', ':'), ensure_ascii=False)
 # hareketliler
 for n in ('arac', 'insan'):
-    if os.path.exists(f'{src}/{n}.png'): bleed(load(f'{src}/{n}.png')).save(f'{dst}/{n}.webp', quality=88, method=4, exact=True); load(f'{src}/{n}.isik.png').convert('RGB').save(f'{dst}/{n}-isik.webp', quality=80); g = load(f'{src}/{n}.golge.png').getchannel('A'); g = g.resize((g.width // 2, g.height // 2), Image.BOX); Image.merge('RGB', (g, g, g)).save(f'{dst}/{n}-golge.webp', quality=80); y_ = load(f'{src}/{n}.yuz.png'); y_ and bleed(y_).convert('RGB').save(f'{dst}/{n}-yuzey.webp', quality=88)
+    if os.path.exists(f'{src}/{n}.png'): bleed(load(f'{src}/{n}.png')).save(f'{dst}/{n}.webp', quality=88, method=4, exact=True); load(f'{src}/{n}.isik.png').convert('RGB').save(f'{dst}/{n}-isik.webp', quality=80); g = load(f'{src}/{n}.golge.png').getchannel('A'); g = g.resize((g.width // 2, g.height // 2), Image.BOX); Image.merge('RGB', (g, g, g)).save(f'{dst}/{n}-golge.webp', quality=80)
 if os.path.exists(f'{src}/cimen.png'):
     a = np.asarray(Image.open(f'{src}/cimen.png').convert('RGB')).astype(np.float32); a = a / a.mean((0, 1)) * 128; Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(f'{dst}/cimen.webp', quality=88)
 # yapı simgeleri (inşaat listesi)

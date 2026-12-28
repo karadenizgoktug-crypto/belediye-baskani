@@ -571,7 +571,7 @@
   }
 
   /* ================= v1.6 açık tema (gündüz) ================= */
-  body.light{--bg:#eef2fb; --panel:#ffffff; --card:#f3f6fd; --card-h:#e8eefc; --border:#d6deef; --text:#18213f; --muted:#5b6788; --ok:#059669; --warn:#c2410c; --bad:#dc2626; --pur:#7c3aed;
+  body.light{--bg:#eef2fb; --panel:#ffffff; --card:#f3f6fd; --card-h:#e8eefc; --border:#d6deef; --text:#18213f; --muted:#5b6788; --ok:#04724f; --warn:#b03a0a; --bad:#c81e1e; --pur:#7c3aed;
     background:radial-gradient(900px 520px at 10% -10%,#dbe5ff 0%,transparent 62%),radial-gradient(900px 600px at 110% 105%,#f1e4ff 0%,transparent 60%),var(--bg);color-scheme:light}
   body.light header{background:rgba(255,255,255,.86)}
   body.light #mnav,body.light .mnav{background:rgba(255,255,255,.95)!important}
@@ -758,6 +758,15 @@
     body.gl [data-m="map"] .quests.hap .qmore{flex:none!important;width:auto!important;align-self:flex-start;display:flex!important;align-items:center;gap:7px;height:40px;padding:0 8px 0 11px!important;border-radius:14px;background:rgba(255,255,255,.95)!important;color:#1c2340!important;font-size:13.5px!important;box-shadow:0 3px 10px rgba(20,25,50,.25)} .hap .qmore .sim{width:21px;height:21px} .hap .qmore i{font-style:normal;background:#4a7bf7;color:#fff;border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px}
     body.gl:not(.light) [data-m="map"] .quests.hap .qmore{background:rgba(24,31,54,.95)!important;color:#fff!important} body.gl [data-m="map"] .quests.hap.fold .quest{display:none} body.gl [data-m="map"] .quests.hap:not(.fold) .qmore{order:-1;padding:0 14px!important} body.gl [data-m="map"] .quests.hap:not(.fold){display:flex;flex-direction:column;gap:8px;max-height:60%;overflow-y:auto}
     body.gl:not(.light) .dk{background:rgba(26,34,60,.96);color:#e7ecf5} body.gl:not(.light) .dk .dp{color:#5fe0a6} body.gl:not(.light) .dk.active{background:#4a3f1c}
+  }
+  /* okunurluk: beyaz yazı koyu mavide, en az 4,5:1 */
+  .seg button.active,.tabs button.active,.mini.primary,.btn-primary{background:#3a68e0}
+  @media (max-width:350px){.stats:not(.open) .stat .ic{display:none!important}}
+  /* yan çevrilmiş telefon: başlık ve göstergeler tek satır, harita büyür */
+  @media (max-height:480px) and (orientation:landscape) and (max-width:1180px){
+    header{display:flex;align-items:center;gap:10px} .hdr-top{display:contents} .brand{flex:0 1 150px;order:1} .stats:not(.open){flex:1;order:2;margin:0} .stats.open{order:4;width:100%} header:has(.stats.open){flex-wrap:wrap} .controls{order:3} .elec-strip{order:5}
+    .mnav button{flex-direction:row;justify-content:center;gap:6px;min-height:40px;padding:4px 8px} body.gl[data-mtab="map"] section.panel[data-m="map"]{bottom:calc(50px + env(safe-area-inset-bottom))}
+    body.gl [data-m="map"] .quests{max-width:430px}
   }
 </style>
 </head>
@@ -2669,7 +2678,7 @@ function binaSahne(t, i, lv, nx) {
 const artOf = t => GLM ? IKON(t) : ART[t];
 function glInit() {
   if (!window.SehirMotor) return;
-  try { GLM = window.SehirMotor($('gl'), { base:'sehir/', capture:/kare/.test(location.hash) }); } catch (e) { console.warn('3B harita açılamadı', e); GLM = null; }
+  try { GLM = window.SehirMotor($('gl'), { base:'sehir/', capture:/kare/.test(location.hash), quality:glLvl()[0] }); GLM && GLM.setQuality(...glLvl()); } catch (e) { console.warn('3B harita açılamadı', e); GLM = null; }
   if (!GLM) return;
   window.bbHarita = GLM; document.body.classList.add('gl'); glLayout(); glSync(true);
   GLM.load(seasonOf(S.m)).then(() => { glOK = true; $('glLoad').classList.add('gone'); glCenter(); glSync(true); }).catch(e => {
@@ -2677,7 +2686,20 @@ function glInit() {
 }
 $('gl').addEventListener('webglcontextlost', e => { e.preventDefault(); glOK = false; });
 $('gl').addEventListener('webglcontextrestored', () => glInit());
-let glQ = 1, glMs = 0, glN = 0;
+/* Görüntü kalitesi: [motor kademesi, çizim oranı, tuval oranı]. Otomatikte en üstten başlar; telefon zorlanırsa bir basamak iner ve bunu hatırlar. */
+const GFX = [[2, 1, 1], [2, .8, 1], [1, 1, 1], [1, .75, 1], [0, 1, 1], [0, 1, .78], [0, 1, .6]], GFX_KEY = 'belediye_baskani_goruntu', GFX_AD = ['Sade', 'Orta', 'Yüksek'];
+let glStep_ = (() => { try { const a = JSON.parse(localStorage.getItem(GFX_KEY) || '{}'); return a.v === APP_VERSION ? clamp(a.k | 0, 0, GFX.length - 1) : 0; } catch (e) { return 0; } })();
+const glLvl = () => SET.gfx === undefined || SET.gfx === 'auto' ? GFX[glStep_] : [SET.gfx, 1, 1];
+function glGfx() { if (!GLM) return; glQ = glLvl()[2]; GLM.setQuality(...glLvl()); glMs = 0; glN = -20; glRaw = []; glLayout(); }
+let glQ = 1, glMs = 0, glN = -40, glRaw = [], glKotu = 0, glEk = 16.7, glSay = 0;
+/* Ortalama değil, karelerin çoğu ve en yavaşları sayılır; tek bir takılma görüntüyü düşürmez, iki ölçüm üst üste kötü olmalı. */
+function glOlc(raw) {
+  if (raw > 1500 || ++glN <= 0) return; glRaw.push(raw); glMs += raw; if (glRaw.length < 90 && !(glRaw.length > 7 && glMs > 3500)) return;
+  const a = glRaw.sort((x, y) => x - y), orta = a[a.length >> 1], ust = a[Math.floor(a.length * .9)]; glRaw = []; glMs = 0;
+  glKotu = orta > 22 || ust > 36 ? glKotu + 1 : 0; if ((glKotu < 2 && orta < 45) || !(SET.gfx === undefined || SET.gfx === 'auto') || glStep_ >= GFX.length - 1) return;
+  while (glStep_ < GFX.length - 1 && GFX[++glStep_][0] > GLM.maxQuality); if (orta > 45 && glStep_ < 4) glStep_++; glKotu = 0;
+  try { localStorage.setItem(GFX_KEY, JSON.stringify({ v:APP_VERSION, k:glStep_ })); } catch (e) {} glGfx();
+}
 function glLayout() {
   if (!GLM) return;
   const h = document.querySelector('header'); if (h) document.documentElement.style.setProperty('--hdr', Math.round(h.getBoundingClientRect().height) + 'px');
@@ -2718,11 +2740,13 @@ function glPins() {
 }
 // eski kodun beklediği "arsa öğesi": arsanın üstüne oturan görünmez kutu
 function ghostTile(i) { const T = GLM.cam.T, p = GLM.scr(i % MAXG + .5, Math.floor(i / MAXG) + .5); let el = $('pins').querySelector('.gt'); if (!el) { el = document.createElement('div'); el.className = 'gt'; $('pins').appendChild(el); el.dataset.i = i; } el.style.cssText = `left:${p[0] - T / 2}px;top:${p[1] - T / 4}px;width:${T}px;height:${T / 2}px`; return el; }
-let glLast = 0;
+let glLast = 0, glSon = 0;
 function glLoop(now) {
   requestAnimationFrame(glLoop); if (!GLM || !glOK) return; const w = $('mapWrap'); if (document.hidden || !w.clientWidth || window.bbKare) return;
-  const dt = Math.min(.05, (now - glLast) / 1000 || .016), raw = now - glLast; glLast = now; glStep(dt);
-  if (raw < 200) { glMs += raw; if (++glN >= 90) { const a = glMs / glN; glMs = glN = 0; if (a > 27 && glQ > .55) { glQ = Math.max(.5, glQ * .82); glLayout(); } } }
+  // 120 Hz ekranda 60 kare yeter; pencere açıkken harita arkada 30 kareyle akar: telefon ısınmaz, pil gitmez
+  const ara = now - glSon; glSon = now; if (ara > 4 && ara < 60) glEk += (Math.min(ara, 17) - glEk) * .05;
+  const arka = document.querySelector('#overlay').classList.contains('show'), atla = (glEk < 9.5 ? 2 : 1) * (arka ? 2 : 1); if (++glSay % atla) return;
+  const dt = Math.min(.05, (now - glLast) / 1000 || .016), raw = now - glLast; glLast = now; glStep(dt); if (!arka) glOlc(raw); else glRaw = [], glMs = 0, glN = -5;
 }
 function glStep(dt) {
   const c = GLM.cam; if (!glDrag && (Math.abs(glCam.vx) > .002 || Math.abs(glCam.vy) > .002)) { c.x += glCam.vx * dt; c.y += glCam.vy * dt; const k = Math.exp(-dt * 4.2); glCam.vx *= k; glCam.vy *= k; glClamp(); }
@@ -2767,6 +2791,8 @@ function renderDock() {
 }
 function dockAc(on) { document.body.classList.toggle('dockacik', !!on); $('insaBtn').querySelector('span').textContent = on ? 'Kapat' : 'İnşa et'; if (on) renderDock(); else if (pollView) $('pollBtn').click(); }
 $('insaBtn').addEventListener('click', () => { if (busy()) return; sfx('click'); dockAc(!document.body.classList.contains('dockacik')); });
+// klavyede basılı tutulan Enter/Boşluk aynı düğmeye tekrar tekrar basmasın
+document.addEventListener('keydown', e => { if (e.repeat && (e.key === 'Enter' || e.key === ' ') && e.target.closest('button')) e.preventDefault(); }, true);
 $('dock').addEventListener('click', e => { const b = e.target.closest('.dk'); if (!b || busy()) return; if (b.classList.contains('locked')) { toast(`🔒 ${B[b.dataset.tool].n}, ${TIERS[B[b.dataset.tool].tier].name} kademesinde açılır.`); return; } const t = b.dataset.tool; selectTool(tool === t ? null : t); });
 function buildMap(expand = false) {
   if (GLM) { glLayout(); glSync(true); return; }
@@ -4147,6 +4173,7 @@ function settingsModal(m) {
       <button class="choice" id="tVib"><div class="ct">${SET.vibrate ? '📳 Titreşim: Açık' : '📴 Titreşim: Kapalı'}</div></button>
       ${hasLN() ? `<button class="choice" id="tNotif"><div class="ct">${SET.notif ? '🔔 Hatırlatmalar: Açık' : '🔕 Hatırlatmalar: Kapalı'}</div><div class="cd">Şehrinde iş birikince ve günlük ödülün hazır olunca haber verir.</div></button>` : ''}
       <button class="choice" id="tTheme"><div class="ct">${{ auto:'🌗 Tema: Otomatik (gündüz açık, akşam koyu)', light:'☀️ Tema: Hep açık', dark:'🌙 Tema: Hep koyu' }[SET.theme || 'auto']}</div></button>
+      ${GLM ? `<button class="choice" id="tGfx"><div class="ct">🖼️ Görüntü: ${SET.gfx === undefined || SET.gfx === 'auto' ? `Otomatik (${GFX_AD[GLM.quality]})` : GFX_AD[SET.gfx]}</div><div class="cd">Telefon ısınır ya da takılırsa bir alt seçeneğe geç.</div></button>` : ''}
     </div>
     <div class="field"><label>💾 Kaydını dışa aktar: bu kodu kopyalayıp güvenli bir yere sakla (telefon değiştirirken işine yarar)</label>
       <textarea id="exCode" readonly rows="3" style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px;color:var(--muted);font-size:12px;resize:none;width:100%">${code}</textarea>
@@ -4165,6 +4192,7 @@ function settingsModal(m) {
   { const tn = m.querySelector('#tNotif'); if (tn) tn.addEventListener('click', async () => { if (SET.notif) { SET.notif = false; saveSet(); notifSchedule(); } else await notifEnable(); settingsModal(m); }); }
   m.querySelector('#tSound').addEventListener('click', () => { SET.sound = !SET.sound; saveSet(); if (SET.sound) sfx('ok'); settingsModal(m); });
   m.querySelector('#tVib').addEventListener('click', () => { SET.vibrate = !SET.vibrate; saveSet(); haptic(40); settingsModal(m); });
+  m.querySelector('#tGfx')?.addEventListener('click', () => { const o = ['auto', 2, 1, 0].filter(q => q === 'auto' || q <= GLM.maxQuality); SET.gfx = o[(o.indexOf(SET.gfx ?? 'auto') + 1) % o.length]; saveSet(); glGfx(); settingsModal(m); });
   m.querySelector('#tTheme').addEventListener('click', () => { const o = ['auto', 'light', 'dark']; SET.theme = o[(o.indexOf(SET.theme || 'auto') + 1) % 3]; saveSet(); applyTheme(); settingsModal(m); });
   m.querySelector('#cpBtn').addEventListener('click', async () => {
     const ta = m.querySelector('#exCode');
