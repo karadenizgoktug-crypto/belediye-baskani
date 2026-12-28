@@ -274,7 +274,7 @@
   .tw .vf{background:#1d9bf0;color:#fff;border-radius:50%;width:14px;height:14px;font-size:11px;display:inline-grid;place-items:center}
   .tw .hd{color:var(--muted);font-size:12.5px}
   .tw .tx{font-size:13px;line-height:1.45;margin-top:3px;word-wrap:break-word}
-  .tw .ht{color:#6ea8ff}
+  .tw .ht{color:#6ea8ff} body.light .tw .ht{color:#2457c5} body.light .trend{color:#2f55b0} body.light #sElec{color:#7c3aed}
   .tw .tm{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
 
   /* ---------- Info rows ---------- */
@@ -699,10 +699,10 @@
   input[type=range]{-webkit-appearance:none;appearance:none;height:26px;background:none;cursor:pointer}
   input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,#34c98e,#ffcf4a 45%,#ff7a59);opacity:.9} input[type=range]::-moz-range-track{height:8px;border-radius:9px;background:linear-gradient(90deg,#34c98e,#ffcf4a 45%,#ff7a59)}
   input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-7px;border-radius:50%;background:#fff;border:5px solid #4a7bf7;box-shadow:0 2px 6px rgba(20,30,70,.35)} input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:#fff;border:5px solid #4a7bf7}
-  .pin{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
+  .pin{position:absolute;left:0;top:0;width:0;height:0}
   .pin b{position:absolute;left:-17px;bottom:6px;width:34px;height:34px;border-radius:50% 50% 50% 6px;rotate:-45deg;display:grid;place-items:center;font-size:17px;font-weight:400;background:#fff;box-shadow:0 3px 8px rgba(20,25,50,.38);line-height:1;animation:pinIn .35s cubic-bezier(.2,1.6,.4,1)}
   .pin b{transform:none;overflow:hidden}
-  .pin.cmp b{background:linear-gradient(135deg,#ff7a6b,#e5383b)} .pin.working b{background:linear-gradient(135deg,#ffd76a,#f4a621)} .pin.crisis b{background:linear-gradient(135deg,#ff5d5d,#b3121d);width:42px;height:42px;left:-21px;font-size:21px;animation:pinBob 1s ease-in-out infinite}
+  .pin.sik b{background:linear-gradient(135deg,#ff7a6b,#e5383b)} .pin.working b{background:linear-gradient(135deg,#ffd76a,#f4a621)} .pin.crisis b{background:linear-gradient(135deg,#ff5d5d,#b3121d);width:42px;height:42px;left:-21px;font-size:21px;animation:pinBob 1s ease-in-out infinite}
   .pin.pow b,.pin.disc b{width:26px;height:26px;left:-13px;font-size:13px} .pin.pow b{background:#ffe08a} .pin.adv b{background:#fff6cf;animation:pinBob 1.6s ease-in-out infinite}
   .pin b i{font-style:normal;rotate:45deg;display:grid;place-items:center;width:100%;height:100%} .pin b svg{width:72%;height:72%}
   @keyframes pinIn{0%{scale:.2;opacity:0}} @keyframes pinBob{50%{translate:0 -6px}}
@@ -2719,7 +2719,7 @@ function glSync(force) {
   if (tool && tool !== 'demolish') { const sc = new Uint8Array(MAXG * MAXG); for (const i of act) if (!S.grid[i]) { const c = tool === 'road' ? '' : placeScore(i, tool, r)[0]; sc[i] = c === 'pg' ? 2 : c === 'pb' ? 3 : c === 'pn' ? 4 : 1; } o.score = sc; } else o.score = null;
   GLM.set(o);
   if (S.grid && !tool && advHot) { const i = S.grid.indexOf('cityhall'); if (i >= 0) pins.set(i, ['💡', 'adv']); }
-  for (const c of S.complaints) if (c.tile >= 0) pins.set(c.tile, [c.team ? TEAMS[c.team].i : '❗', c.team ? 'cmp working' : 'cmp']);
+  for (const c of S.complaints) if (c.tile >= 0) pins.set(c.tile, [c.team ? TEAMS[c.team].i : '❗', c.team ? 'sik working' : 'sik']);
   for (const c of S.crises) if (c.tile >= 0) pins.set(c.tile, [c.i, 'crisis']);
   for (const [i, el] of pinEls) if (el._kind === 'pin' && !pins.has(i)) { el.remove(); pinEls.delete(i); }
   for (const [i, [tx, cl]] of pins) { let el = pinEls.get(i); if (!el || el._kind !== 'pin') { if (el) el.remove(); el = document.createElement('div'); el._kind = 'pin'; el.innerHTML = '<b><i></i></b>'; $('pins').appendChild(el); pinEls.set(i, el); } if (el._t !== tx + cl) { el._t = tx + cl; el.className = 'pin ' + cl; el.firstChild.firstChild.innerHTML = PINS[tx] || tx; } }
