@@ -6,7 +6,7 @@ const gl = canvas.getContext('webgl2', { alpha:false, antialias:false, premultip
 if (!gl) return null;
 /* kalite: 2 Yüksek (HDR, zamansal kenar yumuşatma, hareket bulanıklığı, yansıma, yüzey verisi) · 1 Orta (HDR, parlama, sinema tonu, yansıma) · 0 Sade (tek geçiş) */
 const fbf = gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'); const maxQ = fbf ? 2 : 0; let ql = Math.min(maxQ, opt.quality ?? 2);
-const G = 20, ZH = .61237, PX = 256;
+const G = 32, ZH = .61237, PX = 256;
 const hash = (x, y, s = 0) => { let h = (Math.imul(x + 4096, 374761393) + Math.imul(y + 4096, 668265263) + Math.imul(s, 2147483629)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v, lerp = (a, b, t) => a + (b - a) * t, smooth = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
 const riverC = x => -3.45 + .55 * Math.sin(x * .42 + .6) + .22 * Math.sin(x * 1.05 + 1.4), riverW = x => .78 + .14 * Math.sin(x * .7 + 2);

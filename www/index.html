@@ -934,10 +934,12 @@
    SABİTLER
    ===================================================================== */
 const SAVE_KEY = 'belediye_baskani_v2_save';
-const SAVE_VERSION = 5;
-const MAXG = 20;                // ızgaranın en büyük boyutu (17 + 3 arazi genişletmesi)
+const SAVE_VERSION = 6;
+const MAXG = 32;                // ızgaranın satır genişliği (harita.js içindeki G ile aynı olmalı); harita en çok 17 + 9 arazi = 26
 const OLD_MAXG = 9;             // v1.3 ve öncesi kayıtların ızgara genişliği
-const LAND_COST = [2500, 6000, 12000]; // arazi satın alma (+1 satır/sütun)
+const V5_MAXG = 20;             // v1.4 ile v1.9 arası kayıtların ızgara genişliği
+const LAND_COST = [2500, 6000, 12000, 100000, 175000, 275000, 400000, 550000, 750000]; // arazi satın alma (+1 satır/sütun)
+const landMax = s => s.tier >= 3 ? LAND_COST.length : 3; // ilk 3 arazi her kademede, kalanı Büyükşehir'de
 const MONTH_SEC = 12;           // 1x hızda 1 ay = 12 sn (1 yıl ≈ 2,4 dk, bir dönem ≈ 12 dk)
 const OLD_MONTH_SEC = 5;        // v1.3 ve öncesi
 const START_YEAR = 2026;
@@ -997,6 +999,10 @@ const LVL_K = [1, 1.6, 2.3], LVL_U = [1, 1.3, 1.6];
 const UPGRADABLE = ['house','apartment','residence','market','factory','mall','techpark','finance','power','wind'];
 const PROP_TAX = { house:22, apartment:50, residence:105 }; // emlak vergisi (₺/ay, vergi oranı %10'da)
 function lvlOf(s, i) { const lv = (s.lvl && s.lvl[i]) || 1; return { lv, k: LVL_K[lv - 1], u: LVL_U[lv - 1] }; }
+// kentsel dönüşüm: konut yıkılmadan bir üst yapıya döner, seviyesi korunur; eski yapının yarı değeri düşülür, altyapı bedeli (%50) eklenir
+const DONUSUM = { house:'apartment', apartment:'residence' };
+const yapiDegeri = (t, lv) => costOf(t) * [1, 1.8, 3.3][lv - 1];
+const donusumCost = (t, lv) => Math.round((yapiDegeri(DONUSUM[t], lv) - yapiDegeri(t, lv) * .5) * 1.5);
 const upgCost = (t, lv) => Math.round(costOf(t) * (lv === 1 ? 0.8 : 1.5));
 
 // Çizilmiş bina grafikleri (emoji yerine): 64x64 SVG
@@ -2890,13 +2896,13 @@ function zoomAt(z, cxp, cyp) {
 function setZoom(d) { zoomAt(zsOf() * (d > 0 ? 1.3 : 1 / 1.3)); save(); }
 function landModal(m) {
   const n = S.land || 0, sz = size(), cost = LAND_COST[n];
-  if (n >= LAND_COST.length || sz >= MAXG) {
+  if (n >= landMax(S)) {
     m.innerHTML = `<div class="m-ic">🗺️</div><div class="kick">Arazi</div><h3>Satın alınacak arazi kalmadı</h3>
-      <p>Haritan <b>${sz}×${sz}</b>. Daha fazla alan için şehrini bir üst kademeye taşı.</p><button class="btn-primary" id="ok">Tamam</button>`;
+      <p>Haritan <b>${sz}×${sz}</b>. ${S.tier >= 3 ? 'Şehrin ulaşabileceği en büyük alana ulaştın, tebrikler! Konutları apartmana, apartmanları rezidansa dönüştürerek büyümeye devam edebilirsin.' : `Şehrin kademe atladıkça büyür; <b>Büyükşehir</b> olunca ${LAND_COST.length - 3} arazi daha satışa çıkar.`}</p><button class="btn-primary" id="ok">Tamam</button>`;
     m.querySelector('#ok').addEventListener('click', () => closeModal()); return;
   }
   m.innerHTML = `
-    <div class="m-ic">🗺️</div><div class="kick">Arazi Satın Al · ${n + 1}/${LAND_COST.length}</div>
+    <div class="m-ic">🗺️</div><div class="kick">Arazi Satın Al · ${n + 1}/${landMax(S)}</div>
     <h3>Haritayı ${sz}×${sz} → ${sz + 1}×${sz + 1} büyüt</h3>
     <p>Hazine arazisi belediyeye devredilir; haritanın sağına ve altına <b>${2 * sz + 1} yeni arsa</b> eklenir. Bu genişleme kademe atlayınca da korunur.</p>
     <div class="land-row"><span>Fiyat</span><b style="color:var(--text)">${fmtMoney(cost)}</b></div>
@@ -3050,7 +3056,9 @@ function tileModal(m, i) {
   else if (!can) btn = `<p style="font-size:13px;color:var(--muted);margin:10px 0">Bu yapı yükseltilemez.</p>`;
   else if (L.lv >= 3) btn = `<p style="font-size:13px;color:var(--good);margin:10px 0">★★ En üst seviyede!</p>`;
   else if (next > maxLv) btn = `<p style="font-size:13px;color:var(--muted);margin:10px 0">🔒 Seviye 3 için şehrin <b>Kasaba</b> olması gerekir.</p>`;
-  else btn = `<button class="btn-primary" id="upBtn" ${S.money < cost ? 'disabled style="opacity:.5"' : ''}>⬆️ Seviye ${next}'e yükselt · ${fmtMoney(cost)}</button>`;
+  else btn = `<button class="btn-primary" id="upBtn" ${S.money < cost ? 'disabled style="opacity:.5"' : ''}>⬆️ Seviye ${next === 2 ? "2'ye" : "3'e"} yükselt · ${fmtMoney(cost)}</button>`;
+  const nt = DONUSUM[t], nb = nt && B[nt].tier <= S.tier ? B[nt] : null, dc = nb ? donusumCost(t, L.lv) : 0;
+  if (nb) btn += `<button class="choice" id="dnBtn" style="margin-top:8px;width:100%" ${S.money < dc ? 'disabled' : ''}><div class="ct">🏗️ ${nt === 'apartment' ? 'Apartmana' : 'Rezidansa'} dönüştür · ${fmtMoney(dc)}</div><div class="cd">Aynı arsada ${Math.round(b.cap * L.k)} yerine <b>${Math.round(nb.cap * L.k)} kişi</b> yaşar. Seviyesi korunur; elektrik (${Math.round(-b.en * L.u)} → ${Math.round(-nb.en * L.u)} MW), park ve hastane ihtiyacı da artar.</div></button>`;
   m.innerHTML = `
     ${GLM ? binaSahne(t, i, L.lv, can && next <= 3 ? next : 0) : `<div class="m-ic"><span class="art" style="display:inline-block;width:64px;height:64px">${artOf(t)}</span></div>`}
     <div class="kick">Seviye ${L.lv}${L.lv > 1 ? ' ' + '★'.repeat(L.lv - 1) : ''}${conn ? '' : ' · 🚫 Yola bağlı değil'}</div>
@@ -3067,6 +3075,14 @@ function tileModal(m, i) {
     { const el = tileEl(i); if (el) { const rc = el.getBoundingClientRect(); floater(rc.left + rc.width / 2, rc.top, '⬆️ Seviye ' + next, 'var(--good)'); } }
     toast(`⬆️ ${b.n} Seviye ${next} oldu!`);
     closeModal(); renderMap(i); renderSide(); save();
+  });
+  const db = m.querySelector('#dnBtn');
+  if (db) db.addEventListener('click', () => {
+    if (S.money < dc || S.grid[i] !== t) return;
+    S.money -= dc; S.grid[i] = nt; S.built[nt] = (S.built[nt] || 0) + 1; sfx('build'); haptic(20); if (GLM) GLM.build(i);
+    scafAt = { i, until: Date.now() + 1500 }; setTimeout(() => renderMap(), 1550);
+    logEv('🏗️', `Kentsel dönüşüm: ${b.n} → ${nb.n}`); toast(`🏗️ ${b.n} yerine ${nb.n} yükseldi!`); checkProgress();
+    closeModal(); renderMap(); renderSide(); save();
   });
   m.querySelector('#upClose').addEventListener('click', () => closeModal());
 }
@@ -3402,7 +3418,7 @@ function renderPulse() {
 function renderSide() {
   try { tutNudge(); } catch (e) {}
   const r = compute(S);
-  $('sMoney').textContent = fmtMoney(S.money); $('sMoney').className = 'v' + (S.money < 0 ? ' neg' : '');
+  $('sMoney').textContent = isMobile() && Math.abs(S.money) >= 1e6 ? `${S.money < 0 ? '-' : ''}₺${(Math.floor(Math.abs(S.money) / 1e4) / 100).toLocaleString('tr-TR')} Mn` : fmtMoney(S.money); $('sMoney').title = fmtMoney(S.money); $('sMoney').className = 'v' + (S.money < 0 ? ' neg' : '');
   setHTML($('sNet'), `<i class="wd">${sgn(r.net)}${fmtMoney(r.net)} / ay</i><i class="nr">${sgn(r.net)}${kisa(r.net)}/ay</i>`); $('sNet').className = 'sub ' + (r.net >= 0 ? 'pos' : 'neg');
   $('sPop').textContent = fmt(S.pop); setHTML($('sCap'), `<i class="wd">Kapasite ${fmt(r.cap)} · İş ${fmt(r.jobs)}</i><i class="nr">/ ${fmt(r.cap)}</i>`);
   setHTML($('sEnergy'), `${fmt(r.cons)}<i class="wd"> / ${fmt(r.prod)}</i>`); $('sEnMax').textContent = `/ ${fmt(r.prod)}`; $('sEnergy').className = 'v' + (r.eff < 1 ? ' neg' : '');
@@ -3952,15 +3968,15 @@ function placeSpecial(t) {
   S.grid[list[0]] = t; return true;
 }
 function advisorTips() {
-  const r = compute(S), T = [], add = (pri, i, t, cls = '') => T.push({ pri, i, t, cls });
+  const r = compute(S), T = [], add = (pri, i, t, cls = '', tile = -1) => T.push({ pri, i, t, cls, tile });
   const sz = size(), cityRes = activeIdx().filter(i => S.grid[i] && B[S.grid[i]].res);
   if (r.eff < 1) add(10, '⚡', `Başkanım, elektrik yetmiyor! Binaların bir kısmı karanlıkta. Bir <b>santral</b> ya da <b>rüzgâr türbini</b> şart.`, 'hot');
   if (S.money < 0) add(10, '🏦', 'Kasa eksideyken yapı kurulamıyor. Boştaki bir <b>ekibi azaltmak</b> her ay maaş kazandırır; bir yapıyı kaldırınca da bedelinin yarısı geri gelir.', 'hot');
   if (r.net < 0) add(9, '💸', `Kasadan ayda <b>${fmtMoney(-r.net)}</b> eksiliyor. Yeni bir <b>fabrika</b> ya da <b>pazar</b> gelir getirir; konutlar da vergi kazandırır.`, 'hot');
-  const disc = activeIdx().filter(i => S.grid[i] && S.grid[i] !== 'road' && !connected(S, i)).length;
-  if (disc) add(8, '🚫', `<b>${disc}</b> bina yola bağlı değil, boşa duruyor. Yanlarına bir parça yol döşeyelim mi?`, 'hot');
-  const noisy = cityRes.filter(i => nearAny(S, i, isPoll, 1, sz)).length;
-  if (noisy) add(7, '🏭', `Fabrikanın dibine ${noisy} ev yapmışsınız Başkanım, şikayetler kapıda! Araya bir <b>park</b> iyi gelir.`, 'hot');
+  const disc = activeIdx().filter(i => S.grid[i] && S.grid[i] !== 'road' && !connected(S, i));
+  if (disc.length) add(8, '🚫', `<b>${disc.length}</b> bina yola bağlı değil, boşa duruyor. Yanlarına bir parça yol döşeyelim mi?`, 'hot', disc[0]);
+  const noisy = cityRes.filter(i => nearAny(S, i, isPoll, 1, sz));
+  if (noisy.length) add(7, '🏭', `Fabrikanın dibine ${noisy.length} ev yapmışsınız Başkanım, şikayetler kapıda! Araya bir <b>park</b> iyi gelir.`, 'hot', noisy[0]);
   const pend = S.complaints.filter(c => !c.team).length;
   if (pend >= 2) add(7, '📢', `Bekleyen <b>${pend}</b> şikayet var. Halk “belediye nerede?” diye soruyor.`, 'hot');
   if (r.unemp > 0.12) add(6, '👷', `İşsizlik %${Math.round(r.unemp * 100)}. Gençler iş arıyor; <b>pazar</b> ya da <b>fabrika</b> açalım.`);
@@ -3969,19 +3985,30 @@ function advisorTips() {
   if (y <= 12 && S.happiness < 55) add(8, '🗳️', `Seçime <b>${y} ay</b> kaldı ve mutluluk %${Math.round(S.happiness)}. Böyle giderse makamı kaybederiz Başkanım!`, 'hot');
   BLOC_KEYS.forEach(k => { if ((S.blocs[k] ?? 55) < 35) add(5, BLOCS[k].i, `${BLOCS[k].n} bize küsmüş (%${Math.round(S.blocs[k])}). ${BLOCS[k].d.replace('bakar', 'bakıyorlar')}.`); });
   const upg = activeIdx().find(i => S.grid[i] && B[S.grid[i]].res && lvlOf(S, i).lv < (S.tier >= 1 ? 3 : 2));
-  if (upg !== undefined && S.money > 2500) add(3, '⬆️', 'Kasada para var. Konutlardan birini <b>yükseltirsek</b> nüfus ve vergi artar.');
-  if (S.money > LAND_COST[S.land || 0] * 2 && (S.land || 0) < LAND_COST.length && sz < MAXG) add(3, '🗺️', 'Şehir dar geliyor, kasada da para var. <b>Arazi satın alıp</b> genişleyelim mi?');
+  if (upg !== undefined && S.money > 2500) add(3, '⬆️', 'Kasada para var. Konutlardan birini <b>yükseltirsek</b> nüfus ve vergi artar.', '', upg);
+  const bos = activeIdx().filter(i => !S.grid[i]).length, dn = S.tier >= 1 && bos < sz * sz * .08 ? cityRes.find(i => DONUSUM[S.grid[i]] && B[DONUSUM[S.grid[i]]].tier <= S.tier && S.money > donusumCost(S.grid[i], lvlOf(S, i).lv) * 1.5) : undefined;
+  if (dn !== undefined) add(4, '🏗️', `Boş arsa azaldı. Bu ${B[S.grid[dn]].n.toLocaleLowerCase('tr')} yerine ${B[DONUSUM[S.grid[dn]]].n.toLocaleLowerCase('tr')} yapalım mı? Binaya dokunup <b>dönüştür</b> demeniz yeter.`, '', dn);
+  if (S.money > LAND_COST[S.land || 0] * ((S.land || 0) < 3 ? 2 : 1.1) && (S.land || 0) < landMax(S)) add(3, '🗺️', 'Şehir dar geliyor, kasada da para var. <b>Arazi satın alıp</b> genişleyelim mi?');
   const d = dailyTask(); if (d && !d.done) add(2, '📅', `Günün görevi: <b>${dailyDef().t}</b>. Ödülü ${fmtMoney(dailyReward())}!`);
   if (S.happiness >= 70 && r.net > 0) add(1, '🌟', pick(['Her şey yolunda Başkanım. Halk sizi seviyor, bu fırsatı büyümek için kullanalım!', 'Bugün belediye önünde çiçekler vardı. Sanırım iyi gidiyoruz 🌷', 'Kahvehanede sizin adınız övgüyle anılıyor. Hasan Amca bile memnun!']), 'good');
   if (!T.length) add(0, '☕', pick(['Sakin bir gün Başkanım. Bir çay içip haritaya bakmaya ne dersiniz?', 'Bugün kimse şikayet etmedi. Bu da bir rekor sayılır!', 'Muhtarlar selam gönderdi, şehir huzurlu.']), 'good');
   return T.sort((a, b) => b.pri - a.pri).slice(0, 4);
 }
+// kamerayı bir arsaya yumuşakça kaydırır ve yerini işaretler
+function glGoster(i) {
+  if (!GLM) return; if (isMobile()) setMTab('map'); if (zsOf() < 1.6) { S.zs = 1.6; fitMap(); }
+  const c = GLM.cam, x = i % MAXG + .5, y = Math.floor(i / MAXG) + .5, x0 = c.x, y0 = c.y, x1 = (x - y) / 2, y1 = (x + y) / 4, t0 = performance.now(); glCam.vx = glCam.vy = 0;
+  const adim = n => { const q = Math.min(1, (n - t0) / 450), e = 1 - Math.pow(1 - q, 3); c.x = x0 + (x1 - x0) * e; c.y = y0 + (y1 - y0) * e; glClamp(); if (q < 1 && !glDrag) return requestAnimationFrame(adim);
+    const p = GLM.top(i), b = $('gl').getBoundingClientRect(); floater(b.left + p[0], b.top + p[1], '👇 Burada', '#fff'); };
+  requestAnimationFrame(adim);
+}
 function advisorModal(m) {
   const tips = advisorTips(), hello = pick(['Buyurun Başkanım, notlarım hazır:', 'Hoş geldiniz Başkanım! Şehirde durum şöyle:', 'Başkanım, gündemi özetliyorum:']);
   m.innerHTML = `<div class="m-ic">🏛️</div><div class="kick">Belediye Binası · Danışman Selin 👩‍💼</div><h3>${hello}</h3>
-    ${tips.map(t => `<div class="adv-tip ${t.cls}"><span class="ai">${t.i}</span><span>${t.t}</span></div>`).join('')}
+    ${tips.map(t => `<div class="adv-tip ${t.cls}"><span class="ai">${t.i}</span><span>${t.t}${GLM && t.tile >= 0 ? ` <button class="mini" data-goster="${t.tile}" style="display:block;margin-top:7px">📍 Göster</button>` : ''}</span></div>`).join('')}
     <button class="btn-primary" id="advOk" style="margin-top:6px">Teşekkürler Selin</button>`;
   m.querySelector('#advOk').addEventListener('click', () => closeModal());
+  m.querySelectorAll('[data-goster]').forEach(b => b.addEventListener('click', () => { closeModal(); glGoster(+b.dataset.goster); }));
 }
 // --- mahalle kimliği ---
 const DCAT = { res:['house', 'apartment', 'residence'], ind:['factory', 'power'], com:['market', 'mall', 'finance', 'techpark'], edu:['school', 'hospital', 'park', 'stadium'] };
@@ -4269,6 +4296,13 @@ function migrateSave(d) {
     ['complaints', 'crises'].forEach(k => (d[k] || []).forEach(c => { if (typeof c.tile === 'number') c.tile = re(c.tile); }));
     // eski haritadaki yolu yeni kenara kadar uzat (Köy artık 8×8)
     if (!d.tier) for (let x = 0; x < 8; x++) if (!g[2 * MAXG + x]) g[2 * MAXG + x] = 'road';
+  }
+  if (Array.isArray(d.grid) && d.grid.length === V5_MAXG * V5_MAXG) {
+    // v2.0: ızgara genişliği 20 → 32; binalar yerinde kalır, dizinler yeni genişliğe taşınır
+    const re = i => (i < 0 ? i : Math.floor(i / V5_MAXG) * MAXG + (i % V5_MAXG)), g = Array(MAXG * MAXG).fill(null), lv = {};
+    d.grid.forEach((t, i) => { if (t) g[re(i)] = t; }); d.grid = g;
+    Object.keys(d.lvl || {}).forEach(k => { lv[re(+k)] = d.lvl[k]; }); d.lvl = lv;
+    ['complaints', 'crises'].forEach(k => (d[k] || []).forEach(c => { if (typeof c.tile === 'number') c.tile = re(c.tile); }));
   }
   if (v < 4 && typeof d.t === 'number') d.t = d.t / OLD_MONTH_SEC * MONTH_SEC; // ay süresi 5 → 12 sn
   if (d.land === undefined) d.land = 0;
