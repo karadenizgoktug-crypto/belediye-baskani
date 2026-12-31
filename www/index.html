@@ -2,6 +2,21 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
+<script>
+/* Dil seçimi: kayıtlı tercih > eski Türkçe kayıt > cihazın dili */
+(function () {
+  var BU = 'tr', VAR = { tr:'index.html', en:'en.html', de:'de.html', fr:'fr.html', ru:'ru.html' };
+  try {
+    var d = localStorage.getItem('belediye_baskani_dil');
+    if (!VAR[d]) {
+      d = localStorage.getItem('belediye_baskani_v2_save') ? 'tr' : String((navigator.languages && navigator.languages[0]) || navigator.language || '').slice(0, 2).toLowerCase();
+      if (d === 'az') d = 'tr'; if (!VAR[d]) d = 'en';
+      localStorage.setItem('belediye_baskani_dil', d);
+    }
+    if (d !== BU) location.replace(VAR[d] + location.search + location.hash);
+  } catch (e) { }
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#090c14">
 <meta name="mobile-web-app-capable" content="yes">
@@ -334,6 +349,7 @@
   .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(140px);background:var(--card);border:1px solid var(--accent);padding:11px 18px;border-radius:12px;
     box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .35s cubic-bezier(.2,.9,.3,1.3);z-index:120;font-size:14px;max-width:92vw;text-align:center}
   .toast.show{transform:translateX(-50%) translateY(0)}
+  .toast:not(.show){opacity:0}
   .toast.err{border-color:var(--bad)}
   .tile.empty.pg{box-shadow:inset 0 0 0 3px #059669;background:rgba(52,211,153,.6)}
   .tile.empty.pg::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#064e3b;font-weight:900;font-size:calc(var(--ts,40px) * .4);opacity:.7}
@@ -651,7 +667,7 @@
   @media (min-aspect-ratio:1/1){#splash .sp-title{background-image:url(acilis/baslik-yatay.webp)}}
   #splash.t2 .sp-logo{opacity:0}
   #splash.t2 .sp-title{opacity:1}
-  #splash .sp-go{position:absolute;left:50%;bottom:calc(16vh + env(safe-area-inset-bottom));transform:translateX(-50%);padding:14px 34px;border-radius:99px;border:0;font:900 18px/1 inherit;font-family:inherit;
+  #splash .sp-go{position:absolute;left:50%;bottom:calc(16vh + env(safe-area-inset-bottom));transform:translateX(-50%);padding:14px 34px;border-radius:99px;border:0;font:900 18px/1 inherit;white-space:nowrap;font-family:inherit;
     background:#fbbf24;color:#1f1b4d;box-shadow:0 8px 28px rgba(251,191,36,.45);animation:spPulse 1.6s ease-in-out infinite;cursor:pointer}
   @keyframes spPulse{50%{transform:translateX(-50%) scale(1.06)}}
   #splash .sp-mute{position:absolute;right:calc(14px + env(safe-area-inset-right));top:calc(14px + env(safe-area-inset-top));width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.35);color:#fff;font-size:20px;cursor:pointer}
@@ -760,8 +776,9 @@
     body.gl:not(.light) .dk{background:rgba(26,34,60,.96);color:#e7ecf5} body.gl:not(.light) .dk .dp{color:#5fe0a6} body.gl:not(.light) .dk.active{background:#4a3f1c}
   }
   /* okunurluk: beyaz yazı koyu mavide, en az 4,5:1 */
+  body.light .mini.primary{background:#3a68e0;border-color:#3a68e0;color:#fff}
   .seg button.active,.tabs button.active,.mini.primary,.btn-primary{background:#3a68e0}
-  @media (max-width:385px){.stats:not(.open){grid-template-columns:1.22fr 1fr 1fr .78fr!important;gap:4px} .stats:not(.open) .stat{padding:6px 4px;gap:3px} .stats:not(.open) .stat .ic .sim{width:18px;height:18px} .stats:not(.open) .stat .v{font-size:12.5px;letter-spacing:-.3px} .stats:not(.open) .stat .sub{font-size:9.8px;letter-spacing:-.3px}}
+  @media (max-width:385px){.stats:not(.open){grid-template-columns:1.16fr 1fr 1fr .88fr!important;gap:4px} .stats:not(.open) .stat{padding:6px 4px;gap:3px} .stats:not(.open) .stat .ic .sim{width:18px;height:18px} .stats:not(.open) .stat .v{font-size:12.5px;letter-spacing:-.3px} .stats:not(.open) .stat .sub{font-size:9.8px;letter-spacing:-.3px}}
   @media (max-width:350px){.stats:not(.open) .stat .ic{display:none!important}}
   /* yan çevrilmiş telefon: başlık ve göstergeler tek satır, harita büyür */
   @media (max-height:480px) and (orientation:landscape) and (max-width:1180px){
@@ -769,6 +786,8 @@
     .mnav button{flex-direction:row;justify-content:center;gap:6px;min-height:40px;padding:4px 8px} body.gl[data-mtab="map"] section.panel[data-m="map"]{bottom:calc(50px + env(safe-area-inset-bottom))}
     body.gl [data-m="map"] .quests{max-width:430px}
   }
+.choice.dil { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; }
+.choice.dil select { font:inherit; font-weight:700; font-size:16px; color:var(--text); background:var(--card); border:1px solid var(--border); border-radius:10px; padding:8px 10px; min-height:44px; }
 </style>
 </head>
 <body data-mtab="map">
@@ -1416,16 +1435,25 @@ const SLOGANS = ['Değişim Şimdi!','Şeffaf Belediye, Mutlu Şehir','Önce İn
 const rand = (a, b) => a + Math.random() * (b - a);
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const fmt = n => Math.round(n).toLocaleString('tr-TR');
-const kisa = n => { const a = Math.abs(n), f = (v, e) => (n < 0 ? '-' : '') + '₺' + v.toLocaleString('tr-TR', { maximumFractionDigits: v < 100 ? 1 : 0 }) + e; return a < 1e4 ? fmtMoney(n) : a < 1e6 ? f(a / 1e3, 'B') : f(a / 1e6, 'Mn'); };
-const fmtMoney = n => (n < 0 ? '-' : '') + '₺' + Math.abs(Math.round(n)).toLocaleString('tr-TR');
+/* Dil: bu dosya Türkçe kaynaktır; diğer diller dil/yap.js ile üretilir ve şu üç sabit değişir. */
+const DIL = 'tr', YEREL = 'tr-TR', DILLER = { tr:['Türkçe', 'index.html'], en:['English', 'en.html'], de:['Deutsch', 'de.html'], fr:['Français', 'fr.html'], ru:['Русский', 'ru.html'] };
+const TIRNAK = { de:'„“', fr:'«»', ru:'«»' }[DIL] || '“”';
+const ADSIZ = 'Başkan';
+const yuzde = v => `%${v}`;
+const VIRGUL = DIL === 'en' ? '.' : ',';
+const ondalik = s => s.replace('.', VIRGUL);
+const kucuk = s => DIL === 'de' ? s : s.toLocaleLowerCase(DIL);
+const cogul = (n, ...f) => { const v = typeof n === 'number' ? n : +String(n).replace(/\D/g, ''), i = (f.length > 2 ? ['one', 'few', 'many'] : ['one']).indexOf(new Intl.PluralRules(DIL).select(v)); return f[i < 0 ? f.length - 1 : i]; };
+const fmt = n => Math.round(n).toLocaleString(YEREL);
+const kisa = n => { const a = Math.abs(n), f = (v, e) => (n < 0 ? '-' : '') + '₺' + v.toLocaleString(YEREL, { maximumFractionDigits: v < 100 ? 1 : 0 }) + e; return a < 1e4 ? fmtMoney(n) : a < 1e6 ? f(a / 1e3, 'B') : f(a / 1e6, 'Mn'); };
+const fmtMoney = n => (n < 0 ? '-' : '') + '₺' + Math.abs(Math.round(n)).toLocaleString(YEREL);
 const sgn = n => n >= 0 ? '+' : '';
 const dateStr = m => `${MONTHS[m % 12]} ${START_YEAR + Math.floor(m / 12)}`;
 const DIM = [31,28,31,30,31,30,31,31,30,31,30,31];
 const dayOf = s => Math.min(DIM[s.m % 12], 1 + Math.floor(((s.t % MONTH_SEC) / MONTH_SEC) * DIM[s.m % 12]));
 const fullDate = s => `${dayOf(s)} ${dateStr(s.m)}`;
 const daysToElection = s => Math.max(0, Math.ceil(((TERM - (s.m % TERM)) * MONTH_SEC - (s.t % MONTH_SEC)) / MONTH_SEC * 30.4));
-const ascii = s => s.toLowerCase().replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ş/g,'s').replace(/ü/g,'u').replace(/[^a-z0-9]/g,'');
+const ascii = s => s.toLowerCase().replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ş/g,'s').replace(/ü/g,'u').replace(/[^\p{L}0-9]/gu,'');
 
 function genRivals() {
   const parties = [...PARTIES].sort(() => Math.random() - .5).slice(0, 2);
@@ -1442,7 +1470,7 @@ function freshState() {
   for (let x = 0; x < 8; x++) p(x, 2, 'road');
   p(1,1,'house'); p(2,1,'house'); p(3,1,'park'); p(1,3,'factory'); p(4,3,'power'); p(6,1,'cityhall');
   return {
-    name:'Başkan', city:'Yeşilvadi',
+    name:ADSIZ, city:'Yeşilvadi',
     money:7000, pop:50, happiness:60, mood:0, t:3 * MONTH_SEC, m:3, term:1, tier:0,
     grid, teams:{ zabita:1, temizlik:1, fen:1, sosyal:1, acil:1 }, managers:{}, projects:{},
     perm:{ happy:0, transport:0, tax:1, poll:1, ttl:1, income:1, buildDisc:0, vote:0, crisisDisc:0, cap:1, facBonus:0, cmpReward:1, clean:1, salary:1, parkUp:1, upk:1, megaInc:0 },
@@ -1721,7 +1749,7 @@ function simulateMonth() {
   const h0 = S.happiness;
   S.happiness = clamp(S.happiness + (r.target - S.happiness) * 0.15, 0, 100);
   if (Math.abs(r.net) >= 1) floatStat('sMoney', `${r.net >= 0 ? '+' : '−'}${fmtMoney(Math.abs(r.net))}`, r.net >= 0 ? 'var(--good)' : 'var(--bad)');
-  { const dh = S.happiness - h0; if (Math.abs(dh) >= 0.5) setTimeout(() => floatStat('sHappy', `${dh > 0 ? '😊 +' : '😟 −'}${Math.abs(dh).toFixed(1).replace('.', ',')}`, dh > 0 ? 'var(--good)' : 'var(--bad)'), 350); }
+  { const dh = S.happiness - h0; if (Math.abs(dh) >= 0.5) setTimeout(() => floatStat('sHappy', `${dh > 0 ? '😊 +' : '😟 −'}${Math.abs(dh).toFixed(1).replace('.', VIRGUL)}`, dh > 0 ? 'var(--good)' : 'var(--bad)'), 350); }
   S.mood *= 0.9; if (Math.abs(S.mood) < 0.1) S.mood = 0;
   { const bt = blocTargets(S, r); S.blocs = S.blocs || {}; BLOC_KEYS.forEach(k => { const v = S.blocs[k] ?? 55; S.blocs[k] = clamp(v + (clamp(bt[k], 5, 95) - v) * 0.12, 0, 100); }); }
 
@@ -1810,7 +1838,7 @@ function spawnComplaint() {
   const c = { id:S.cid++, type, emoji, text, place:pick(PLACES), who:`${pick(FIRST)} ${pick(LAST)[0]}.`, tile: tiles.length ? pick(tiles) : -1,
               age:0, ttl:Math.round(rand(35, 50) * S.perm.ttl * (1 + 0.8 * earlyBoost(S))), team:null, prog:0, dur:Math.round(rand(7, 12)), reward, happy:Math.round(rand(2, 4) * scale) };
   S.complaints.push(c);
-  if (Math.random() < 0.6) citizenTweet(`@${ascii(S.city)}bld ${c.text.charAt(0).toLowerCase() + c.text.slice(1)}! ${c.place} olarak çözüm bekliyoruz ${pick(['😤','😡','🙄','‼️'])} ${CMP_TAGS[type]}`, 'neg');
+  if (Math.random() < 0.6) citizenTweet(`@${ascii(S.city)}bld ${kucuk(c.text.charAt(0)) + c.text.slice(1)}! ${c.place} olarak çözüm bekliyoruz ${pick(['😤','😡','🙄','‼️'])} ${CMP_TAGS[type]}`, 'neg');
 }
 function teamSpeed(k) {
   if (k === 'zabita' && S.managers.zabita) return 0.6;
@@ -1848,7 +1876,7 @@ function expireComplaint(c) {
   S.complaints = S.complaints.filter(x => x !== c);
   const pen = Math.round(2 + 2 * (1 - earlyBoost(S)));
   moodChange(-pen); S.stats.expired++; sfx('bad');
-  citizenTweet(`Haftalardır "${c.text.toLowerCase()}" diye şikayet ediyoruz, kimse gelmedi! Bu nasıl belediyecilik? ${CMP_TAGS[c.type]} #İstifa`, 'neg');
+  citizenTweet(`Haftalardır "${kucuk(c.text)}" diye şikayet ediyoruz, kimse gelmedi! Bu nasıl belediyecilik? ${CMP_TAGS[c.type]} #İstifa`, 'neg');
 }
 
 /* ---------- Krizler ---------- */
@@ -1867,7 +1895,7 @@ function spawnCrisis() {
   S.crises.push(cr);
   toast(`🚨 KRİZ: ${cr.t}!`, true); sfx('alarm'); haptic([90, 60, 90]);
   document.body.classList.remove('alarm'); void document.body.offsetWidth; document.body.classList.add('alarm');
-  pressTweet(`🚨 SON DAKİKA | ${S.city}'de ${cr.t.toLowerCase()}! ${cr.d} ${cr.tag}`);
+  pressTweet(`🚨 SON DAKİKA | ${S.city}'de ${kucuk(cr.t)}! ${cr.d} ${cr.tag}`);
   citizenTweet(`${cr.i} ${pick(['Şu an durum çok kötü','Yardım bekliyoruz','Belediye nerede?!','Herkes dikkatli olsun'])}! ${cr.tag}`, 'neg');
 }
 function crisisTeam(id) {
@@ -1943,7 +1971,7 @@ function showDecision(ev) {
       if (c.later) S.delayed.push({ at: S.m + Math.round(rand(12, 36)), id: c.later });
       if (ev.kind === 'bribe') {
         if (c.fx.corr) { S.stats.bribes++; setTimeout(() => citizenTweet(pick([`Belediyede bazı imar izinleri konuşuluyor... 👀 #Şeffaflık`, `${pick(PLACES)}'ndeki o inşaat nasıl ruhsat aldı acaba? 🤔 #İmarRantı`, `Duyduklarım doğruysa ortalık karışır 🙊`]), 'neg'), 4000); }
-        else { S.stats.refused++; if ((c.fx.mood || 0) > 0) pressTweet(`🏛️ Kulis: Başkan ${S.name}'in ${ev.t.toLowerCase()} teklifini reddettiği konuşuluyor. #DürüstBelediyecilik`); }
+        else { S.stats.refused++; if ((c.fx.mood || 0) > 0) pressTweet(`🏛️ Kulis: Başkan ${S.name}'in ${kucuk(ev.t)} teklifini reddettiği konuşuluyor. #DürüstBelediyecilik`); }
       }
       closeModal(); renderAll(); save();
     }));
@@ -2182,7 +2210,7 @@ function promiseModal(m) {
   ok.addEventListener('click', () => {
     if (sel.length !== 3) { shake(ok); return; }
     S.promises = sel.map(i => pool[i]);
-    pressTweet(`📜 Başkan ${S.name} ${S.term}. dönem vaatlerini açıkladı: ${S.promises.map(p => p.text.toLowerCase()).join(', ')}. #Vaatler`);
+    pressTweet(`📜 Başkan ${S.name} ${S.term}. dönem vaatlerini açıkladı: ${S.promises.map(p => kucuk(p.text)).join(', ')}. #Vaatler`);
     closeModal(); renderAll(); save();
   });
 }
@@ -2244,7 +2272,7 @@ function renderChart() {
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   const data = S.history;
   if (data.length < 2) { svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="#8a96b0" font-size="12">Veri birikiyor… birkaç ay sonra grafik oluşacak.</text>`; svg._geo = null; return; }
-  const meta = { pop:{ c:'#5b8cff', f:v => fmt(v) }, happy:{ c:'#34d399', f:v => '%' + v }, money:{ c:'#fbbf24', f:fmtMoney }, air:{ c:'#93c5fd', f:v => '%' + v } }[chartKey];
+  const meta = { pop:{ c:'#5b8cff', f:v => fmt(v) }, happy:{ c:'#34d399', f:yuzde }, money:{ c:'#fbbf24', f:fmtMoney }, air:{ c:'#93c5fd', f:yuzde } }[chartKey];
   const vals = data.map(d => d[chartKey]);
   let lo = Math.min(...vals), hi = Math.max(...vals);
   if (chartKey === 'happy' || chartKey === 'air') { lo = 0; hi = 100; }
@@ -2284,7 +2312,7 @@ function chartLeave() {
 
 /* ---------- Vergi arayüzü ---------- */
 function syncTaxUI() {
-  document.querySelectorAll('[data-tax]').forEach(inp => { const k = inp.dataset.tax; inp.value = S.taxes[k]; $('tx-' + k).textContent = '%' + S.taxes[k]; });
+  document.querySelectorAll('[data-tax]').forEach(inp => { const k = inp.dataset.tax; inp.value = S.taxes[k]; $('tx-' + k).textContent = yuzde(S.taxes[k]); });
 }
 
 function scandalModal(m) {
@@ -2363,7 +2391,7 @@ function electionModal(m) {
       ${BLOC_KEYS.map(k => `<div><span>${BLOCS[k].i} ${BLOCS[k].n}</span><b class="${(S.blocs[k] ?? 55) >= 50 ? 'pos' : 'neg'}">%${Math.round(S.blocs[k] ?? 55)}</b></div>`).join('')}
     </div>
     ${pres.length ? `<div style="margin-bottom:12px">${pres.map(x => `<div class="promise ${x.st.done ? 'done' : 'fail'}"><div class="pt"><span>${x.p.i} ${x.p.text}</span><span class="${x.st.done ? 'pos' : 'neg'}">${x.st.done ? '✅ Tutuldu +' + PROMISE_DONE : '❌ Tutulmadı ' + PROMISE_FAIL}</span></div></div>`).join('')}</div>` : ''}
-    <div class="vote-calc">Mutluluk <b>%${Math.round(S.happiness)}</b> ${pb >= 0 ? '+' : '−'} Vaatler <b>${Math.abs(pb)}</b>${db ? ` ${db >= 0 ? '+' : '−'} Münazara <b>${Math.abs(db)}</b>` : ''}${bv ? ` ${bv >= 0 ? '+' : '−'} Seçmen grupları <b>${String(Math.abs(bv)).replace('.', ',')}</b>` : ''}${S.perm.vote ? ` + Bonus <b>${S.perm.vote}</b>` : ''} = Oy oranın <b>%${String(vote).replace('.', ',')}</b></div>`;
+    <div class="vote-calc">Mutluluk <b>%${Math.round(S.happiness)}</b> ${pb >= 0 ? '+' : '−'} Vaatler <b>${Math.abs(pb)}</b>${db ? ` ${db >= 0 ? '+' : '−'} Münazara <b>${Math.abs(db)}</b>` : ''}${bv ? ` ${bv >= 0 ? '+' : '−'} Seçmen grupları <b>${ondalik(String(Math.abs(bv)))}</b>` : ''}${S.perm.vote ? ` + Bonus <b>${S.perm.vote}</b>` : ''} = Oy oranın <b>%${ondalik(String(vote))}</b></div>`;
   const win = vote >= 50;
   const rest = 100 - vote;
   const w0 = S.rivals[0].weight;
@@ -2371,7 +2399,7 @@ function electionModal(m) {
   const final = [vote, r0, r1];
   const year = START_YEAR + S.m / 12;
   const bonus = Math.round((1500 + S.term * 600) * TIER_MULT[S.tier] * (1 + 0.25 * (S.chal || []).length));
-  const cands = [{ name:S.name, party:'Kent İttifakı (Görevdeki Başkan)', color:'#5b8cff', emoji:'🔵', slogan:'"Hizmete Devam!"', me:true }, ...S.rivals.map(r => ({ ...r, slogan:`"${r.slogan}"` }))];
+  const cands = [{ name:S.name, party:'Kent İttifakı (Görevdeki Başkan)', color:'#5b8cff', emoji:'🔵', slogan:'"Hizmete Devam!"', me:true }, ...S.rivals.map(r => ({ ...r, slogan:TIRNAK[0] + r.slogan + TIRNAK[1] }))];
   m.innerHTML = `
     <div class="m-ic">🗳️</div>
     <div class="kick">${year} Yerel Seçimleri · ${S.term}. Dönem Sonu</div>
@@ -2396,7 +2424,7 @@ function electionModal(m) {
     let vals = final.map((f, i) => Math.max(1, f + noise[i] * (1 - e) * Math.sin(now / 300 + i)));
     const sum = vals.reduce((a, b) => a + b, 0); vals = vals.map(v => v / sum * 100);
     if (p >= 1) vals = final;
-    vals.forEach((v, i) => { const pe = m.querySelector('#pct' + i), vb = m.querySelector('#vb' + i); if (pe) { pe.textContent = '%' + v.toFixed(1).replace('.', ','); vb.style.width = v + '%'; } });
+    vals.forEach((v, i) => { const pe = m.querySelector('#pct' + i), vb = m.querySelector('#vb' + i); if (pe) { pe.textContent = yuzde(ondalik(v.toFixed(1))); vb.style.width = v + '%'; } });
     const cl = m.querySelector('#countLine'); if (cl) cl.textContent = `Sandıkların %${Math.round(e * 100)}'${Math.round(e * 100) === 100 ? 'ü' : 'ı'} açıldı`;
     if (p < 1) requestAnimationFrame(stepAnim); else finish();
   };
@@ -2406,21 +2434,21 @@ function electionModal(m) {
     m.querySelector('#cand' + (win ? 0 : wi)).classList.add('winner');
     const res = m.querySelector('#res');
     res.className = 'result ' + (win ? 'win' : 'lose'); sfx(win ? 'fanfare' : 'bad'); haptic(win ? 60 : 200);
-    res.textContent = win ? `🎉 Tebrikler! %${String(vote).replace('.', ',')} oyla yeniden seçildin!` : `😞 %${String(vote).replace('.', ',')} oyda kaldın. Halk değişim istedi.`;
+    res.textContent = win ? `🎉 Tebrikler! %${ondalik(String(vote))} oyla yeniden seçildin!` : `😞 %${ondalik(String(vote))} oyda kaldın. Halk değişim istedi.`;
     const b = m.querySelector('#elecBtn'); b.style.display = 'block';
     { const sh = document.createElement('button'); sh.className = 'choice'; sh.style.cssText = 'margin-top:8px;width:100%'; sh.innerHTML = '<div class="ct">📤 Seçim karneni paylaş</div>'; sh.addEventListener('click', () => shareKarne(vote)); b.after(sh); }
     b.textContent = win ? `${S.term + 1}. Döneme Başla (+${fmtMoney(bonus)} zafer bütçesi)` : 'Görevi Devret';
     b.addEventListener('click', () => {
       S.pendingElection = false;
       S.stats.elections.push({ year, vote, win }); S.debate = 0;
-      logEv('🗳️', `${year} seçimi: %${String(vote).replace('.', ',')} oy — ${win ? 'kazanıldı' : 'kaybedildi'}`);
+      logEv('🗳️', `${year} seçimi: %${ondalik(String(vote))} oy — ${win ? 'kazanıldı' : 'kaybedildi'}`);
       if (win) {
         S.term++; S.money += bonus; moodChange(5); metaSet({ wins:(metaGet().wins || 0) + 1 }); confetti(110);
         if ((S.chal || []).length) unlockAch('zorlu');
         if (S.stats.bribes === 0) unlockAch('durust');
         if (vote >= 75) unlockAch('yenilmez');
         if (S.tier >= 3) unlockTitle('efsane');
-        pressTweet(`🗳️ SEÇİM SONUÇLARI | Başkan ${S.name} %${String(vote).replace('.', ',')} oyla yeniden seçildi! #Seçim${year}`, 'elec');
+        pressTweet(`🗳️ SEÇİM SONUÇLARI | Başkan ${S.name} %${ondalik(String(vote))} oyla yeniden seçildi! #Seçim${year}`, 'elec');
         citizenTweet(`Hizmete devam! 🎉 Tebrikler Başkanım #Seçim${year}`, 'pos');
         S.rivals = genRivals(); S.promises = null; updatePoll();
         queueModal(perkModal);
@@ -2432,7 +2460,7 @@ function electionModal(m) {
       } else {
         pressTweet(`🗳️ SEÇİM SONUÇLARI | ${S.rivals[0].name} kazandı, ${S.name} dönemi sona erdi. #Seçim${year}`, 'elec');
         modalQ.length = 0;
-        gameOver('Seçimi Kaybettin', '📉', `Seçim gecesi sandıktan %${String(vote).replace('.', ',')} oyla çıktın. Halk değişim istedi; makam odasının anahtarlarını rakibine devretme zamanı.`, true);
+        gameOver('Seçimi Kaybettin', '📉', `Seçim gecesi sandıktan %${ondalik(String(vote))} oyla çıktın. Halk değişim istedi; makam odasının anahtarlarını rakibine devretme zamanı.`, true);
       }
     });
   }
@@ -2538,7 +2566,7 @@ function fbAskModal(m) {
 function gameOver(title, icon, text, direct) {
   S.over = true; museArchive(title); save();
   const render = m => {
-    const years = (S.m / 12).toFixed(1).replace('.', ',');
+    const years = ondalik((S.m / 12).toFixed(1));
     m.innerHTML = `
       <div class="m-ic">${icon}</div>
       <div class="kick red">Oyun Bitti · ${dateStr(S.m)}</div>
@@ -2585,10 +2613,10 @@ function pushTweet(tw) {
 }
 function citizenTweet(text, sent) { pushTweet({ ...mkUser(), text, sent }); }
 function pressTweet(text, kind = 'press') {
-  pushTweet({ name:`${S.city} Haber`, handle:'@' + ascii(S.city) + 'haber', av:'📰', color:'#1d4ed8', verified:true, text, sent:kind, press:true });
+  pushTweet({ name:`${S.city} Haber`, handle:`@${ascii(S.city)}haber`, av:'📰', color:'#1d4ed8', verified:true, text, sent:kind, press:true });
 }
 function officialTweet(text) {
-  pushTweet({ name:'Başkanlık Basın Ofisi', handle:'@' + ascii(S.city) + 'bld', av:'🎙️', color:'#0e7490', verified:true, text, sent:'pos', press:true });
+  pushTweet({ name:'Başkanlık Basın Ofisi', handle:`@${ascii(S.city)}bld`, av:'🎙️', color:'#0e7490', verified:true, text, sent:'pos', press:true });
 }
 
 const TW = {
@@ -2623,7 +2651,7 @@ function autoTweet() {
   if (r.air > 92 && S.pop > 100) add(0.6, () => citizenTweet(pick(['Bu şehirde hava tertemiz, derin bir nefes 🌿 #TemizHava', 'Balkonda kahve, kuş sesleri ve temiz hava ☕🐦']), 'pos'));
   if (S.promises && S.promises.length) add(0.7, () => { const p = pick(S.promises), st = promiseStatus(p); citizenTweet(st.done ? `Başkan "${p.text}" sözünü tuttu, helal olsun 👏 #SözVerdiTuttu` : `"${p.text}" demişti başkan, bakalım tutacak mı? 🤨 #Vaatler`, st.done ? 'pos' : 'neu'); });
   if (r.unemp > 0.2) add(1.4, () => citizenTweet(pick(TW.unemp), 'neg'));
-  if (S.complaints.length) add(1.8, () => { const c = pick(S.complaints); citizenTweet(`${c.emoji} ${c.place}: ${c.text.toLowerCase()}. ${c.team ? 'Ekip gelmiş, bakalım çözülecek mi 🤞' : 'Hala kimse ilgilenmedi!'} ${CMP_TAGS[c.type]}`, c.team ? 'neu' : 'neg'); });
+  if (S.complaints.length) add(1.8, () => { const c = pick(S.complaints); citizenTweet(`${c.emoji} ${c.place}: ${kucuk(c.text)}. ${c.team ? 'Ekip gelmiş, bakalım çözülecek mi 🤞' : 'Hala kimse ilgilenmedi!'} ${CMP_TAGS[c.type]}`, c.team ? 'neu' : 'neg'); });
   if (S.crises.length) add(3, () => { const c = pick(S.crises); citizenTweet(`${c.i} ${c.t} yüzünden şehir felç! ${c.team ? 'Ekipler sahada, umarım çabuk biter 🙏' : 'Belediye nerede?! 🚨'} ${c.tag}`, c.team ? 'neu' : 'neg'); });
   const left = TERM - (S.m % TERM);
   if (left <= 12) add(2, () => {
@@ -2963,8 +2991,8 @@ function renderMap0(popIndex = -1) {
     if (pollView) {
       const pv = r.P[i];
       el.style.setProperty('--pl', Math.min(0.8, pv / 4).toFixed(2));
-      if (pv >= 0.2) el.insertAdjacentHTML('beforeend', `<b class="pv">${pv.toFixed(1).replace('.', ',')}</b>`);
-      el.title = (el.title || '') + ` · Kirlilik: ${pv.toFixed(1).replace('.', ',')}`;
+      if (pv >= 0.2) el.insertAdjacentHTML('beforeend', `<b class="pv">${ondalik(pv.toFixed(1))}</b>`);
+      el.title = (el.title || '') + ` · Kirlilik: ${ondalik(pv.toFixed(1))}`;
     }
   });
 }
@@ -3023,7 +3051,7 @@ function onTile(i, e) {
     S.built[tool] = (S.built[tool] || 0) + 1; checkProgress();
     floater(e.clientX, e.clientY, '-' + fmtMoney(cost), 'var(--bad)');
     if (tool !== 'road' && !connected(S, i)) toast('⚠️ Bu yapı yola bağlı değil! Yanına yol inşa et.', true);
-    if (tool !== 'road' && B[tool].tier > 0 && Math.random() < 0.7) citizenTweet(`Yeni ${B[tool].n.toLowerCase()} ${pick(['açıldı','hizmete girdi'])}! ${pick(['Çok güzel olmuş 😍','Hayırlı olsun 🎉','Sonunda!'])} #${ascii(S.city)}`, 'pos');
+    if (tool !== 'road' && B[tool].tier > 0 && Math.random() < 0.7) citizenTweet(`Yeni ${kucuk(B[tool].n)} ${pick(['açıldı','hizmete girdi'])}! ${pick(['Çok güzel olmuş 😍','Hayırlı olsun 🎉','Sonunda!'])} #${ascii(S.city)}`, 'pos');
     renderMap(i); renderSide(); return;
   }
   const c = S.complaints.find(x => x.tile === i);
@@ -3110,7 +3138,7 @@ function renderBuild() {
 }
 // Bir ekip ya da müdür eklenince aylık sonucun ne olacağı: karar anında görünür
 function netAfter(change) {
-  const now = compute(S).net, next = compute({ ...S, ...change }).net, v = x => `${sgn(Math.round(x))}${fmtMoney(x)}`;
+  const now = compute(S).net, next = compute({ ...S, ...change }).net, v = x => `<span style="white-space:nowrap">${sgn(Math.round(x))}${fmtMoney(x)}</span>`;
   return `<span class="${next < 0 ? 'neg' : 'mut'}">Aylık sonuç ${v(now)} → ${v(next)}</span>`;
 }
 function renderTeams() {
@@ -3263,7 +3291,7 @@ function debateModal(m) {
         <h3>${total >= 6 ? 'Münazarayı sen kazandın!' : total >= 0 ? 'Başa baş bir münazara' : 'Rakibin öne geçti'}</h3>
         <p style="margin-bottom:12px">Anketlere göre münazara etkisi: <b class="${total >= 0 ? 'pos' : 'neg'}">${total >= 0 ? '+' : ''}${total} oy</b>. Bu puan seçim gecesi oy oranına eklenecek.</p>
         <button class="btn-primary" id="ok">Stüdyodan çık</button>`;
-      pressTweet(`📺 Canlı münazara sona erdi: anketlere göre ${total >= 0 ? 'Başkan ' + S.name : rival.name} bir adım önde. #Münazara`);
+      pressTweet(`📺 Canlı münazara sona erdi: anketlere göre ${total >= 0 ? `Başkan ${S.name}` : rival.name} bir adım önde. #Münazara`);
       m.querySelector('#ok').addEventListener('click', () => { closeModal(); renderAll(); save(); });
       return;
     }
@@ -3273,7 +3301,7 @@ function debateModal(m) {
       <div class="kick">Seçim Münazarası · Soru ${qi + 1}/${qs.length}</div>
       <h3>${q.q}</h3>
       <p style="margin-bottom:12px">Karşında <b>${rival.name}</b> (${rival.party}). Stüdyo ışıkları sende, milyonlar izliyor.</p>
-      <div class="choices">${ans.map((a, j) => `<button class="choice" data-a="${j}"><div class="ct">“${a.t}”</div><div class="cd">Ek etki: ${a.e}</div><div class="ce" style="margin-top:4px">${blocTags(a.b)}</div></button>`).join('')}</div>`;
+      <div class="choices">${ans.map((a, j) => `<button class="choice" data-a="${j}"><div class="ct">${TIRNAK[0]}${a.t}${TIRNAK[1]}</div><div class="cd">Ek etki: ${a.e}</div><div class="ce" style="margin-top:4px">${blocTags(a.b)}</div></button>`).join('')}</div>`;
     m.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => {
       const a = ans[+b.dataset.a]; a.fx(S); total += a.v; applyBlocs(a.b);
       sfx(a.v > 0 ? 'ok' : 'bad'); haptic(a.v > 0 ? 20 : 80);
@@ -3369,7 +3397,7 @@ function updateBars() {
     const bar = el.querySelector('.bar i');
     if (c.team) {
       const p = Math.min(1, c.prog / c.dur); bar.style.width = p * 100 + '%';
-      const pc = el.querySelector('.pc'); if (pc) pc.textContent = '%' + Math.round(p * 100);
+      const pc = el.querySelector('.pc'); if (pc) pc.textContent = yuzde(Math.round(p * 100));
       el.classList.add('working'); el.classList.remove('urgent');
     } else {
       const left = 1 - c.age / c.ttl; bar.style.width = left * 100 + '%';
@@ -3381,7 +3409,7 @@ function updateBars() {
   S.crises.forEach(c => {
     const el = document.querySelector(`.cr[data-id="${c.id}"]`); if (!el) return;
     const bar = el.querySelector('.bar i');
-    if (c.team) { const p = Math.min(1, c.prog / c.dur); bar.style.width = p * 100 + '%'; const pc = el.querySelector('.pc'); if (pc) pc.textContent = '%' + Math.round(p * 100); }
+    if (c.team) { const p = Math.min(1, c.prog / c.dur); bar.style.width = p * 100 + '%'; const pc = el.querySelector('.pc'); if (pc) pc.textContent = yuzde(Math.round(p * 100)); }
     else { bar.style.width = (1 - c.age / c.ttl) * 100 + '%'; const fc = el.querySelector('.fc'); if (fc) fc.textContent = `(${Math.max(0, freeTeam('acil'))}/${S.teams.acil} boşta)`; }
   });
 }
@@ -3418,14 +3446,14 @@ function renderPulse() {
 function renderSide() {
   try { tutNudge(); } catch (e) {}
   const r = compute(S);
-  $('sMoney').textContent = isMobile() && Math.abs(S.money) >= 1e6 ? `${S.money < 0 ? '-' : ''}₺${(Math.floor(Math.abs(S.money) / 1e4) / 100).toLocaleString('tr-TR')} Mn` : fmtMoney(S.money); $('sMoney').title = fmtMoney(S.money); $('sMoney').className = 'v' + (S.money < 0 ? ' neg' : '');
+  $('sMoney').textContent = isMobile() && Math.abs(S.money) >= 1e6 ? `${S.money < 0 ? '-' : ''}₺${(Math.floor(Math.abs(S.money) / 1e4) / 100).toLocaleString(YEREL)} Mn` : fmtMoney(S.money); $('sMoney').title = fmtMoney(S.money); $('sMoney').className = 'v' + (S.money < 0 ? ' neg' : '');
   setHTML($('sNet'), `<i class="wd">${sgn(r.net)}${fmtMoney(r.net)} / ay</i><i class="nr">${sgn(r.net)}${kisa(r.net)}/ay</i>`); $('sNet').className = 'sub ' + (r.net >= 0 ? 'pos' : 'neg');
   $('sPop').textContent = fmt(S.pop); setHTML($('sCap'), `<i class="wd">Kapasite ${fmt(r.cap)} · İş ${fmt(r.jobs)}</i><i class="nr">/ ${fmt(r.cap)}</i>`);
   setHTML($('sEnergy'), `${fmt(r.cons)}<i class="wd"> / ${fmt(r.prod)}</i>`); $('sEnMax').textContent = `/ ${fmt(r.prod)}`; $('sEnergy').className = 'v' + (r.eff < 1 ? ' neg' : '');
   const eu = r.prod > 0 ? Math.min(1, r.cons / r.prod) : (r.cons > 0 ? 1 : 0);
   $('eBar').style.width = eu * 100 + '%'; $('eBar').style.background = r.eff < 1 ? 'var(--bad)' : eu > .85 ? 'var(--warn)' : 'var(--ok)';
   const h = S.happiness;
-  $('sHappy').textContent = '%' + Math.round(h); $('sHappy').className = 'v ' + (h < 50 ? (h < 35 ? 'neg' : 'mid') : 'pos');
+  $('sHappy').textContent = yuzde(Math.round(h)); $('sHappy').className = 'v ' + (h < 50 ? (h < 35 ? 'neg' : 'mid') : 'pos');
   $('hBar').style.width = h + '%'; $('hBar').style.background = h < 35 ? 'var(--bad)' : h < 50 ? 'var(--warn)' : 'var(--ok)';
   simSet('moodIc', h >= 50 ? 'mutlu' : h >= 35 ? 'orta' : 'mutsuz');
   const se = r.se;
@@ -3450,13 +3478,13 @@ function renderSide() {
   } else { setHTML($('sTierNext'), '<i class="wd">En üst kademe</i><i class="nr">zirve</i>'); $('tBar').style.width = '100%'; }
   $('mCityB').style.width = $('tBar').style.width;
   const ttl = currentTitle();
-  $('cityLine').textContent = `${T.icon} ${S.city} ${T.name} · ${ttl ? ttl.n + ' ' : S.name === 'Başkan' ? '' : 'Başkan '}${S.name} · ${S.term}. dönem${(S.chal || []).length ? ' · 🔥'.repeat(1) + S.chal.length : ''}`;
+  $('cityLine').textContent = `${T.icon} ${S.city} ${T.name} · ${ttl ? ttl.n + ' ' : ''}${ttl || S.name === ADSIZ ? S.name : `Başkan ${S.name}`} · ${S.term}. dönem${(S.chal || []).length ? ' · 🔥'.repeat(1) + S.chal.length : ''}`;
 
-  setHTML($('factors'), r.F.map(([l, v]) => `<div class="row"><span class="l">${l}</span><span class="${l === 'Temel' ? '' : v >= 0 ? 'pos' : 'neg'}">${l === 'Temel' ? '' : sgn(v)}${v.toFixed(1).replace('.', ',')}</span></div>`).join('') +
+  setHTML($('factors'), r.F.map(([l, v]) => `<div class="row"><span class="l">${l}</span><span class="${l === 'Temel' ? '' : v >= 0 ? 'pos' : 'neg'}">${l === 'Temel' ? '' : sgn(v)}${v.toFixed(1).replace('.', VIRGUL)}</span></div>`).join('') +
     `<div class="row total"><span class="l">Hedef mutluluk</span><span class="${r.target >= 50 ? 'pos' : 'neg'}">%${Math.round(r.target)}</span></div>`);
 
   const fr = (l, v) => `<div class="row"><span class="l">${l}</span><span class="${v >= 0 ? 'pos' : 'neg'}">${sgn(v)}${fmtMoney(v)}</span></div>`;
-  setHTML($('finance'), fr('🏠 Vergi geliri', r.tax) + (r.parkSyn > 0.001 ? `<div class="row"><span class="l">🌳 Park sinerjisi (vergiye dahil)</span><span class="pos">+%${(r.parkSyn * 100).toFixed(1).replace('.', ',')}</span></div>` : '') + fr('🏘️ Emlak vergisi', r.property) + fr('🏭 İşletme gelirleri', r.business) + (r.megaInc ? fr('🏗️ Mega proje & festival gelirleri', r.megaInc) : '') + (r.support > 0.5 ? fr(S.m < 36 ? '🎁 Kuruluş desteği' : '🎁 Köy desteği', r.support) : '') + fr('🔧 Bakım giderleri', -r.upkeep) + fr('🏙️ Kentsel hizmetler', -r.services) +
+  setHTML($('finance'), fr('🏠 Vergi geliri', r.tax) + (r.parkSyn > 0.001 ? `<div class="row"><span class="l">🌳 Park sinerjisi (vergiye dahil)</span><span class="pos">+%${(r.parkSyn * 100).toFixed(1).replace('.', VIRGUL)}</span></div>` : '') + fr('🏘️ Emlak vergisi', r.property) + fr('🏭 İşletme gelirleri', r.business) + (r.megaInc ? fr('🏗️ Mega proje & festival gelirleri', r.megaInc) : '') + (r.support > 0.5 ? fr(S.m < 36 ? '🎁 Kuruluş desteği' : '🎁 Köy desteği', r.support) : '') + fr('🔧 Bakım giderleri', -r.upkeep) + fr('🏙️ Kentsel hizmetler', -r.services) +
     (r.heating ? fr('🔥 Kış ısınma gideri', -r.heating) : '') + fr('👷 Ekip maaşları', -r.teamN * SALARY) + (r.mgrSal ? fr('🎖️ Müdür maaşları', -r.mgrSal) : '') +
     `<div class="row total"><span class="l">Net / ay</span><span class="${r.net >= 0 ? 'pos' : 'neg'}">${sgn(r.net)}${fmtMoney(r.net)}</span></div>
      <div class="pane-note">İşsizlik: <b style="color:${r.unemp > .25 ? 'var(--bad)' : 'var(--text)'}">%${Math.round(r.unemp * 100)}</b> · Enerji verimi: <b style="color:${r.eff < 1 ? 'var(--bad)' : 'var(--ok)'}">%${Math.round(r.eff * 100)}</b>${r.disc ? ` · <span class="neg">🚫 ${r.disc} bağlantısız yapı</span>` : ''}</div>`);
@@ -3466,7 +3494,7 @@ function renderSide() {
   const pr = (name, sub, v, col, me) => `<div class="poll-row"><div class="pl"><span>${me ? '<b>' : ''}${name}${me ? '</b>' : ''} <span class="mut" style="font-size:12px">${sub}</span></span><b>%${Math.round(v)}</b></div><div class="bar"><i style="width:${v}%;background:${col}"></i></div></div>`;
   setHTML($('poll'), pr(`🏛️ ${S.name}`, 'Kent İttifakı', P.you, P.you >= 50 ? 'var(--ok)' : 'var(--accent)', true) +
     S.rivals.map((rv, i) => pr(`${rv.emoji} ${rv.name}`, rv.party, P.r[i], rv.color)).join('') +
-    `<div class="tier-head" style="margin-top:10px">👥 Seçmen grupları · <span class="${blocVote(S) >= 0 ? 'pos' : 'neg'}">${blocVote(S) >= 0 ? '+' : ''}${String(blocVote(S)).replace('.', ',')} oy</span></div>` +
+    `<div class="tier-head" style="margin-top:10px">👥 Seçmen grupları · <span class="${blocVote(S) >= 0 ? 'pos' : 'neg'}">${blocVote(S) >= 0 ? '+' : ''}${ondalik(String(blocVote(S)))} oy</span></div>` +
     BLOC_KEYS.map(k => { const v = Math.round(S.blocs[k] ?? 55); return `<div class="poll-row" title="${BLOCS[k].d}"><div class="pl"><span>${BLOCS[k].i} ${BLOCS[k].n} <span class="mut" style="font-size:11px">%${Math.round(BLOCS[k].w * 100)} seçmen</span></span><b class="${v >= 50 ? 'pos' : v >= 35 ? 'mid' : 'neg'}">%${v}</b></div><div class="bar"><i style="width:${v}%;background:${v >= 50 ? 'var(--ok)' : v >= 35 ? 'var(--warn)' : 'var(--bad)'}"></i></div></div>`; }).join('') +
     `<div class="pane-note">Anket ${dateStr(P.m)} · ±3 hata payı · Oy oranın = mutluluk + vaat puanı + seçmen grupları; kazanmak için <b>%50</b> gerekir.${S.corruption > 0 ? ` <span class="mid">⚠️ Skandal riski: %${Math.round(Math.min(100, S.corruption * 1.2))}/ay</span>` : ''}</div>`);
 
@@ -3476,7 +3504,7 @@ function renderSide() {
       S.promises.map(p => {
         const st = promiseStatus(p, r);
         const cls = st.keep ? (st.failed ? 'fail' : '') : (st.done ? 'done' : '');
-        const lbl = st.keep ? (st.failed ? '❌ Bozuldu' : '🤝 Sözünü tutuyorsun') : (st.done ? '✅ Tamam' : '%' + Math.round(st.prog * 100));
+        const lbl = st.keep ? (st.failed ? '❌ Bozuldu' : '🤝 Sözünü tutuyorsun') : (st.done ? '✅ Tamam' : yuzde(Math.round(st.prog * 100)));
         return `<div class="promise ${cls}"><div class="pt"><span>${p.i} ${p.text}</span><span class="${st.failed ? 'neg' : st.done ? 'pos' : 'mut'}">${lbl}</span></div>
           ${st.keep ? '' : `<div class="bar"><i style="width:${st.prog * 100}%;background:${st.done ? 'var(--ok)' : 'var(--accent)'}"></i></div>`}</div>`;
       }).join(''));
@@ -3488,7 +3516,7 @@ function renderSide() {
   const nxT = TIERS[S.tier + 1];
   const tierBox = nxT ? `<div class="season-box" style="margin-top:8px"><b>${nxT.icon} Sonraki kademe: ${nxT.name}</b><br>👥 Nüfus ${fmt(S.pop)} / ${fmt(nxT.req.pop)} ${S.pop >= nxT.req.pop ? '✅' : ''}<br>💰 Bütçe ${fmtMoney(S.money)} / ${fmtMoney(nxT.req.money)} ${S.money >= nxT.req.money ? '✅' : ''}</div>` : '<div class="season-box" style="margin-top:8px"><b>👑 En üst kademedesin!</b></div>';
   const diffBox = r.eb > 0 ? `<div class="season-box" style="margin-top:8px"><b>🎁 Kolay başlangıç:</b> gelirler +%${Math.round(60 * r.eb)}, şikayet ödülleri +%${Math.round(50 * r.eb)}, krizler seyrek. ${36 - S.m} ay sonra destek biter.</div>`
-    : `<div class="season-box" style="margin-top:8px"><b>📈 Zorluk: %${Math.round(r.dr * 100)}</b> — bakım giderleri +%${Math.round(25 * r.dr)}, halkın beklentisi -${(r.dr * 8 + S.tier * 1.5).toFixed(1).replace('.', ',')} mutluluk, krizler daha sık.</div>`;
+    : `<div class="season-box" style="margin-top:8px"><b>📈 Zorluk: %${Math.round(r.dr * 100)}</b> — bakım giderleri +%${Math.round(25 * r.dr)}, halkın beklentisi -${(r.dr * 8 + S.tier * 1.5).toFixed(1).replace('.', VIRGUL)} mutluluk, krizler daha sık.</div>`;
   setHTML($('seasonInfo'), `<div class="season-box"><b>${se.icon} ${se.name}:</b> ${se.desc}</div>${tierBox}${diffBox}
     <div style="height:8px"></div>
     <div class="row"><span class="l">🌫️ Hava kalitesi</span><span class="${r.air >= 80 ? 'pos' : r.air >= 60 ? 'mid' : 'neg'}">%${Math.round(r.air)}</span></div>
@@ -3526,20 +3554,20 @@ function karneCanvas(vote) {
   const r = compute(S), T = TIERS[S.tier], ttl = currentTitle();
   const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#0b1220'); bg.addColorStop(1, '#1e1b4b'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
   const F = (w, sz) => `${w} ${sz}px "Segoe UI", Roboto, system-ui, sans-serif`;
-  const txt = (t, x, y, f, col = '#e7ecf5', al = 'left') => { g.font = f; g.fillStyle = col; g.textAlign = al; g.fillText(t, x, y); };
+  const txt = (t, x, y, f, col = '#e7ecf5', al = 'left', en = 940) => { g.font = f; g.fillStyle = col; g.textAlign = al; g.fillText(t, x, y, en); return Math.min(en, g.measureText(t).width); };
   const box = (x, y, w, h, col = 'rgba(255,255,255,.06)') => { g.fillStyle = col; g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, 28); else g.rect(x, y, w, h); g.fill(); };
   txt('BAŞKANLIK KARNESİ', 70, 110, F(800, 34), '#a5b4fc');
   txt(`${T.icon} ${S.city}`, 70, 200, F(800, 76));
-  txt(`${ttl ? ttl.n + ' ' : 'Başkan '}${S.name} · ${S.term}. dönem · ${fullDate(S)}`, 70, 255, F(500, 32), '#94a3b8');
+  txt(`${ttl ? `${ttl.n} ${S.name}` : `Başkan ${S.name}`} · ${S.term}. dönem · ${fullDate(S)}`, 70, 255, F(500, 32), '#94a3b8');
   box(70, 300, W - 140, 210, 'rgba(91,140,255,.16)');
   const big = vote != null ? vote : Math.round(S.happiness);
-  txt(`%${String(big).replace('.', ',')}`, 110, 445, F(900, 128), big >= 50 ? '#4ade80' : '#f87171');
-  txt(vote != null ? (vote >= 50 ? 'oyla yeniden seçildi 🎉' : 'oyda kaldı') : 'halk mutluluğu', 470, 395, F(700, 40));
-  txt(`${T.name} · Harita ${size()}×${size()}`, 470, 450, F(500, 32), '#94a3b8');
-  const st = [['👥 Nüfus', fmt(S.pop)], ['💰 Kasa', fmtMoney(S.money)], ['🌫️ Hava', '%' + Math.round(r.air)], ['📢 Çözülen şikayet', String(S.stats.resolved)], ['🚒 Çözülen kriz', String(S.stats.crisesSolved)], ['🗳️ Kazanılan seçim', String(S.stats.elections.filter(e => e.win).length)]];
-  st.forEach(([k, v], j) => { const x = 70 + (j % 3) * 320, y = 550 + Math.floor(j / 3) * 150; box(x, y, 300, 130); txt(k, x + 24, y + 48, F(600, 26), '#94a3b8'); txt(v, x + 24, y + 102, F(800, 42)); });
+  const bx = Math.max(470, 110 + 40 + txt(`%${ondalik(String(big))}`, 110, 445, F(900, 128), big >= 50 ? '#4ade80' : '#f87171'));
+  txt(vote != null ? (vote >= 50 ? 'oyla yeniden seçildi 🎉' : 'oyda kaldı') : 'halk mutluluğu', bx, 395, F(700, 40), '#e7ecf5', 'left', 975 - bx);
+  txt(`${T.name} · Harita ${size()}×${size()}`, bx, 450, F(500, 32), '#94a3b8', 'left', 975 - bx);
+  const st = [['👥 Nüfus', fmt(S.pop)], ['💰 Kasa', fmtMoney(S.money)], ['🌫️ Hava', yuzde(Math.round(r.air))], ['📢 Çözülen şikayet', String(S.stats.resolved)], ['🚒 Çözülen kriz', String(S.stats.crisesSolved)], ['🗳️ Kazanılan seçim', String(S.stats.elections.filter(e => e.win).length)]];
+  st.forEach(([k, v], j) => { const x = 70 + (j % 3) * 320, y = 550 + Math.floor(j / 3) * 150; box(x, y, 300, 130); txt(k, x + 24, y + 48, F(600, 26), '#94a3b8', 'left', 256); txt(v, x + 24, y + 102, F(800, 42), '#e7ecf5', 'left', 256); });
   txt('Seçmen grupları', 70, 900, F(800, 32), '#a5b4fc');
-  BLOC_KEYS.forEach((k, j) => { const v = Math.round(S.blocs[k] ?? 55), y = 935 + j * 62; txt(`${BLOCS[k].i} ${BLOCS[k].n}`, 70, y + 32, F(600, 28)); box(380, y + 6, 560, 30, 'rgba(255,255,255,.08)'); box(380, y + 6, Math.max(30, 560 * v / 100), 30, v >= 50 ? '#22c55e' : v >= 35 ? '#f59e0b' : '#ef4444'); txt('%' + v, W - 70, y + 32, F(700, 28), '#e7ecf5', 'right'); });
+  BLOC_KEYS.forEach((k, j) => { const v = Math.round(S.blocs[k] ?? 55), y = 935 + j * 62; txt(`${BLOCS[k].i} ${BLOCS[k].n}`, 70, y + 32, F(600, 28), '#e7ecf5', 'left', 295); box(380, y + 6, 560, 30, 'rgba(255,255,255,.08)'); box(380, y + 6, Math.max(30, 560 * v / 100), 30, v >= 50 ? '#22c55e' : v >= 35 ? '#f59e0b' : '#ef4444'); txt(yuzde(v), W - 70, y + 32, F(700, 28), '#e7ecf5', 'right'); });
   const ev = (S.log || []).slice(0, 2);
   ev.forEach((e, j) => txt(`${e.i} ${e.t}`.slice(0, 52), 70, 1220 + j * 42, F(500, 28), '#cbd5e1'));
   txt('Belediye Başkanı: Şehir Oyunu', 70, H - 40, F(800, 30), '#5b8cff');
@@ -3550,7 +3578,7 @@ async function shareKarne(vote, img) {
   const c = karneCanvas(vote); if (!c) return toast('Karne oluşturulamadı.', true);
   const url = c.toDataURL('image/png'), b64 = url.split(',')[1];
   if (img) img.src = url;
-  const text = `${S.city}'nin belediye başkanıyım! ${vote != null ? `Seçimi %${String(vote).replace('.', ',')} oyla ${vote >= 50 ? 'kazandım' : 'kaybettim'}` : `Halkın mutluluğu %${Math.round(S.happiness)}`}. Sen de dene: ${STORE_URL}`;
+  const text = `${S.city}'nin belediye başkanıyım! ${vote != null ? `Seçimi %${ondalik(String(vote))} oyla ${vote >= 50 ? 'kazandım' : 'kaybettim'}` : `Halkın mutluluğu %${Math.round(S.happiness)}`}. Sen de dene: ${STORE_URL}`;
   const C = window.Capacitor, Pl = C && C.Plugins;
   if (Pl && Pl.Share && Pl.Filesystem) {
     try { const w = await Pl.Filesystem.writeFile({ path:'baskanlik-karnesi.png', data:b64, directory:'CACHE' }); await Pl.Share.share({ title:'Başkanlık Karnesi', text, files:[w.uri], dialogTitle:'Karneni paylaş' }); logEv('📤', 'Başkanlık karnesi paylaşıldı'); return; }
@@ -3668,7 +3696,7 @@ function doUndo() {
   sfx('click'); toast('↩ Geri alındı.'); renderAll(); save();
 }
 // --- sen yokken ---
-const fmtDur = ms => { const m = Math.round(ms / 60000); if (m < 60) return m + ' dakika'; const h = Math.floor(m / 60); if (h < 24) return h + ' saat' + (m % 60 >= 10 ? ' ' + (m % 60) + ' dakika' : ''); const d = Math.floor(h / 24); return d + ' gün' + (h % 24 ? ' ' + (h % 24) + ' saat' : ''); };
+const fmtDur = ms => { const m = Math.round(ms / 60000); if (m < 60) return `${m} dakika`; const h = Math.floor(m / 60); if (h < 24) return `${h} saat` + (m % 60 >= 10 ? ' ' + `${m % 60} dakika` : ''); const d = Math.floor(h / 24); return `${d} gün` + (h % 24 ? ' ' + `${h % 24} saat` : ''); };
 function awayCheck(lastWall) {
   if (!lastWall || S.over) return;
   const gap = Date.now() - lastWall; if (gap < 15 * 60000) return;
@@ -3749,7 +3777,7 @@ function streakCheck() {
   streakQ = today;
   const n = st.last === today - 1 ? (st.n % 7) + 1 : 1, rw = streakReward(n);
   queueModal(m => {
-    m.innerHTML = `<div class="m-ic">📆</div><div class="kick gold">Günlük makam ödülü</div><h3>${n === 7 ? 'Yedinci gün: büyük ödül!' : n + '. gün'}</h3>
+    m.innerHTML = `<div class="m-ic">📆</div><div class="kick gold">Günlük makam ödülü</div><h3>${n === 7 ? 'Yedinci gün: büyük ödül!' : `${n}. gün`}</h3>
       <p style="margin-bottom:4px">Her gün makama uğra, ödüller büyüsün. Bir gün atlarsan seri baştan başlar.</p>
       <div class="streak">${STREAK_RW.map((_, k) => `<div class="${k + 1 < n ? 'got' : k + 1 === n ? 'now' : ''}"><b>${k + 1 < n ? '✅' : k === 6 ? '🎁' : '💰'}</b>${k + 1}. gün</div>`).join('')}</div>
       <div class="report" style="margin-bottom:12px"><div><span>💰 Bugünün ödülü</span><b class="pos">+${fmtMoney(rw)}</b></div>${n === 7 ? '<div><span>❤️ Halkın sevgisi</span><b class="pos">Seçimlerde +1 oy</b></div>' : ''}</div>
@@ -3987,7 +4015,7 @@ function advisorTips() {
   const upg = activeIdx().find(i => S.grid[i] && B[S.grid[i]].res && lvlOf(S, i).lv < (S.tier >= 1 ? 3 : 2));
   if (upg !== undefined && S.money > 2500) add(3, '⬆️', 'Kasada para var. Konutlardan birini <b>yükseltirsek</b> nüfus ve vergi artar.', '', upg);
   const bos = activeIdx().filter(i => !S.grid[i]).length, dn = S.tier >= 1 && bos < sz * sz * .08 ? cityRes.find(i => DONUSUM[S.grid[i]] && B[DONUSUM[S.grid[i]]].tier <= S.tier && S.money > donusumCost(S.grid[i], lvlOf(S, i).lv) * 1.5) : undefined;
-  if (dn !== undefined) add(4, '🏗️', `Boş arsa azaldı. Bu ${B[S.grid[dn]].n.toLocaleLowerCase('tr')} yerine ${B[DONUSUM[S.grid[dn]]].n.toLocaleLowerCase('tr')} yapalım mı? Binaya dokunup <b>dönüştür</b> demeniz yeter.`, '', dn);
+  if (dn !== undefined) add(4, '🏗️', `Boş arsa azaldı. Bu ${kucuk(B[S.grid[dn]].n)} yerine ${kucuk(B[DONUSUM[S.grid[dn]]].n)} yapalım mı? Binaya dokunup <b>dönüştür</b> demeniz yeter.`, '', dn);
   if (S.money > LAND_COST[S.land || 0] * ((S.land || 0) < 3 ? 2 : 1.1) && (S.land || 0) < landMax(S)) add(3, '🗺️', 'Şehir dar geliyor, kasada da para var. <b>Arazi satın alıp</b> genişleyelim mi?');
   const d = dailyTask(); if (d && !d.done) add(2, '📅', `Günün görevi: <b>${dailyDef().t}</b>. Ödülü ${fmtMoney(dailyReward())}!`);
   if (S.happiness >= 70 && r.net > 0) add(1, '🌟', pick(['Her şey yolunda Başkanım. Halk sizi seviyor, bu fırsatı büyümek için kullanalım!', 'Bugün belediye önünde çiçekler vardı. Sanırım iyi gidiyoruz 🌷', 'Kahvehanede sizin adınız övgüyle anılıyor. Hasan Amca bile memnun!']), 'good');
@@ -4055,7 +4083,7 @@ function museArchive(why) {
   S.archived = true;
   const e = { city:S.city, name:S.name, why, years:+(S.m / 12).toFixed(1), terms:S.term, wins:S.stats.elections.filter(x => x.win).length, pop:Math.max(S.pop, S.stats.bestPop || 0),
     tier:S.tier, chal:(S.chal || []).length, scen:S.scen ? S.scen.id : null, ach:Object.keys(S.ach || {}).filter(k => !k.startsWith('t_')).length,
-    hl:(S.log || []).slice(0, 3).map(x => x.i + ' ' + x.t), at:new Date().toLocaleDateString('tr-TR') };
+    hl:(S.log || []).slice(0, 3).map(x => x.i + ' ' + x.t), at:new Date().toLocaleDateString(YEREL) };
   try { const L = museGet(); L.unshift(e); localStorage.setItem(MUSE_KEY, JSON.stringify(L.slice(0, 30))); } catch (x) {}
 }
 function museRecords() {
@@ -4065,9 +4093,9 @@ function museRecords() {
 function museModal(m) {
   const L = museGet(), R = museRecords();
   m.innerHTML = `<div class="m-ic">🏛️</div><div class="kick gold">Şehir Müzesi</div><h3>Önceki görevlerin</h3>
-    ${L.length ? `<div class="rec-row"><div>👥 Rekor nüfus<b>${fmt(R.pop)}</b></div><div>🗳️ En çok zafer<b>${R.wins}</b></div><div>⏳ En uzun görev<b>${String(R.years).replace('.', ',')} yıl</b></div></div>
+    ${L.length ? `<div class="rec-row"><div>👥 Rekor nüfus<b>${fmt(R.pop)}</b></div><div>🗳️ En çok zafer<b>${R.wins}</b></div><div>⏳ En uzun görev<b>${ondalik(String(R.years))} yıl</b></div></div>
     <div class="muse">${L.map(e => `<div class="mc"><b>${TIERS[e.tier].icon} ${e.city}</b> · ${e.name} <span class="mut">· ${e.at}</span><br>
-      ${e.why} · ${String(e.years).replace('.', ',')} yıl · ${e.terms}. dönem · ${e.wins} zafer · ${fmt(e.pop)} nüfus · ${e.ach} başarım${e.chal ? ' · 🔥' + e.chal : ''}${e.scen && SCEN[e.scen] ? ' · ' + SCEN[e.scen].i + ' ' + SCEN[e.scen].n : ''}
+      ${e.why} · ${ondalik(String(e.years))} yıl · ${e.terms}. dönem · ${e.wins} zafer · ${fmt(e.pop)} nüfus · ${e.ach} başarım${e.chal ? ' · 🔥' + e.chal : ''}${e.scen && SCEN[e.scen] ? ' · ' + SCEN[e.scen].i + ' ' + SCEN[e.scen].n : ''}
       ${e.hl && e.hl.length ? `<div class="mut" style="margin-top:4px">${e.hl.join(' · ')}</div>` : ''}</div>`).join('')}</div>`
     : `<p>Müze henüz boş. Bir şehirde görevin bittiğinde (seçim, iflas ya da yeni göreve geçiş) şehrin buraya kalıcı olarak eklenir; sonraki şehirlerinde rekorlarını geçmeye çalışırsın.</p>`}
     <p class="mut" style="font-size:13px">Şu anki şehrin: ${fmt(Math.max(S.pop, S.stats.bestPop || 0))} nüfus${R.pop && S.pop > R.pop ? ' · <b class="pos">rekor kırıyorsun!</b>' : ''}</p>
@@ -4196,6 +4224,7 @@ function settingsModal(m) {
     <div class="m-ic">⚙️</div>
     <div class="kick">Ayarlar</div>
     <h3>Oyun Ayarları</h3>
+    <label class="choice dil"><span class="ct">🌐 Dil / Language</span><select id="tDil" aria-label="Dil / Language">${Object.entries(DILLER).map(([k, d]) => `<option value="${k}" ${k === DIL ? 'selected' : ''}>${d[0]}</option>`).join('')}</select></label>
     <div class="choices" style="margin-bottom:14px">
       <button class="choice" id="tSound"><div class="ct">${SET.sound ? '🔊 Ses efektleri: Açık' : '🔇 Ses efektleri: Kapalı'}</div></button>
       <button class="choice" id="tVib"><div class="ct">${SET.vibrate ? '📳 Titreşim: Açık' : '📴 Titreşim: Kapalı'}</div></button>
@@ -4217,6 +4246,7 @@ function settingsModal(m) {
   m.querySelector('#setHelp').addEventListener('click', () => { closeModal(); queueModal(introModal); }); m.querySelector('#setSkip').addEventListener('click', () => { closeModal(); skipYear(); });
   m.querySelector('#setFb').addEventListener('click', () => feedbackModal(m));
   m.querySelector('#setShare').addEventListener('click', () => shareApp());
+  m.querySelector('#tDil').addEventListener('change', e => { save(); try { localStorage.setItem('belediye_baskani_dil', e.target.value); } catch (x) { return; } location.replace(DILLER[e.target.value][1]); });
   { const tn = m.querySelector('#tNotif'); if (tn) tn.addEventListener('click', async () => { if (SET.notif) { SET.notif = false; saveSet(); notifSchedule(); } else await notifEnable(); settingsModal(m); }); }
   m.querySelector('#tSound').addEventListener('click', () => { SET.sound = !SET.sound; saveSet(); if (SET.sound) sfx('ok'); settingsModal(m); });
   m.querySelector('#tVib').addEventListener('click', () => { SET.vibrate = !SET.vibrate; saveSet(); haptic(40); settingsModal(m); });
@@ -4247,7 +4277,7 @@ function introModal(m) {
     ${GLM ? '<div class="karsi"><img src="sehir/bina-cityhall_0_1.webp" alt=""></div>' : '<div class="m-ic">🏛️</div>'}
     <h3 style="text-align:center">Hoş geldiniz Sayın Başkan</h3>
     <div class="two">
-      <div class="field"><label>Başkanın adı</label><input id="inName" maxlength="22" value="${S.name === 'Başkan' ? '' : S.name}" placeholder="Örn: Ali Yıldırım"></div>
+      <div class="field"><label>Başkanın adı</label><input id="inName" maxlength="22" value="${S.name === ADSIZ ? '' : S.name}" placeholder="Örn: Ali Yıldırım"></div>
       <div class="field"><label>Şehrin adı</label><input id="inCity" maxlength="18" value="${S.city}" placeholder="Örn: Yeşilvadi"></div>
     </div>
     <p style="margin:2px 0 14px;font-size:15px">Şehrini kur, halkını mutlu et. 5 yıl sonra <b>sandık</b> kurulacak.</p>
@@ -4482,7 +4512,7 @@ $('pane-proj').addEventListener('click', e => {
 });
 document.querySelector('.tax-box').addEventListener('input', e => {
   const k = e.target.dataset.tax; if (!k) return;
-  S.taxes[k] = +e.target.value; $('tx-' + k).textContent = '%' + S.taxes[k]; renderSide();
+  S.taxes[k] = +e.target.value; $('tx-' + k).textContent = yuzde(S.taxes[k]); renderSide();
 });
 $('landBtn').addEventListener('click', () => { if (!busy() && !S.over) queueModal(landModal); });
 $('zoomIn').addEventListener('click', () => setZoom(1));

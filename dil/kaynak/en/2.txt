@@ -1,0 +1,1134 @@
+568|Renewal Party
+569|Voice of the People
+570|Green Future
+571|Independent
+572|Change Now!
+573|Open Town Hall, Happy City
+574|People First, Planet First
+575|A Town Hall Without Debt
+576|Services for Every Neighbourhood
+577|A City for the Young
+578|Back on Our Feet
+579|Clean Air, Clean Politics
+580|M
+581|Alex
+582|Greenvale
+583|Base
+584|Public expectations
+585|Quality of life (parks, schools, hospitals…)
+586|Industry & noise
+587|Air pollution in housing areas
+588|Schools & hospitals nearby
+589|Neighbourhood identities
+590|Homes right next to factories/plants
+591|Tax policy
+592|Transport network
+593|Power cuts
+594|Unemployment
+595|Waiting complaints
+596|Active crises
+597|Season ({0})
+598|Headline of the year
+599|Permanent projects
+600|Recent events
+601|Development aid: +{0}
+602|Development aid
+603|{0} in aid has arrived
+604|Your budget had fallen to {0}. The governor's office cleared the debt and left <b>{1}</b> for a fresh start. This aid is given only once.
+605|Monthly income
+606|Crew and director salaries
+607|Upkeep and services
+608|Monthly result
+609|Thanks, let's get to work
+610|<b>What fills the budget?</b> {0}
+611|{0} {1}: about +{2} a month ({3})
+612|{0} {1} is here!
+613|{0} The weather service reports: {1} has begun. {2} #{3}
+614|Watch out for heating costs!
+615|Parks and beaches are filling up.
+616|More people are moving to the city.
+617|Tax collection season is open.
+618|⚡ Not enough power! Build a power plant.
+619|🎁 The start-up grant ends in 6 months. With today's city, your monthly result would be {0}{1}.
+620|🎁 The start-up grant has ended. The city now stands on its own feet!
+621|🏛️ The start-up grant for {0} Town Hall ended this month. All eyes are on the budget! #{1}
+622|📈 People expect more now: upkeep costs and crises are rising.
+623|🎆 Welcome to {0}! {1} has {2} residents. #HappyNewYear
+624|📰 HEADLINE OF THE YEAR | {0} #{1}News
+625|Headline of the year: {0}
+626|🚨 Only {0} {0#day|days} to the election! Public happiness is {1}%.
+627|🗳️ {0} {0#day|days} to the election. Check your promises!
+628|🚨 One month to go and campaign fever is rising in {0}. The polls are heating up! #Election{1}
+629|🗳️ {1} {1#day|days} to the election in {0}. The candidates are on the move… #ElectionSeason
+630|🗳️ One year to the election! Your rivals have started campaigning.
+631|🗳️ One year before the election, the candidates are clear: {0} will run for mayor. #Election{1}
+632|🗳️ Last 3 months before the election!
+633|🌫️ Air quality is {0}%! Move homes away from industry or build parks.
+634|{0} is now: {1}
+635|⚠️ The budget is at {0}. At {1} your job ends. Tap the Town Hall and your advisor will show you a way out.
+636|The Town Hall Went Bankrupt
+637|The money ran out and salaries couldn't be paid. The ministry appointed a trustee to run the town hall.
+638|📰 Headline of the year: {0} {1}
+639|@{0}hall {1}! We in {2} are waiting for a solution {3} {4}
+640|❌ {0}: not the right crew for this! The resident was sent to the wrong department.
+641|No free crew: {0}. Hire staff or wait for the crew to return.
+642|{0} came and solved it {1}. Thanks @{2}hall 👏
+643|the same day
+644|Our problem in {0} is solved, thanks to the crews 🙏 #ThankYouTownHall
+645|I complained and the next day {0} the crew was at the door. That's what I call service! 💯
+646|We've been complaining for weeks: "{0}". Nobody came! What kind of town hall is this? {1} #Resign
+647|🚨 CRISIS: {0}!
+648|🚨 BREAKING | {1} in {0}! {2} {3}
+649|It's really bad right now
+650|We're waiting for help
+651|Where is the town hall?!
+652|Everyone take care
+653|No free 🚒 Emergency Crew! Hire staff in the Crews tab or call in a private company.
+654|Not enough money! You need {0}.
+655|✅ Crisis under control: {0}
+656|Crisis solved: {0}
+657|✅ {0}: work completed. {1} {2}
+658|The fast response of the municipal emergency crews won praise.
+659|The private company hired by the town hall has finished its work in the area.
+660|The emergency crews worked day and night, we're grateful to them all 🚒❤️ {0}
+661|Crisis escalated: {0}
+662|💥 Crisis escalated: {0}! -{1} happiness, -{2} damage
+663|⚠️ {0}: criticism rains down on the town hall. The response came too late and the damage is estimated at {1}. {2}
+664|They can't run this city! {0} #Resign
+665|The town hall is nowhere to be seen in a crisis 😡 {0}
+666|We pay taxes, and this is what we get? {0}
+667|⚠️ Scandal risk ↑
+668|+{0} people
+669|Free {0} {1}
+670|No effect
+671|🤫 A Secret Offer · Behind Closed Doors
+672|⏳ The Result of Past Decisions
+673|📁 On the Mayor's Desk
+674|People are talking about some building permits at the town hall... 👀 #Transparency
+675|How did that building in {0} get a permit, I wonder? 🤔 #PermitGate
+676|If what I hear is true, there'll be trouble 🙊
+677|🏛️ Word is that Mayor {0} turned down this offer: {1}. #HonestTownHall
+678|No empty lot. The building's cost was added to the budget.
+679|Tourism Boom in the City!
+680|Tax income <b>+20%</b> this year.
+681|Local Investors Choose the City!
+682|Houses and factories are <b>25% cheaper</b> to build this year.
+683|Spring Air Lifts Everyone's Spirits!
+684|Public happiness <b>+5</b> this year.
+685|A Year of Saving in Public Spending!
+686|Crew salaries are <b>50% lower</b> this year.
+687|Inflation Shock in the Economy!
+688|All building costs are <b>30% higher</b> this year.
+689|People Complain About Rising Prices!
+690|Public happiness <b>-4</b> this year.
+691|Workers Strike at the Factories!
+692|Factory income is <b>40% lower</b> this year.
+693|Drought at the Door!
+694|Parks have only <b>half</b> their effect this year and pollution spreads <b>15%</b> more.
+695|{0} News · Headline of {1}
+696|{0} The effect lasts <b>12 months</b>.
+697|Close the paper
+698|First Step
+699|Tap <b>Build</b>, choose <b>House</b> and place it on a
+700|green</b> lot.
+701|Choose <b>House</b> and place it on a lot that glows
+702|green</b>, next to a road. Houses bring in tax.
+703|When a ❗ complaint appears on the map, send the right crew from <b>Events</b>.
+704|A Touch of Green
+705|Build a <b>Park</b> next to the houses: happiness and tax go up.
+706|Build 1 <b>Park</b> next to houses: happiness and tax income go up.
+707|Balancing the Budget
+708|Build a <b>Factory</b> away from the houses;
+709|green</b> lots are best.
+710|Build 1 <b>Factory</b>. Far from houses,
+711|green</b> squares are best.
+712|Grow and Improve
+713|Tap a house and upgrade it to <b>Level 2</b>: more people and more tax.
+714|A Growing City
+715|Raise the population to 220 and keep ₺3,000 in the budget to reach the <b>Town</b> tier.
+716|Build: {1} ×{0}
+717|Solve {0} citizen complaints
+718|Solve a crisis
+719|Raise happiness to {0}%
+720|Raise air quality above 92%
+721|Appoint a director
+722|Start a project
+723|First Brick
+724|Build your first building
+725|Building costs -3%
+726|Budget Master
+727|Save up ₺25,000
+728|Tax income +3%
+729|Clean City
+730|Raise air quality above 95% with 200+ people
+731|Park upkeep -10%
+732|People's Hero
+733|Raise happiness above 90%
+734|+3 votes in elections
+735|Crisis Fighter
+736|Solve 5 crises in total
+737|Crisis response -15%
+738|Honest Mayor
+739|Win an election without ever taking a bribe
+740|Metropolis Maker
+741|Reach the Metropolis tier
+742|Housing capacity +5%
+743|Industrial Push
+744|Build 5 factories
+745|Factory income +₺30/mo
+746|Closed Doors
+747|Accept your first bribe
+748|Complaint rewards +10%
+749|Green Belt
+750|Build 3 parks side by side
+751|Parks clean 30% more
+752|Mega Investor
+753|Complete a mega project
+754|+2 votes in elections
+755|Urban Renewal
+756|Upgrade 5 buildings
+757|Problem Solver
+758|Solve 20 citizen complaints
+759|Crew salaries -10%
+760|Scenario Master
+761|Complete all scenarios
+762|+₺8,000 right away
+763|Mayor of the Week
+764|Complete 4 weekly tasks
+765|Loyal Mayor
+766|Complete 7 daily tasks
+767|+₺4,000 right away
+768|The City's Storyteller
+769|Complete all citizen stories
+770|Permanent happiness +2
+771|Tough Mayor
+772|Win an election with at least one challenge
+773|+₺5,000 right away
+774|Unbeaten
+775|Win an election with over 75% of the vote
+776|+₺3,000 right away
+777|Legendary Mayor
+778|Win an election in the Metropolis tier
+779|King of Concrete
+780|Build 10+ factories and apartments
+781|One of the People
+782|85%+ happiness and no bribes ever
+783|Rookie Manager
+784|Reach the Town tier
+785|Achievement: {0}
+786|🏆 Achievement: {0} {1} — {2}
+787|🏆 Mayor {0} earned the "{1}" achievement! #{2}
+788|🎯 Task complete: {0} (+{1})
+789|🎓 Tutorial finished! From now on you always have 3 tasks with rewards.
+790|Skip the tutorial
+791|Skip
+792|🎯 Tutorial {0}/{1} · <b>{2}</b>
+793|🎁 Start-up grant: income +{0}%
+794|{0} mo
+795|The state supports the town hall in its first years; the support shrinks over time.
+796|Close
+797|{0}<b>Tasks</b><i>{1}</i>
+798|▴ Collapse
+799|▾ {0} more tasks and notices
+800|{0}/{1} achievements
+801|{0} Your title: <b>{1}</b>
+802|🎓 No title yet. Reach the Town tier.
+803|Term {0} · Election Promises
+804|What will you promise the people?
+805|Choose 3 promises. On election night each promise kept is worth <b>+{0}</b> and each broken one <b>{1}</b> vote points.
+806|Choose 3 promises (0/3)
+807|📢 Announce the Promises
+808|Choose 3 promises ({0}/3)
+809|📜 Mayor {0} announced the promises for term {1}: {2}. #Promises
+810|"{0}: why was the town hall so late? People hold you responsible."
+811|The last crisis
+812|"Do you have a concrete answer to the bribery claims? Are you thinking of resigning?"
+813|"Air pollution in the city is at alarm level. What are our children breathing?"
+814|"Citizen complaints go unanswered. Can't the town hall hear the people?"
+815|"The town hall loses money every month. Are you driving the city into debt?"
+816|"The city has made great progress lately. What's next?"
+817|Talk about new projects and your vision
+818|Give the credit to the crews and the people
+819|Take a swipe at your rivals
+820|Take responsibility, present a concrete plan
+821|Blame central government and the previous mayor
+822|Dodge the question, go back to success stories
+823|Press Conference · {0}
+824|The microphones are yours
+825|There's a crowd of journalists in front of the town hall. The {0} News reporter asks the first question:<br><br><i>{1}</i>
+826|🎙️ Your Press Officer came prepared: a good outcome is more likely.
+827|🎙️ {0} ({1}{2} happiness)
+828|Your statement was well received
+829|Your statement drew criticism
+830|🎙️ Mayor {0} at the press conference: "{1}." {2} #PressConference
+831|The statement was well received.
+832|It drew criticism on social media.
+833|I liked what the mayor said 👍 #PressConference
+834|Clear words, I respect that. #PressConference
+835|What kind of statement is that? 🤦 #PressConference
+836|All talk, no action! #PressConference
+837|You already held a press conference this year. Wait for the new year.
+838|Collecting data… the chart will appear in a few months.
+839|Election threshold 50%
+840|Bribery Claims Hit the Headlines!
+841|The local paper published documents showing that the town hall took money as "donations" in return for building permits. Social media is in uproar and the opposition calls for your resignation.
+842|Apologise to the public, give it back
+843|Scandal risk drops to zero
+844|Deny everything, call it a "plot"
+845|The risk is halved
+846|Dismiss the planning director as a scapegoat
+847|The risk drops to 1/3
+848|Bribery scandal →
+849|apologised
+850|denied
+851|director dismissed
+852|📰 EXCLUSIVE | Bribery claims at {0} Town Hall! Mayor {1}: {2} #TownHallScandal
+853|"We were wrong, we apologise."
+854|"This is nothing but a plot."
+855|"The director responsible has been dismissed."
+856|While we pay our taxes, they... 😡 #TownHallScandal
+857|Resign now! #Resign #TownHallScandal
+858|This city deserves better 💔 #TownHallScandal
+859|We'll remember this at the election 🗳️ #TownHallScandal
+860|🎉 Published in the official gazette. {0} is now: {1}! The map has grown to {2}×{3}. #{4}{5}
+861|{0} {1} is now: {2}! We're so proud 🥳 #MyTownIsGrowing
+862|Tier Up · Prestige {0}/{1}
+863|{0} is now: {1}!
+864|Your success with population and budget lifted the city to the next tier. Your map has grown to <b>{0}×{1}</b> and new options are unlocked:
+865|Great, carry on!
+866|💰 Budget
+867|📢 Complaints solved
+868|⌛ Complaints missed
+869|🚒 Crises solved
+870|💥 Crises escalated
+871|🌫️ Air quality
+872|🤫 Bribes
+873|Happiness <b>{0}%</b> {1} Promises <b>{2}</b>{3}{4}{5} = Your vote share <b>{6}%</b>
+874|✅ Kept +
+875|❌ Broken
+876|{0} Debate <b>{1}</b>
+877|{0} Voter groups <b>{1}</b>
+878|+ Bonus <b>{0}</b>
+879|City Alliance (Current Mayor)
+880|"Still at Your Service!"
+881|{0} Local Elections · End of Term {1}
+882|Election Night
+883|The polls have closed and the whole city is holding its breath in front of the screens. You need <b>at least 50%</b> of the votes to win. Here is your report card for term {0}:
+884|0% of ballot boxes opened
+885|{0}% of ballot boxes opened
+886|
+887|
+888|🎉 Congratulations! You were re-elected with {0}%!
+889|😞 You stopped at {0}%. The people wanted change.
+890|📤 Share your election report card
+891|Start Term {0} (+{1} victory budget)
+892|Hand Over the Office
+893|{0} election: {1}% of the vote, {2}
+894|won
+895|🗳️ ELECTION RESULTS | Mayor {0} was re-elected with {1}% of the vote! #Election{2}
+896|Still at your service! 🎉 Congratulations, Mayor #Election{0}
+897|🗳️ ELECTION RESULTS | {0} won, the era of {1} is over. #Election{2}
+898|You Lost the Election
+899|On election night you came away with {0}% of the vote. The people wanted change; it's time to hand the office keys to your rival.
+900|📨 Your {0} waiting messages were sent. Thank you!
+901|🐞 Bug
+902|💡 Idea
+903|❤️ I like it
+904|The game is laggy / slow
+905|Money comes in too slowly
+906|Money comes in too fast
+907|The map is small, I run out of space
+908|I didn't understand what to do
+909|The text is small / hard to read
+910|Elections are too hard
+911|The game gets boring after a while
+912|Send Feedback · Version {0}
+913|Let's improve the game together
+914|Tell us anything you miss, want or love. When you tap Send, your message goes straight to the developer.
+915|🔒 Only the game state (version, population, budget, happiness) and your device/browser type are sent with your message. Your name, your city's name and personal details are not sent.
+916|Topic
+917|Your rating
+918|Quick picks (optional)
+919|Your message
+920|E.g. I'd like to be able to upgrade factories too…
+921|📨 Send
+922|📋 Copy the text
+923|Cancel
+924|{0} stars
+925|As thanks for your first feedback, a <b>₺500</b> "Caring Citizen" reward is added to the budget.
+929|Add a topic, a rating or a message.
+930|General
+931|Mayor {0} · {1}{2}
+932|(no message)
+933|Rating: {0}{1} ({2}/5)
+934|Selected:
+935|— Game info (automatic) —
+936|Version: {0} · Tier: {1} · Date: {2} · Term: {3}
+937|Population: {0} · Budget: {1} · Happiness: {2}% · Map: {3}×{4}
+938|📋 Message copied.
+939|Couldn't copy it. Press and hold the text to copy it yourself.
+940|offline
+941|📨 Your feedback was sent to the developer. Thank you!
+942|📶 Couldn't send it right now. Your feedback is saved and will be sent automatically when you're online.
+943|📋 The feedback service isn't ready yet; your message has been saved.
+944|🎖️ Caring Citizen reward: +₺500. Thank you!
+945|A quick question
+946|How do you like the game?
+947|You've finished your first election! Your feedback will shape the next version.
+948|Not now
+949|You can write any time with the 💬 button in the top bar.
+951|Time in office: <b>{0} {0#year|years}</b> · Term {1} · Tier: <b>{2} {3}</b>
+952|Elections won: <b>{0}</b>
+953|Complaints solved: <b>{0}</b> · Missed: <b>{1}</b>
+954|Crises solved: <b>{0}</b> · Escalated: <b>{1}</b>
+955|Bribes accepted: <b>{0}</b> · Refused: <b>{1}</b>
+956|Highest population: <b>{0}</b>
+957|🏛️ Run Again
+958|📤 Share your report card
+959|🏛️ Visit the City Museum
+960|💬 Send feedback about the game
+961|{0} News
+962|Mayor's Press Office
+963|Our city really is getting prettier, thanks to everyone who helped 👏 #MyLovelyCity
+964|An evening walk by the shore... It's lovely living in this city ✨
+965|This time the town hall is really doing its job. Respect.
+966|Buses on time, clean streets. Keep it up! #ThankYouMayor
+967|{place} is a whole new place now, well done Mayor 🙌
+968|A city where I can raise my children safely 💙
+969|Nothing goes right in this city 😤 #Resign
+970|Taxes go up, services don't!
+971|Impossible to reach the town hall, 153 is always busy 📞
+972|See you at the election... 🗳️ #TimeForChange
+973|Rents have gone through the roof, what is the town hall doing? #RentCrisis
+974|Has {place} been forgotten? The same problems for years 😒
+975|The simit seller is on the corner again, a lovely start to the day ☕
+976|Bought tomatoes at the market, prices are sky-high again 🍅
+977|There's no room left to study at the library 📚
+978|{place} neighbours, there's a fair this weekend, come along! 🧁
+979|Walked to work today, traffic was stuck again 🚶
+980|Which café has sockets for working? Any tips? ☕💻
+981|It snowed and the roads are an ice rink ❄️ #Winter
+982|The radiators aren't enough again, we're freezing 🥶
+983|We built a snowman ⛄ The kids are so happy
+984|The gas bill came. I sat down and cried 😭 #Winter
+985|The plum trees are in blossom 🌸 Spring is here!
+986|After the rain the streets turned into lakes 🌧️
+987|Picnic season has opened in the parks 🧺 #Spring
+988|It's boiling, and there's no shade in the parks 🥵 #Summer
+989|There was a concert in the park this evening, it was amazing 🎶
+990|The air conditioners are on, the power bill will be huge ⚡
+991|There's a queue at the ice cream shop 🍦
+992|The leaves are falling, the streets are orange and gold 🍂
+993|Schools are open, traffic is stuck! 🚗 #Traffic
+994|The smell of roasted chestnuts fills the streets 🌰 #Autumn
+995|Another power cut! Everything in the fridge has gone off 😡 #PowerCut
+996|Dinner by candlelight... not romantic, just annoying 🕯️ #PowerCut
+997|I'm stuck in the lift, the power is out! #PowerCut
+998|We can't breathe because of the factory smoke 🏭 #CleanAir
+999|We can't hang the washing outside, it gets covered in soot! #AirPollution
+1000|My child's asthma is back, what is this air? 😷 #CleanAir
+1001|I've been looking for work for 6 months, there are no jobs in this city 😞 #Unemployment
+1002|University is over and there are no jobs. Should we move to a bigger city? #Unemployment
+1003|People are talking about some tenders at the town hall... 👀 #Transparency
+1004|How did that building get a permit, I wonder? 🤔 #PermitGate
+1005|Dinners with developers... those who know, know 🙊
+1006|The air in this city is so clean, take a deep breath 🌿 #CleanAir
+1007|Coffee on the balcony, birdsong and fresh air ☕🐦
+1008|The mayor kept the promise "{0}", bravo 👏 #PromiseKept
+1009|"{0}", the mayor said. Let's see if that promise is kept 🤨 #Promises
+1010|The crew is here, let's see if they fix it 🤞
+1011|Still nobody has done anything!
+1012|{0} {1}: the city is paralysed! {2} {3}
+1013|The crews are out, I hope it's over soon 🙏
+1014|Where is the town hall?! 🚨
+1015|The current mayor has ruined the city!
+1016|A better city is possible!
+1017|We're going from door to door, and people want change.
+1018|Our word is our bond: citizens first!
+1019|Our Mayor {0} met residents in {1} today 🤝
+1020|Services continue without a break in {0}. For complaints, call 153 🙏
+1021|We keep working for our city's future 💪 #{0}
+1022|📊 Latest poll: support for Mayor {0} is {1}%. #Poll
+1023|📈 The population of {0} has reached {1}.
+1024|💼 The town hall's net monthly budget is {0}{1}. Experts {2}.
+1025|praise its financial discipline
+1026|worry about the growing deficit
+1028|Now
+1029|Level
+1030|The 3D map couldn't be opened
+1031|The map images couldn't be loaded
+1032|Simple
+1033|Medium
+1034|High
+1036| Station
+1037| Centre
+1038|Demolish
+1039|50% refund
+1041|🔒 {0} unlocks at the {1} tier.
+1042|There's no more land to buy
+1043|OK
+1044|Your city has reached its largest size, congratulations! You can keep growing by converting houses to apartments and apartments to residence towers.
+1045|The map grows as your city moves up a tier. As a <b>Metropolis</b>, {0} more plots of land go on sale.
+1046|Buy Land · {0}/{1}
+1047|Grow the map {0}×{1} → {2}×{3}
+1048|State land is handed over to the town hall: <b>{0} new lots</b> are added to the right and bottom of the map. You keep them when you move up a tier.
+1049|Price
+1050|Not enough money ({0} short)
+1051|🗺️ Pay {0} and expand
+1052|Land bought: map {0}×{1}
+1053|🗺️ {0} Town Hall bought state land; the city has grown to {1}×{2}. #{3}
+1054|🗺️ The map is now {0}×{1}! The new lots are on the right and at the bottom.
+1055|Empty lot
+1056|No road: build one next to it first
+1057|Next to a factory/plant: noise and pollution
+1058|Area with polluted air
+1059|Next to a park: tax bonus
+1060|Near a school/hospital: happiness
+1061|Suitable
+1062|Too close to houses: it pollutes
+1063|Far from houses: a good spot
+1064|Near houses/pollution: very effective
+1065|Serves the houses
+1066|No houses nearby
+1067|Connected to a road
+1068|Pick a building and tap an empty lot. Buildings must be <b>next to a road</b>.
+1069|<b>Demolish</b> · tap the building you want to remove (50% refund)
+1070|<b>Road</b> · draw by dragging your finger
+1071|<b>{0}</b> · tap a green lot
+1072|{0} {1} is a city landmark and can't be demolished.
+1073|🗑️ Demolished: {0}
+1074|Not enough money! You need {0} more.
+1075|🏗️ Built: {0}{1}
+1076|⚠️ This building has no road access! Build a road next to it.
+1077|has opened
+1078|It looks lovely 😍
+1079|Congratulations 🎉
+1080|At last!
+1081|🛣️ Road · connects your buildings.
+1082|👥 Population capacity
+1083|🏘️ Property tax
+1084|/mo
+1085|💰 Business income
+1086|💼 Jobs
+1087|⚡ Output
+1088|🔧 Upkeep
+1089|🏛️ Landmark of a completed mega project. It can't be demolished and has no upkeep.
+1090|This building can't be upgraded.
+1091|★★ At the highest level!
+1092|🔒 Your city must be a <b>Town</b> for level 3.
+1093|⬆️ Upgrade to level {0} · {1}
+1094|2
+1095|3
+1096|🏗️ Convert to {0} · {1}
+1097|<b>{1} people</b> live on the same lot instead of {0}. The level is kept; power use ({2} → {3} MW) and the need for parks and hospitals go up too.
+1098|apartments
+1099|residence tower
+1100|· 🚫 No road access
+1101|{0}: now level {1}
+1102|⬆️ Level
+1103|⬆️ {0}: now level {1}!
+1104|Urban renewal: {0} → {1}
+1105|🏗️ {0} → {1}: the new building is up!
+1106|Unlocks at the {0} tier
+1107|Remove a building
+1108|Monthly result {0} → {1}
+1109|Crews: {0} · {1} free · {2}/mo
+1110|− Remove
+1111|No staff
+1112|👮🧹🔧🤝 crews handle citizen complaints and 🚒 Emergency Crews handle crises. Each crew is paid {0} a month. If you hire one more: {1}
+1113|🔒 At the {0} tier
+1114|✅ On duty · {0}/mo
+1115|Salary: {0}/mo<br>{1}
+1116|Dismiss
+1117|Rail Network
+1118|Happiness +8, transport +6, ticket income +₺600 a month
+1119|Planning and Survey
+1120|Transport +3
+1121|Digging the Tunnels
+1122|Business income +5%
+1123|Opening the Lines
+1124|Happiness +8, transport +6, +₺600/mo
+1125|City Hospital Complex
+1126|Happiness +10, +4 votes in elections
+1127|Land and Foundations
+1128|Ministry grant +₺3,000
+1129|Construction and Equipment
+1130|Crisis response -20%
+1131|Grand Opening
+1132|Logistics and Port Centre
+1133|+₺2,800 foreign trade income a month, tax +5%
+1134|Shoreline and Breakwater
+1135|Docks and Warehouses
+1136|Port income +₺800/mo
+1137|Customs and Connections
+1138|+₺2,000/mo, tax +5%
+1139|Smart City Infrastructure
+1140|Upkeep of all buildings <b>-10%</b>.
+1141|Green City Movement
+1142|Happiness <b>+4</b>, pollution <b>-20%</b>, business income <b>-5%</b>.
+1143|Tax Reform
+1144|Tax income <b>+8%</b>, happiness <b>-2</b>.
+1145|Tourism Push
+1146|Business income <b>+12%</b>.
+1147|A Caring Town Hall
+1148|<b>+3 votes</b> in elections, complaint rewards <b>+15%</b>.
+1149|Police and Safety
+1150|Crew salaries <b>-15%</b>, complaint time limit <b>+20%</b>.
+1151|Industry Incentives
+1152|Factory income <b>+₺55</b>/factory, pollution <b>+25%</b>.
+1153|Capital of Culture
+1154|Happiness <b>+5</b>, <b>+₺300</b>/mo from festivals.
+1155|Saving Measures
+1156|Building and upgrade costs <b>-12%</b>, happiness <b>-1</b>.
+1157|How will you solve the city's traffic and parking problem?
+1158|We'll make public transport free for a year.
+1159|Budget -₺1,500
+1160|We'll build multi-storey car parks in the neighbourhoods.
+1161|Transport +1
+1162|We'll charge cars for entering the city centre.
+1163|Pollution -5%
+1164|Will you raise taxes to close the budget gap?
+1165|Never! We'll cut waste.
+1166|Budget -5%
+1167|We'll tax big companies more.
+1168|Business income -3%
+1169|A general rise in fees can't be avoided.
+1170|Tax +5%
+1171|Will you increase social aid?
+1172|We'll double the Public Markets and food support.
+1173|Budget -₺1,000
+1174|Instead of aid, we'll create jobs for everyone.
+1175|Business income +2%
+1176|Our budget is tight, current aid is enough.
+1177|Happiness -3
+1178|Your rival accuses you of covering the city in concrete. Your answer?
+1179|We're building new parks and green spaces in every neighbourhood.
+1180|Happiness +1
+1181|Not concrete, but modern renewal and mega projects!
+1182|Building costs -2%
+1183|My rival's claims are pure slander.
+1184|✅ Completed ·
+1185|🏗️ Stage {0}: {1} · <b>{2} {2#month|months}</b> left
+1186|Stage {0}: <b>{1}</b> · {2} · {3} {3#month|months}<br>Stage reward: {4}
+1187|Grand reward: {0}
+1188|Start
+1189|🏗️ Mega Projects · giant goals that take years
+1190|📐 One-off projects
+1191|{0} No empty lot for the landmark. It will appear on the map when you clear one.
+1192|{0} {1} now stands on the map!
+1193|{0}: “{1}” completed
+1194|{0} {1}: “{2}” completed! {3}
+1195|🎊 GRAND OPENING | {0} {1} is open! Mayor {2}: “This is a different city now.” #{3}
+1196|{0} {1} is open, I can't believe it! 😍 #{2}
+1197|🏗️ {0}: stage {1} completed. Next: {2}. #{3}
+1198|Term {0} · Term Privilege
+1199|Choose the vision for your new term
+1200|Your victory has earned you a privilege. Choose <b>one</b> of these cards; its effect lasts for the whole game.
+1201|Term vision: {0}
+1202|{0} {1} chosen!
+1203|📣 Mayor {0} announced the vision for the new term: “{1}”. #{2}
+1204|Live · The Debate Is Over
+1205|According to the polls, the debate's effect is
+1206|{0}{1} votes</b>. These points are added to your vote share on election night.
+1207|Leave the studio
+1208|You won the debate!
+1209|A neck-and-neck debate
+1210|Your rival came out ahead
+1211|📺 The live debate is over. According to the polls, {0} is a step ahead. #Debate
+1212|Election Debate · Question {0}/{1}
+1213|You are facing <b>{0}</b> ({1}). The studio lights are on you and millions are watching.
+1214|{0} · {1}{2} votes
+1215|👏 The audience applauded
+1216|😬 Murmurs in the studio
+1217|✅ Completed (permanent)
+1218|Projects are one-off investments that give the city a permanent bonus.
+1219|No complaints waiting. The city is calm!
+1220|{0} {1} at work…
+1221|Send {0}
+1222|Someone is waiting in the queue; all busy: {0}. You can hire a new crew in <b>Crews</b>.
+1223|<b>{0}</b> on duty, sending the crews for you.
+1224|<b>Can't keep up?</b> Appoint a {0} to send the right crew for you. Salary {1}/mo.
+1225|Respond ›
+1226|If you don't respond: -{0} happiness, -{1} damage
+1227|🚒 Emergency Crew at work…
+1228|🚒 Send Emergency Crew · {0}
+1229|🏗️ Hire a Private Company · {0} (instant)
+1231|({0}/{1} free)
+1232|The feed is loading…
+1234|{0}{1} / mo</i>
+1235|{0}{1}/mo</i>
+1236|Capacity {0} · Jobs {1}</i>
+1237|Election in {0}</i>
+1238|{0} {0#day|days}
+1239|{0} {0#year|years}
+1240|Vote: {0}d
+1241| {0}m
+1242|🚨 <b>{0} {0#DAY|DAYS} TO THE ELECTION!</b> Raise happiness and finish your promises.
+1243|🗳️ <b>{0} {0#day|days}</b> to the election {1}
+1244|· Promises: {0}/{1} kept
+1245|For {0}: {1} population and {2} budget
+1246|Highest tier</i>
+1247|{0} {1} {2} · {3}{4} · term {5}{6}
+1248|Target happiness
+1249|🏠 Tax income
+1250|🌳 Park synergy (included in tax)
+1251|🏭 Business income
+1252|🏗️ Mega project & festival income
+1253|🎁 Start-up grant
+1254|🎁 Village support
+1255|🔧 Upkeep
+1256|🏙️ City services
+1257|🔥 Winter heating
+1258|👷 Crew salaries
+1259|🎖️ Director salaries
+1260|Net / mo
+1261|Unemployment:
+1262|{0}%</b> · Power supply:
+1263|🚫 {0} buildings without a road
+1264|City Alliance
+1265|👥 Voter groups ·
+1266|{0}{1} votes
+1267|{0}% of voters
+1268|Poll {0} · margin of error ±3 · Your vote share = happiness + promise points + voter groups; you need <b>50%</b> to win.{1}
+1269|⚠️ Scandal risk: {0}%/mo
+1270|📜 Your promises for term {0} ·
+1271|❌ Broken
+1272|🤝 You're keeping your word
+1273|✅ Done
+1274|You've already held this year's press conference
+1275|<b>{0} Next tier: {1}</b><br>👥 Population {2} / {3} {4}<br>💰 Budget {5} / {6} {7}
+1276|<b>👑 You're at the highest tier!</b>
+1277|<b>🎁 Easy start:</b> income +{0}%, complaint rewards +{1}%, fewer crises. The support ends in {2} {2#month|months}.
+1278|<b>📈 Difficulty: {0}%</b>. Upkeep +{1}%, public expectations -{2} happiness, crises more often.
+1279|✅ Complaints solved
+1280|⌛ Complaints missed
+1281|🤫 Bribes taken / refused
+1282|Nothing has been recorded yet. Your decisions, crises, elections and big projects are collected here.
+1287|MAYOR'S REPORT CARD
+1288|{0}{1} · Term {2} · {3}
+1289|of the vote, re-elected 🎉
+1290|of the vote, not enough
+1291|public happiness
+1292|🌫️ Air
+1293|🗳️ Elections won
+1294|Voter groups
+1296|The report card couldn't be created.
+1297|I'm the mayor of {0}! {1}. Try it too: {2}
+1298|I {1} the election with {0}% of the vote
+1299|won
+1300|Public happiness is {0}%
+1301|Mayor's Report Card
+1302|Share your report card
+1303|Report card shared
+1304|📥 The report card image was downloaded and the text was copied to the clipboard.
+1306|I'm playing Mayor: City Game. Build your city, handle crises, win the election! Try it too: {0}
+1307|Recommend the game to friends
+1308|📋 The text was copied, paste it to your friend.
+1309|Sharing isn't supported on this device.
+1310|Mayor, we're building this game together with you! 💙 Rate it on Google Play and tell us what you'd like to see. Your ideas guide the next versions.
+1311|⭐ Rate
+1312|Your city grows with you
+1313|Let's improve it together
+1314|Later
+1315|Thank you so much!
+1316|Will you rate us on Google Play too?
+1317|{0}Your rating on the Play Store helps the game reach more people. It takes only a few seconds.
+1318|⭐ Rate on the Play Store
+1319|💬 I'll write my feedback first
+1320|You gave {0} stars.
+1321|Leaving the office?
+1322|Exit the game?
+1323|Your progress is saved; {0} will be waiting for you when you return.
+1324|🏛️ Back to the game
+1325|🚪 Exit
+1326|{0} · Term {1}
+1327|Mayor's report card
+1328|📤 Share (WhatsApp, Instagram…)
+1330|Another building is on this lot now, it can't be undone.
+1331|↩ Undone.
+1332|days
+1333|“Mayor, everyone in the neighbourhood is happy with you and says hello!” — Fatma 🌷
+1334|“The children in the park were cheering your name.” — Ali the park keeper 🎉
+1335|“We shopkeepers did very well this month, thank you!” — Recep the grocer 🛒
+1336|“Things went fine while you were away, but the street light is still out.” — Murat 💡
+1337|“The buses run a little late, I hope you'll take a look.” — Zeynep, student 🚌
+1338|“The market was busy, which is good, but we need parking.” — Kemal, trader 🧺
+1339|“Mayor, where are you? The complaints have piled up!” — Hüseyin, neighbourhood head 📢
+1340|“The rubbish hasn't been collected and the smell is awful.” — Gülsüm 🗑️
+1341|“This can't go on, Mayor, the election is near!” — Hasan from the coffee house 😤
+1342|Welcome back, Mayor
+1343|Meanwhile in {0}…
+1344|You were away from the office for <b>{0}</b>. The town hall crews kept things going:
+1345|📢 Waiting complaints
+1346|😊 Public happiness
+1347|💰 Tax collected
+1348|No income was collected because the budget is in deficit</b>
+1349|📅 Task of the day: {0}
+1350|💰 Collect {0} and continue
+1351|🏛️ Back to work
+1352|{0} went into the budget on your return
+1353|Solve 3 citizen complaints
+1354|Build 5 new buildings (not roads)
+1355|Upgrade 2 buildings
+1356|Build 2 parks
+1357|Lay 8 road tiles
+1358|Raise happiness by 5 points
+1359|Grow the population by 10%
+1360|Solve 1 crisis
+1361|📅 Task of the day complete! +{0} · A new one awaits you tomorrow.
+1362|Task of the day: {0}
+1363|📅 Task of the day complete ✅
+1364|New one tomorrow
+1365|📅 Task of the day: </i>{0} {1}
+1366|Daily office reward
+1367|Drop by the office every day and the rewards grow. If you miss a day, the streak starts over.
+1368|💰 Today's reward
+1369|Take the reward
+1370|Day seven: the grand reward!
+1371| · day
+1372|<b>{0}</b>{1} · day
+1373|❤️ The people's love
+1374|+1 vote in elections</b>
+1375|Daily reward (day {0}): +{1}
+1376|Solve 15 citizen complaints
+1377|Build 20 new buildings (not roads)
+1378|Upgrade 6 buildings
+1379|Build 5 parks
+1380|Grow the population by 30%
+1381|Solve 3 crises
+1382|🏅 Weekly task complete! +{0} · Your badges: {1}
+1383|Weekly task: {0}
+1384|🏅 Weekly task complete ✅
+1385|New one on Monday
+1386|🏅 Task of the week: {0} {1}
+1387|{0} {0#day|days} left · badges: {1}
+1388|A small favour, Mayor
+1389|Will you write a review on Google Play?
+1390|Mayor is made by a tiny one-person studio. Your rating and review help the game reach more people, and we read your suggestions for the next update.
+1391|⭐ Rate and review on Google Play
+1392|Don't ask again
+1393|🏛️ Mayor, your office awaits
+1394|{1} citizen complaints are waiting in {0}. Your daily reward is ready too!
+1395|Your daily office reward is ready. The people of {0} are asking for you!
+1396|📢 Work has piled up in the city
+1397|{0} hasn't seen its mayor for three days. Come back before your reward streak resets!
+1398|🔔 Reminders are on. At most once a day, at 7 pm.
+1399|🔕 Notifications weren't allowed. You can turn them on any time in Settings.
+1400|Tutorial finished, congratulations!
+1401|Shall we tell you when something happens in your city?
+1402|We can send a short reminder at 7 pm when complaints pile up or your daily reward is ready. At most once a day, and you can turn it off any time in Settings.
+1403|🔔 Yes, remind me
+1404|No, thanks
+1405|Pamuk the Lost Cat
+1406|Aunt Ayşe
+1407|Pamuk is missing!
+1408|Aunt Ayşe came to the town hall in tears: “Mayor, Pamuk, my cat of 12 years, has been gone for three days. Please help me!”
+1409|Send the municipal police to look
+1410|Post it on the town hall's account
+1411|It's not the town hall's job
+1412|Aunt Ayşe is hurt. The neighbours are calling the mayor “heartless”.
+1413|Pamuk is found! 🎉
+1414|The municipal police found Pamuk at the top of a tree in the park. The rescue video went viral!
+1415|Give the crew a plaque of thanks
+1416|Everyone is talking about “Operation Pamuk”. Aunt Ayşe brings pastries to the town hall every day 🥧
+1417|A child found Pamuk
+1418|Efe, aged 9, saw the post, found Pamuk in the school garden and took the cat to Aunt Ayşe.
+1419|Give Efe the “Little Hero of the City” award
+1420|Efe's smile at the ceremony made the headlines 📰
+1421|Say thanks by phone
+1422|Efe and Aunt Ayşe are best friends now. So is Pamuk.
+1423|Uncle Hasan's Coffee House
+1424|Hasan from the coffee house
+1425|A 40-year-old coffee house
+1426|The new road goes right through Uncle Hasan's 40-year-old coffee house. “It was my father's, Mayor. Please leave it be.”
+1427|Route the road around it
+1428|Declare it a “historic place”
+1429|Pay compensation, build the road
+1430|The tea is on Uncle Hasan!
+1431|Uncle Hasan invited you to the coffee house. Neighbourhood heads, traders and pensioners are at the table, and everyone has something to say.
+1432|Sit down and listen for hours
+1433|The coffee house is now known as “the Mayor's Table”. They even held a backgammon tournament 🎲
+1434|Tourists discovered the coffee house
+1435|The “historic coffee house” is in the travel guides. There are queues at weekends!
+1436|Set up a souvenir market around it
+1437|Tourists and the coffee house brought the city a new source of income ☕
+1438|Uncle Hasan has moved
+1439|Uncle Hasan reopened the coffee house across town, but he had “Despite the town hall” written on the sign.
+1440|Send flowers to the opening
+1441|The flowers made him smile. The sign is still there, but now he tells it as a joke 🌸
+1442|Ignore it
+1443|The town hall is criticised at the coffee house every evening. They'll remember this at the election.
+1444|The Children Who Want a Pitch
+1445|The Neighbourhood Children
+1446|A letter with 250 signatures
+1447|The local children brought a handwritten letter with 250 signatures: “Dear Mayor, we have nowhere to play football. The cars keep bursting our ball!”
+1448|Let's build a pitch right away
+1449|I promise, soon
+1450|Sorry, there's no budget
+1451|The children pinned the letter to the town hall door, with a huge sad face at the bottom ☹️
+1452|The neighbourhood cup!
+1453|The first “Mayor's Cup” is on at the new pitch. The children want you to be the referee!
+1454|Take the whistle, run the match
+1455|The match ended 7-6. The winners carried you on their shoulders 🏆
+1456|“What about your promise?”
+1457|The children are back, holding a photo of the promise you made.
+1458|I keep my word: build the pitch
+1459|Promise kept. The children named the pitch after you ⚽
+1460|A little more patience
+1461|“The mayor broke the promise” is trending. Children don't forget.
+1462|The Mysterious Donor
+1463|An anonymous donor
+1464|An envelope at the door
+1465|An unsigned envelope was left at the town hall. Inside: ₺5,000 and a note, “A library would suit this city.”
+1466|Accept, promise a library
+1467|Spend it on the budget gap
+1468|We don't know who sent it, return it
+1469|The donation was put in safekeeping. Your honesty won praise.
+1470|The library opens
+1471|The library is ready! An elderly teacher came to the opening, and it turned out that she was the mysterious donor.
+1472|Name the library after her
+1473|The “Nazmiye Teacher's Library” became the city's favourite place 📚
+1474|The donor came forward
+1475|The donor learned that the money went to the budget gap instead of a library, and told a newspaper.
+1476|Apologise and build the library
+1477|The library opened, if a little late, but trust wasn't fully repaired.
+1478|Make no comment
+1479|“Where did the library money go?” became a campaign issue.
+1480|Deniz the Street Musician
+1481|Deniz, musician
+1482|A guitar in the square
+1483|Deniz, a young musician, plays in the square every evening. The crowd loves it, but some traders complain about the noise and the police are about to write a fine.
+1484|Build a small stage for Deniz
+1485|Allow it until 9 pm
+1486|The compromise pleased everyone. The square is packed in the evenings 🎶
+1487|Ban it
+1488|The square went quiet. A little too quiet.
+1489|Deniz is famous! 🌟
+1490|The stage video was watched millions of times, and Deniz wants to give the city a thank-you concert.
+1491|Hold a free concert
+1492|Tens of thousands came. Traders broke records and the whole country is talking about the city 🎤
+1493|Hold a ticketed festival
+1494|The festival brought in money. Deniz promised to come every year.
+1495|Citizen Story · {0} · part {1}
+1496|{0} The story goes on… more in {1} {1#month|months}.
+1497|Story complete · {0}/{1}
+1498|Continue
+1499|months until the next part
+1500|soon
+1501|It started raining, bad luck if you left your umbrella at home ☔
+1502|The roads turned into lakes in this rain, please have a look, Mayor 🌧️
+1503|The parks smell wonderful after the rain 🌿
+1504|Mayor, we're short of power! Some buildings are in the dark. We need a <b>power plant</b> or a <b>wind farm</b>.
+1505|We can't build while the budget is in the red. <b>Letting go of a free crew</b> saves its salary every month, and removing a building returns half its price.
+1506|The budget loses <b>{0}</b> a month. A new <b>factory</b> or <b>market</b> brings income; houses bring tax too.
+1507|Buildings with no road: <b>{0}</b>. They stand idle. Shall we lay a bit of road next to them?
+1508|Mayor, there are {0} houses right next to the factory, complaints are on the way! A <b>park</b> in between would help.
+1509|Complaints waiting: <b>{0}</b>. People ask “where is the town hall?”
+1510|Unemployment is {0}%. Young people need work; let's open a <b>market</b> or a <b>factory</b>.
+1511|Air quality is {0}%. The greens are making banners; we need <b>parks</b> and clean energy.
+1512|<b>{0} {0#month|months}</b> to the election and happiness is {1}%. At this rate we'll lose the office, Mayor!
+1513|{0} are upset with us ({1}%). {2}.
+1514|look at
+1515|There's money in the budget. If we <b>upgrade</b> a house, population and tax go up.
+1516|Empty lots are running out. Shall we turn this into something bigger: {0} → {1}? Just tap the building and choose <b>convert</b>.
+1517|The city is getting cramped and there's money in the budget. Shall we <b>buy land</b> and expand?
+1518|Task of the day: <b>{0}</b>. The reward is {1}!
+1519|All is well, Mayor. The people love you, let's use this chance to grow!
+1520|There were flowers in front of the town hall today. I think we're doing well 🌷
+1521|They speak highly of you at the coffee house. Even Uncle Hasan is happy!
+1522|A quiet day, Mayor. How about a glass of tea and a look at the map?
+1523|Nobody complained today. That must be a record!
+1524|The neighbourhood heads say hello, the city is at peace.
+1525|👇 Here
+1526|Here you are, Mayor, my notes are ready:
+1527|Welcome, Mayor! Here's how the city is doing:
+1528|Mayor, a quick summary:
+1529|Town Hall · Advisor Selin 👩‍💼
+1530|Thanks, Selin
+1531|📍 Show
+1532|Living Quarter
+1533|Industrial Zone
+1534|Industry income +10%
+1535|Trade Centre
+1536|Trade income +10%
+1537|Campus Quarter
+1538|Happiness +1.5
+1562|City Museum
+1563|Your past cities
+1564|Your current city: {0} people{1}
+1565|👥 Record population<b>{0}</b>
+1566|🗳️ Most victories<b>{0}</b>
+1567|⏳ Longest in office<b>{0} {0#year|years}</b>
+1568|<br>⏎{0} · {1} {1#year|years} · term {2} · {3} {3#win|wins} · {4} people · {5} {5#achievement|achievements}{6}{7}⏎{8}
+1569|The museum is still empty. When your time in a city ends (an election, bankruptcy or a new post), the city is added here for good, and you try to beat its records in your next cities.
+1570|you're breaking the record!</b>
+1571|Factory Town
+1572|The chimneys are smoking and people can't breathe. Clean up the town and make it grow.
+1573|Air quality 75%+ and population 450+
+1574|Deep in Debt
+1575|The previous mayor emptied the budget and left. Get the town hall back on its feet without going bankrupt.
+1576|Save up ₺60,000
+1577|After the Earthquake
+1578|The city shook and half the buildings collapsed. Get the people back on their feet.
+1579|Population 700+ and happiness 65%+
+1580|Green Capital
+1581|You're competing for the greenest city in the country award.
+1582|6 parks, air 90%+ and population 600+
+1583|Snap Election
+1584|The council has called a snap election. You have 2 years: win people over and win the vote.
+1585|Win the election in 24 months
+1586|{0} Scenario complete: {1} ✅
+1587|Scenario complete: {0}
+1588|Scenario Complete!
+1589|You reached the goal <b>{0}</b> {0#month|months} early. Reward: <b>+₺5,000</b>. You can keep playing freely in your city.
+1590|Continue
+1591|Time's up
+1592|Goal: {0}. You didn't make it this time, but you can keep playing in your city or try the scenario again.
+1593|🔁 Play the scenario again
+1594|🏛️ Continue in free play
+1595|New Post
+1596|How would you like to start?
+1597|🌾 Free play
+1598|From a small village to a metropolis: the classic career.
+1599|🔥 Tough term
+1600|Belt-tightening, a crisis zone, demanding people… and bigger rewards.
+1601|{0} <b>Goal:</b> {1} · {2} months
+1602|Game Settings
+1603|💾 Export your save: copy this code and keep it somewhere safe (handy when you change phones)
+1604|📋 Copy the code
+1605|📥 Import a save: paste the code you copied before
+1606|Paste your save code…
+1607|Load the save
+1608|❓ How to play
+1609|⏭️ Skip the year
+1610|Jumps to the start of the next year.
+1611|💬 Send feedback and ideas
+1612|A bug, a wish or something you like: it goes straight to the developer.
+1613|📲 Recommend the game to friends
+1614|Share it on WhatsApp, Instagram or any app you like.
+1615|↺ Start a new game
+1616|All people, institutions, parties, news and social media posts in this game are entirely fictional and have no connection to real people or organisations. The game collects no personal data; when you send feedback, only your message and the game state (version, tier, device type) reach the developer. · Version {0} · Yılmaz Creative
+1617|🔊 Sound effects: On
+1618|🔇 Sound effects: Off
+1619|📳 Vibration: On
+1620|📴 Vibration: Off
+1621|Tells you when work piles up in your city and when your daily reward is ready.
+1622|🔔 Reminders: On
+1623|🔕 Reminders: Off
+1624|🌗 Theme: Automatic (light by day, dark in the evening)
+1625|☀️ Theme: Always light
+1626|🌙 Theme: Always dark
+1627|🖼️ Graphics: {0}
+1628|If your phone gets hot or stutters, choose a lower option.
+1629|Automatic ({0})
+1630|📋 Save code copied.
+1631|Couldn't copy it. Press and hold the code to copy it yourself.
+1632|📥 Save loaded. Welcome back, Mayor!
+1633|This code isn't a valid save.
+1634|Welcome, Mayor
+1635|Mayor's name
+1636|E.g. Alex Hill
+1637|City name
+1638|E.g. Greenvale
+1639|Build your city and keep people happy. In 5 years there will be an <b>election</b>.
+1640|🗳️ An <b>Election Night every 5 years</b>: with <b>50% happiness or more</b> you stay in office.
+1641|🛣️ All buildings must be <b>next to a road</b>. 🌦️ Seasons affect income, costs and power.
+1642|📢 Send the <b>right crew</b> to complaints (👮 🧹 🔧 🤝). 🚨 Send a 🚒 emergency crew or a private company to crises.
+1643|🎯 Complete the <b>tasks</b> above the map and earn 🏆 achievements and titles. 📰 A headline sets the mood of each new year.
+1644|☎️ Appoint a <b>Complaints Desk Chief</b> to send the right crew to complaints for you.
+1645|🎖️ Appoint directors for bonuses and use 📐 projects for permanent improvements.
+1646|🤫 Bribes bring quick money but carry the risk of a <b>scandal</b>.
+1647|🌾→🏘️→🏙️→🌆 As population and budget grow, the city moves up a tier and the map expands.
+1648|📜 Each term you make 3 <b>election promises</b>: kept ones win votes, broken ones lose them.
+1649|🌫️ Factories pollute their surroundings; keep houses away and put parks in between. Check with the <b>Pollution</b> button on the map.
+1650|💼 Set housing, trade and industry taxes separately. 🎙️ You can hold one press conference a year.
+1651|⏳ Careful: some decisions come back to you <b>years later</b>.
+1652|Take Office
+1653|All people, institutions and parties in the game are fictional.
+1654|🏛️ A new era at {0} Town Hall! Mayor {1} has taken office. The first election is in 5 years. #NewEra
+1656|Saved ✓
+1657|⚠️ The game couldn't be saved! Your device may be full. You can export your save in Settings.
+1658|invalid save
+1659|🛟 The save file was damaged; the last backup was restored.
+1661|⚠️ The save couldn't be read, a new game was started. (The old save wasn't deleted, it's kept separately.)
+1662|Belt-Tightening
+1663|Starting budget ₺3,500, the start-up grant is halved.
+1664|Crisis Zone
+1665|Crises come 40% more often.
+1666|Demanding People
+1667|People expect more from the start: happiness −6.
+1668|Tough Term · election victories: {0}
+1669|How shall we start the new post?
+1670|Choose challenges if you like. Each one adds a <b>+25% victory budget</b> when you win an election, and winning with at least one unlocks the <b>🔥 Tough Mayor</b> achievement.
+1671|🔥 Start with {0} challenges
+504|What matters to them: jobs, unemployment and housing tax
+506|What matters to them: trade tax, markets/malls and power cuts
+508|What matters to them: hospitals, parks, unsolved complaints and peace
+510|What matters to them: air quality, parks, clean energy and factories
+1372|<b>{0}</b>Day {1}
+1672|🏛️ Normal start
+1673|Are you sure?
+1674|Your current city and all your progress will be deleted. This can't be undone.
+1675|Yes, start the new post
+1676|Moved to a new post
+1677|Tough term:
+1678|Scenario started:
+1679|Scenario
+1680|<b>Goal:</b> {0}<br><b>Time:</b> {1} months
+1681|Take office
+1683|⏭ Skipped to {0} · Budget {1}{2} · {3} problems left unsolved
+1685|{0} {1}: team expanded.
+1686|{0} {1} appointed!
+1687|📌 Appointment: {0} Town Hall has a new {1}. #TownHall
+1688|{0} dismissed.
+1689|{0}: “{1}” started
+1690|{0} {1}: “{2}” started ({3} months).
+1691|🏗️ Stage {2} of the {1} project has started in {0}: {3}. #{4}
+1692|Project completed: {0}
+1693|{0} {1} completed!
+1694|🎊 The {1} project is complete in {0}! Mayor {2} opened it. #{3}
+1695|{0} {1} looks wonderful! Our taxes are finally doing some good 👏
+1699|Tutorial skipped. Good luck, Mayor!
+1701|Your Term Had Ended
+1702|Your time in office ended in your last game. You can take up a new post.
+1703|💾 Your city has been loaded. Carry on where you left off!
+bir saatte⇒within an hour
+hemen⇒right away
+Mutluluk {0}{1}⇒Happiness {0}{1}
+🎖️ Yeni unvan: {0} {1}⇒🎖️ New title: {0} {1}
+🎲 Riskli: %{0} ihtimalle +{1}, aksi halde {2}⇒🎲 Risky: {0}% chance of +{1}, otherwise {2}
+Skandal · {0}⇒Scandal · {0}
+(Sen)⇒(You)
+servis yok⇒no service
+Cihaz: {0}⇒Device: {0}
+Oyun Bitti · {0}⇒Game Over · {0}
+Haritan <b>{0}×{1}</b>. {2}⇒Your map is <b>{0}×{1}</b>. {2}
+Seviye {0}⇒Level {0}
+· Kirlilik: {0}⇒· Pollution: {0}
+Yeni {0} {1}! {2} #{3}⇒The new {0} {1}! {2} #{3}
+hizmete girdi⇒is open now
+Seviye {0}{1}{2}⇒Level {0}{1}{2}
+Ata · {0}⇒Appoint · {0}
+Ek etki: {0}⇒Extra effect: {0}
+Maliyet: {0}⇒Cost: {0}
+Oy: {0}y{1}⇒Vote: {0}y{1}
+zirve</i>⇒top</i>
+{0} · Harita {1}×{2}⇒{0} · Map {1}×{2}
+kaybettim⇒lost
+{0} dakika⇒{0} min
+{0} saat⇒{0} h
+{0} gün⇒{0} d
+{0} dk⇒{0} min
+{0}. gün⇒Day {0}
+{0} Hikâye: {1}⇒{0} Story: {1}
+serbest oyun⇒free play
+{0} Senaryo: {1} {2}⇒{0} Scenario: {1} {2}
+Atama: {0}⇒Appointed: {0}
+B⇒K
+ve⇒and
+Dil / Language⇒Language
+Başkan {0}⇒Mayor {0}
+@{0}haber⇒@{0}news
+@{0}bld⇒@{0}hall
+{0} · {1}. dönem · {2}⇒{0} · Term {1} · {2}
+1233|{0}₺{1} M

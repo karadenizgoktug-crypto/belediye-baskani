@@ -1,0 +1,1623 @@
+1|Maire
+2|Maire : gestion de ville
+4|Maire : jeu de ville
+5|Musique oui/non
+6|▶ Prendre ses fonctions
+7|: gestion de ville
+8|Pause (Espace)
+9|Pause
+10|Lent
+15|Changer la vitesse du jeu
+16|Passer au début de l'année suivante
+17|Passer l'année
+18|Passer l'année
+19|Sauvegarde automatique
+20|Envoyez-nous vos avis et vos idées
+21|Donner son avis
+22|Comment jouer ?
+23|Réglages
+24|Nouvelle partie
+25|Nouvelle partie
+26|Budget
+27|0 / mois
+28|Population
+29|Capacité 0
+30|Énergie (MW)
+31|Janvier 2026
+32|Hiver
+33|Élection dans 5 ans
+34|Satisfaction
+35|Rang de la ville
+36|Village
+37|🏗️ Bâtir
+38|👷 Équipes
+39|🎖️ Chefs
+40|📐 Projets
+41|🚨 Cellule de crise
+42|🗺️ Plan de la ville
+43|Choisissez un bâtiment et touchez un terrain libre. Les bâtiments doivent être
+44|au bord d'une route
+45|.
+46|✕ Annuler
+47|Afficher la carte de pollution de l'air
+48|Pollution
+49|Ajouter un nouveau terrain à la carte
+50|Acheter un terrain
+51|Terrain
+52|Dézoomer
+53|Zoomer
+54|Plan de la ville
+55|🏗️ Votre ville se prépare…
+56|Construire
+57|🚫 Pas de route
+58|❗ Plainte
+59|🔴 Zone de crise
+60|Gris : pas assez d'énergie
+61|😊 Ce qui joue sur la satisfaction
+62|💼 Impôts et budget mensuel
+63|🏠 Logement
+64|🏬 Commerce
+65|🏭 Industrie
+66|L'impôt sur le logement joue sur la satisfaction et les arrivées, celui sur le commerce un peu sur la satisfaction, celui sur l'industrie sur l'intérêt des investisseurs. 10 % est neutre.
+67|📊 Sondages et promesses
+68|Tenir une conférence de presse par an
+69|🎙️ Conférence de presse
+70|🌦️ Saison et records
+71|📖 Journal de la mairie
+72|20 derniers faits
+73|🏆 Succès et titre
+74|Vos anciennes villes et vos records
+75|🏛️ Musée de la ville
+76|Partager une carte résumé de votre ville
+77|📤 Bilan du maire
+78|📈 Histoire de la ville
+79|👥 Population
+80|😊 Satisfaction
+81|💰 Budget
+82|🌫️ Qualité de l'air
+83|📢 Plaintes des habitants
+84|📱 Fil de la ville · Direct
+85|● DIRECT
+86|Humeur
+87|Carte
+88|Gestion
+89|Alertes
+90|Fil
+91|Bilan
+92|↩ Annuler
+93|Janvier
+94|Février
+95|Mars
+96|Avril
+97|Mai
+98|Juin
+99|Juillet
+100|Août
+101|Septembre
+102|Octobre
+103|Novembre
+104|Décembre
+105|Le chauffage augmente la consommation de <b>30 %</b> et le déneigement l'entretien de <b>15 %</b>, plus un coût de chauffage par habitant. Les parcs attirent moins.
+106|Printemps
+107|Plus de monde s'installe en ville (croissance <b>+30 %</b>). Tout le monde est de bonne humeur : satisfaction <b>+2</b>.
+108|Été
+109|Les climatiseurs tournent : énergie <b>+12 %</b>. Tout le monde veut des parcs : leur effet est <b>×1,5</b> et les villes sans verdure étouffent (<b>-3</b>). Le tourisme rapporte <b>+5 %</b> d'impôts.
+110|Automne
+111|Saison des impôts : recettes <b>+8 %</b>. La rentrée des classes charge la circulation.
+112|Bourg
+113|Ville
+114|Métropole
+115|Route
+116|Relie les bâtiments
+117|Transport ↑
+118|Maison
+119|+45 habitants
+120|Impôts
+122|Marché
+123|+₺120/mois
+124|14 emplois
+125|Ne pollue pas
+126|Parc / Espace vert
+127|Satisfaction ↑↑
+128|Purifie l'air
+129|×1,5 en été
+130|Usine / Entreprise
+131|+₺260/mois
+132|35 emplois
+133|Pollue les environs
+135|Centrale électrique
+137|8 emplois
+138|Pollue un peu
+139|Immeuble
+140|+110 habitants
+142|École
+143|Satisfaction ↑
+144|Arrivées ↑
+145|20 emplois
+146|Centre commercial
+147|+₺200/mois
+148|45 emplois
+150|Parc éolien
+152|Énergie propre
+153|Tour d'habitation
+154|+240 habitants
+156|Hôpital
+157|70 emplois
+158|Technopôle
+159|+₺650/mois
+160|90 emplois
+161|Zéro pollution
+162|Station de métro
+163|Transport ↑↑
+164|Stade
+165|Satisfaction ↑↑↑
+166|+₺250/mois
+167|Centrale géothermique
+169|Mairie
+170|Votre conseillère est ici
+171|Gare centrale
+172|Monument d'un grand projet
+173|Campus hospitalier
+174|Centre portuaire et logistique
+175|Centre financier
+176|+₺1 600/mois
+177|150 emplois
+179|Police municipale
+180|Équipe de propreté
+181|Équipe de voirie
+182|Services sociaux
+183|Équipe d'urgence
+184|Direction de la voirie
+185|Routes <b>50 %</b> moins chères, autres chantiers <b>15 %</b>. Les équipes de voirie vont 30 % plus vite.
+186|Porte-parole
+187|Réduit de <b>40 %</b> l'effet des mauvaises nouvelles. Apaise les réseaux sociaux.
+188|Direction de la police municipale
+189|La police municipale va <b>40 %</b> plus vite, récompenses des plaintes <b>+25 %</b>.
+190|Bureau des plaintes
+191|<b>Envoie de lui-même la bonne équipe</b> libre à chaque plainte. Si toutes sont occupées, la plainte attend son tour.
+192|Direction des finances
+193|Recettes d'impôts <b>+12 %</b>.
+194|Coordination des secours
+195|Les interventions de crise coûtent <b>35 %</b> de moins, les secours vont <b>40 %</b> plus vite.
+196|Direction de l'énergie
+197|La consommation d'énergie de la ville baisse de <b>15 %</b>.
+198|Allô Mairie 153
+199|Le délai pour résoudre une plainte augmente de <b>35 %</b>.
+200|Rénovation de la grand-place
+201|Satisfaction <b>+4</b> pour toujours.
+202|Ligne de transport public
+203|Transport <b>+4</b> pour toujours.
+204|Zéro déchet et recyclage
+205|La pollution de l'industrie et des centrales baisse de <b>35 %</b>.
+206|Circulation intelligente
+207|Transport <b>+5</b>, recettes des entreprises <b>+8 %</b>.
+208|Parc des expositions
+209|Toutes les recettes des entreprises <b>+15 %</b>, impôts <b>+5 %</b>.
+210|Forêt urbaine
+211|Satisfaction <b>+6</b> pour toujours, effet de la pollution réduit de <b>15 %</b>.
+212|Des étals sans permis bloquent le trottoir
+213|Il y a une construction illégale dans le quartier
+214|Un établissement met la musique à fond en pleine nuit
+215|Des voitures garées sur le trottoir bloquent le passage
+216|Une entreprise travaille sans autorisation
+217|Un commerce pratique des prix abusifs, sans étiquettes
+218|Des enseignes illégales couvrent les façades
+219|Les poubelles ne sont pas ramassées depuis des jours
+220|Les rues sont très sales après le marché
+221|Des gravats ont été déversés sur un terrain vide
+222|Les conteneurs débordent, l'odeur est insupportable
+223|Les bouches d'égout sont bouchées par les feuilles
+224|Un nid-de-poule profond abîme les voitures sur la grand-rue
+225|Les lampadaires sont éteints depuis des semaines
+226|L'égout a débordé, la rue est un lac
+227|Le trottoir devant l'école est cassé
+228|Le feu du carrefour est en panne
+229|Une personne âgée vivant seule a besoin d'aide
+230|Des animaux errants ont faim
+231|Une personne sans abri dort dans le froid
+232|Il n'y a pas de rampe pour les personnes handicapées
+233|Une famille dans le besoin demande une aide alimentaire
+234|#OùEstLaPolice
+235|#PoubellesPleines
+236|#RéparezNosRues
+237|Fortes chutes de neige
+238|Les grands axes sont fermés, les ambulances ne passent plus. Il faut des équipes de salage et de déneigement.
+239|Verglas et carambolage
+240|Quatorze voitures se sont percutées sur le périphérique à cause du verglas. Il y a des blessés.
+241|#AlerteVerglas
+242|Rupture de la conduite d'eau
+243|La conduite principale a cédé. Trois quartiers sont sans eau et les rues sont inondées.
+244|#SansEau
+245|Fuite de gaz
+246|Une conduite de gaz a été percée pendant des travaux. La zone est évacuée !
+247|#FuiteDeGaz
+248|Inondation
+249|La rivière a débordé après de fortes pluies. Passages souterrains et sous-sols sont sous l'eau.
+250|Canicule
+251|Le thermomètre affiche 43 °C. Les personnes âgées sont en danger, il faut des salles rafraîchies.
+252|#Canicule
+253|Feu de forêt près de la ville
+254|Poussé par le vent, l'incendie avance vers les quartiers nord !
+255|#FeuDeForêt
+256|Grave accident au carrefour
+257|Un bus et un camion sont entrés en collision, le centre-ville est paralysé.
+258|#ToutEstBloqué
+259|Incendie au poste électrique
+260|Un incendie au poste électrique a plongé la moitié de la ville dans le noir.
+261|#PanneDeCourant
+262|Séisme modéré
+263|Un séisme de magnitude 5,4 a semé la panique. Il faut vérifier les dégâts et installer des tentes.
+264|Une tour sur l'espace vert
+265|Un promoteur connu veut bâtir une tour de 14 étages sur un terrain réservé à un parc. Une enveloppe fermée reste sur le bureau : « une aide pour votre campagne ».
+266|Prendre l'enveloppe, accorder le permis
+267|Refuser et montrer la porte
+268|Prévenir la justice
+269|Ignorer le rapport écologique
+270|Un groupe offre un don généreux à la mairie si le mauvais rapport écologique de sa nouvelle usine est « oublié ».
+271|Accepter le don, autoriser l'usine
+272|N'autoriser que dans le respect de la loi
+273|Certainement pas
+274|Amnistie pour les étages illégaux
+275|Des promoteurs demandent l'amnistie de leurs étages illégaux contre une « taxe ». Les ingénieurs disent que les immeubles ne résisteraient pas à un séisme.
+276|Accorder l'amnistie, encaisser les taxes
+277|Démolir les étages illégaux
+278|Autoriser s'ils sont renforcés
+279|Un marché de goudron douteux
+280|Une entreprise offre un gros don à « votre association » contre le marché du goudron. Son offre dépasse de 40 % le prix normal.
+281|Attribuer le marché, prendre le don
+282|Lancer un appel d'offres ouvert
+283|Hôtel de luxe sur la côte
+284|Un investisseur étranger veut un hôtel de luxe avec plage privée sur la côte publique. La mairie recevrait un don « pour les formalités ».
+285|Accorder le permis, prendre le don
+286|La côte est à tous, refuser
+287|Autoriser si la plage reste publique
+288|Un poste pour la famille
+289|Une personne influente du parti veut un haut poste à la mairie pour un proche. En échange, elle promet des « fonds en plus » du ministère.
+290|Accorder le poste
+291|Le mérite avant tout
+292|La hausse des tickets
+293|Avec la hausse du carburant, le prix des transports devrait augmenter. Les habitants protestent.
+294|Pas de hausse, la mairie paie
+295|Exempter élèves et retraités
+296|Augmenter les tarifs
+297|Festival de la ville
+298|Le service culturel propose un grand festival de musique et de cuisine pour l'été.
+299|Organiser un festival grandiose
+300|Un petit événement avec des sponsors
+301|Pas de festival cette année
+302|Grève des agents municipaux
+303|Les négociations bloquent et les agents ont cessé le travail. Les poubelles commencent à s'entasser.
+304|Accepter toutes les demandes
+305|Trouver un juste milieu
+306|Faire appel à un prestataire
+307|Une subvention pour la ville
+308|L'agence de développement régional a réservé une subvention à votre ville. À vous de choisir son usage.
+309|La verser au budget
+310|Aide sociale
+311|Créer un nouveau parc
+312|De nouveaux arrivants
+313|Une crise économique dans la région voisine pousse des centaines de familles à s'installer chez vous.
+314|Ouvrir les portes
+315|Accueillir peu à peu
+316|Refuser
+317|Un refuge pour les animaux
+318|Les amis des animaux ont réuni des signatures pour un refuge moderne et des points de nourriture.
+319|Construire le refuge
+320|Travailler avec les bénévoles
+321|Pas de budget
+322|Un toit pour la nouvelle professeure
+323|Elif, la nouvelle professeure, cherche un logement. Le toit de l'ancienne maison fuit, mais les murs sont solides. Les enfants ont déjà écrit « Bienvenue » sur la porte.
+324|Rénover joliment la maison
+325|S'y mettre tous, avec les voisins
+326|Pas dans le budget cette année
+327|La fontaine de nos grands-parents
+328|La fontaine centenaire de la place est à sec. Rıza, tailleur de pierre, dit : « Elle chantera de nouveau. » Une entreprise propose un kiosque à louer à sa place.
+329|Restaurer la fontaine à l'identique
+330|Remettre seulement l'eau
+331|Installer un kiosque, toucher le loyer
+332|Un tracteur partagé
+333|Les agriculteurs veulent un tracteur à utiliser à tour de rôle. « Nous payons le carburant, la mairie le tracteur », disent-ils.
+334|La mairie achète le tracteur
+335|La coopérative paie la moitié
+336|Louer le tracteur de la mairie
+337|La demande des apiculteurs
+338|Les apiculteurs veulent de la lavande et du thym au bord des routes, sans désherbant. « Ça sent bon et le miel sera abondant », disent-ils.
+339|Fleurir les bords de route
+340|Essayer dans une rue
+341|Laisser ainsi pour l'instant
+342|La bibliothèque sur roues
+343|Nermin, bibliothécaire à la retraite, veut remplir un vieux minibus de livres et faire le tour des quartiers.
+344|Rénover le minibus, remplir les étagères
+345|Lancer une collecte de livres
+346|Vendre le minibus pour le budget
+347|Un mariage sur la place
+348|Ayşe et Murat veulent se marier sur la place où ils se sont rencontrés. Les musiciens sont prêts, tous attendent la mairie.
+349|Décorer la place, c'est la mairie qui offre
+350|Prêter la place gratuitement
+351|Louer la place
+352|Un tournage en ville
+353|Une équipe de série veut tourner dans vos rues. Quelques-unes fermeront deux semaines, mais tout le monde rêve d'être figurant.
+354|Autoriser au tarif plein
+355|Moins cher, avec nos figurants
+356|Garder les rues tranquilles
+357|La colline aux luges
+358|Il a neigé et les enfants ont filé vers la pente avec des bassines. Les familles veulent une piste sûre et un coin boissons chaudes.
+359|Créer la piste et le coin boissons
+360|Fermer seulement la pente aux voitures
+361|Saler d'abord les routes
+362|Fête des récoltes
+363|Cette année, les pommiers croulent sous les fruits. Les producteurs veulent une fête sur la place, avec confitures et sirop de raisin.
+364|La mairie organise la fête
+365|Installer des étals, petit loyer
+366|Pas cette année
+367|La santé à domicile
+368|Zeynep, infirmière, veut prendre la tension des personnes âgées chez elles. Il lui faut juste une voiture et un peu de matériel.
+369|Fournir la voiture et le matériel
+370|Commencer par un jour par semaine
+371|Reporter pour l'instant
+372|Des cigognes sur le poteau
+373|Ce printemps, les cigognes ont fait leur nid sur un poteau électrique. Les voisins les ont déjà nommées Hacı et Leyla.
+374|Installer un mât à nid à côté
+375|Sécuriser le poteau
+376|Laisser faire la compagnie d'électricité
+377|Un arbre pour chaque bébé
+378|Des familles proposent de planter un arbre pour chaque naissance. Un terrain vide pourrait devenir un petit bois.
+379|Créer le bois, planter les arbres
+380|Donner les arbres aux familles
+381|Louer le terrain comme parking
+382|Un toit pour le marché
+383|Quand il pleut, les marchands couvrent leurs étals de plastique. Un beau toit protégerait tout le monde.
+384|Construire un toit en bois
+385|Partager les frais avec les marchands
+386|Augmenter le loyer des étals
+387|La piste cyclable
+388|Les élèves veulent aller à l'école à vélo. La piste supprimerait une rangée de places dans la grand-rue, les commerçants s'inquiètent un peu.
+389|La faire le long de la grand-rue
+390|Passer par les petites rues
+391|Garder les places de parking
+392|Le vieux cinéma en plein air
+393|L'écran du cinéma fermé est toujours debout. Kemal, le projectionniste, garde chez lui le projecteur, brillant comme neuf.
+394|Rouvrir le cinéma
+395|Projeter des films quelques soirs d'été
+396|Louer le terrain
+397|L'atelier fait main
+398|Des femmes ont fondé une coopérative pour vendre leurs tricots et leurs créations. Elles cherchent un atelier.
+399|Offrir un atelier et une boutique
+400|Offrir un étal gratuit au marché
+401|Proposer un local à loyer modéré
+402|Notre équipe est en finale
+403|L'équipe amateur est en finale pour la première fois depuis des années. Le match est loin et tous les supporters veulent y aller.
+404|La mairie fournit les bus
+405|Installer un écran géant sur la place
+406|Envoyer un message d'encouragement
+407|Musiciens de rue
+408|De jeunes musiciens veulent jouer dans la rue commerçante. Les commerçants sont ravis, mais les voisins se couchent tôt.
+409|Construire une petite scène
+410|Autoriser jusqu'à huit heures du soir
+411|Garder la rue calme
+412|Un atelier d'idées pour les jeunes
+413|Des étudiants veulent transformer le vieil entrepôt en espace de travail partagé. « Des tables et Internet, nous faisons le reste », disent-ils.
+414|Rénover tout l'entrepôt
+415|Fournir tables et Internet
+416|Louer l'entrepôt à une entreprise
+417|Le bus de nuit
+418|Soignants, boulangers et serveurs ont du mal à rentrer la nuit. Ils demandent une ligne de nuit.
+419|Rouler toutes les nuits
+420|Le week-end seulement
+421|Les lignes de jour suffisent
+422|Des panneaux solaires sur les toits
+423|Les ingénieurs proposent des panneaux solaires sur les écoles. Cher la première année, puis plein de soleil.
+424|Équiper toutes les écoles
+425|Essayer sur une école
+426|Louer les toits à la publicité
+427|La lettre d'une ville jumelle
+428|Une ville lointaine au bord de la mer veut se jumeler. Des dessins d'enfants accompagnent la lettre.
+429|Échanger des séjours d'enfants
+430|Signer un accord commercial
+431|Écrire une lettre aimable
+432|De la couleur sur les murs gris
+433|Des artistes veulent peindre l'histoire de la ville sur les murs gris. Une agence de publicité veut les mêmes murs.
+434|Les murs aux artistes
+435|Moitié art, moitié publicité
+436|Tout à la publicité
+437|Les Jeux de la jeunesse
+438|Les jeux des jeunes sportifs du pays cherchent une ville hôte. La vôtre est en tête de liste.
+439|Accueillons-les
+440|Prendre seulement la natation
+441|Laisser une autre ville le faire
+442|La classe d'Elif
+443|Les élèves d'Elif, dont vous avez rénové la maison, ont gagné le concours de culture générale. Ils veulent vous montrer la coupe en premier.
+444|Acheter des livres pour la classe
+445|Fêter la coupe ensemble
+446|On ne parle que de la fontaine
+447|Votre fontaine restaurée fait la une d'un magazine de voyage. Les visiteurs prennent des photos et les commerces revivent.
+448|Remettre une plaque de remerciement à Rıza
+449|Le prix du Miel d'or
+450|Le miel de vos routes fleuries est le meilleur du pays. Le premier pot est posé sur votre bureau.
+451|Organiser une fête du miel
+452|Planter d'autres fleurs avec les gains
+453|De l'atelier au monde
+454|L'atelier que vous avez accueilli a reçu une commande de l'étranger. La coopérative donne à la ville une part de ses premiers gains.
+455|Verser le don au budget
+456|En faire un coin pour les petits
+457|Un succès né dans l'entrepôt
+458|L'application créée par les jeunes de votre entrepôt fait un carton. Ils fondent leur entreprise ici.
+459|Leur souhaiter la bienvenue
+460|Le soleil a payé la facture
+461|Les panneaux des écoles ont couvert la facture d'électricité cette année, et même rapporté un peu.
+462|Verser le gain au budget
+463|Créer des labos pour les écoles
+464|L'héritage des Jeux
+465|Depuis les Jeux, les salles de sport sont pleines. Les visiteurs parlent encore de la ville.
+466|Verser l'argent du tourisme au budget
+467|Ouvrir gratuitement les salles aux enfants
+468|La tour a provoqué l'inondation
+469|La tour autorisée sur l'espace vert a rétréci le lit de la rivière. Les sous-sols sont inondés et les habitants accusent la mairie.
+470|Indemniser, réparer le lit de la rivière
+471|Accuser le promoteur
+472|Un immeuble aux étages illégaux s'effondre !
+473|Un immeuble légalisé par l'amnistie s'est effondré lors d'une petite secousse. Tout le pays vous regarde.
+474|Contrôler tous les immeubles amnistiés
+475|Nier toute responsabilité
+476|Prix de la ville résistante
+477|Votre décision de démolir les étages illégaux a payé : le ministère donne à la ville le titre de « Ville résistante » et une subvention.
+478|Accepter le prix
+479|Le festival attire les touristes
+480|Votre grand festival a fait la une nationale, le tourisme bat des records cette année.
+481|Verser l'argent du tourisme au budget
+482|Faire du festival une tradition
+483|Ville amie des animaux
+484|Grâce à votre refuge, la ville est élue « Amie des animaux » et le nombre de bénévoles a doublé.
+485|Fêter les bénévoles
+486|Le goudron n'a tenu qu'un hiver
+487|Le goudron du marché douteux est plein de trous après un seul hiver. Il faut refaire les routes.
+488|Refaire les routes
+489|Reboucher et faire avec
+490|Votre honnêteté à la une
+491|La personne dont vous aviez refusé le pot-de-vin a été arrêtée lors d'une enquête. Tout le monde sait que vous avez dit non.
+492|Faire une déclaration à la presse
+493|Atteindre {0} parcs/espaces verts
+494|Atteindre {0} habitants
+495|Économiser {0}
+496|Résoudre 25 plaintes pendant le mandat
+497|Dépasser 70 % de satisfaction
+498|Garder l'air au-dessus de 85 %
+499|Ne jamais accepter de pot-de-vin
+500|Ne laisser aucune crise s'aggraver
+501|Amener la ville au rang : {0}
+502|Atteindre {0} écoles
+503|Ouvriers
+504|Ce qui compte : emplois, chômage et impôt sur le logement
+505|Commerçants
+506|Ce qui compte : impôt sur le commerce, marchés et coupures de courant
+507|Retraités
+508|Ce qui compte : hôpitaux, parcs, plaintes en attente et tranquillité
+509|Écologistes
+510|Ce qui compte : air, parcs, énergie propre et usines
+511|⚠️ {0} {1} : ils se détournent de vous ({2} %)
+568|Parti du Renouveau
+569|La Voix du peuple
+570|Avenir vert
+571|Sans parti
+572|Le changement, maintenant !
+573|Mairie transparente, ville heureuse
+574|L'humain et la nature d'abord
+575|Une mairie sans dettes
+576|Des services pour chaque quartier
+577|La ville des jeunes
+578|Debout, ensemble
+579|Air pur, politique propre
+580|M
+581|Alex
+582|Valverte
+583|Base
+584|Attentes des habitants
+585|Qualité de vie (parcs, écoles, hôpitaux…)
+586|Industrie et bruit
+587|Pollution près des logements
+588|École et hôpital à proximité
+589|Identité des quartiers
+590|Logements collés aux usines/centrales
+591|Impôts
+592|Réseau de transport
+593|Coupures de courant
+594|Chômage
+595|Plaintes en attente
+596|Crises en cours
+597|Saison ({0})
+598|Une de l'année
+599|Projets permanents
+600|Derniers événements
+601|Aide au développement : +{0}
+602|Aide au développement
+603|{0} d'aide sont arrivés
+604|Votre budget était tombé à {0}. La préfecture a effacé la dette et laissé <b>{1}</b> pour repartir. Cette aide n'est donnée qu'une fois.
+605|Recettes du mois
+606|Salaires : équipes et direction
+607|Entretien et services
+608|Résultat du mois
+609|Merci, au travail
+610|<b>Qu'est-ce qui remplit la caisse ?</b> {0}
+611|{0} {1} : environ +{2} par mois ({3})
+612|{0} {1} est là !
+613|{0} La météo annonce la nouvelle saison : {1}. {2} #{3}
+614|Attention aux frais de chauffage !
+615|Les parcs et les plages se remplissent.
+616|De nouveaux habitants arrivent en ville.
+617|La saison des impôts est ouverte.
+618|⚡ Pas assez d'énergie ! Construisez une centrale.
+619|🎁 L'aide au démarrage s'arrête dans 6 mois. Avec la ville d'aujourd'hui, votre résultat serait de {0}{1} par mois.
+620|🎁 L'aide au démarrage est finie. La ville vole de ses propres ailes !
+621|🏛️ L'aide au démarrage de la mairie de {0} s'arrête ce mois-ci. Tous les yeux sont sur le budget ! #{1}
+622|📈 Les attentes montent : l'entretien et les crises augmentent.
+623|🎆 Bienvenue en {0} ! {1} compte {2} habitants. #BonneAnnée
+624|📰 À LA UNE CETTE ANNÉE | {0} #{1}Infos
+625|Une de l'année : {0}
+626|🚨 Plus que {0} {0#jour|jours} avant l'élection ! Satisfaction : {1} %.
+627|🗳️ {0} {0#jour|jours} avant l'élection. Vérifiez vos promesses !
+628|🚨 À un mois du vote, la campagne s'enflamme à {0}. Les sondages chauffent ! #Élection{1}
+629|🗳️ {1} {1#jour|jours} avant l'élection à {0}. Les candidats s'activent… #VersLesUrnes
+630|🗳️ L'élection est dans 1 an ! Vos rivaux font campagne.
+631|🗳️ À un an de l'élection, les candidats sont connus : {0}. #Élection{1}
+632|🗳️ Plus que 3 mois avant l'élection !
+633|🌫️ Qualité de l'air : {0} % ! Éloignez les logements de l'industrie ou créez des parcs.
+634|{0} change de rang : {1}
+635|⚠️ Caisse : {0}. À {1}, votre mandat s'arrête. Touchez la mairie, votre conseillère vous montrera une issue.
+636|La mairie a fait faillite
+637|La caisse est vide, les salaires n'ont pas été payés. Le ministère a pris la mairie sous tutelle.
+638|📰 La une de l'année : {0} {1}
+639|@{0}mairie {1} ! À {2}, nous attendons une solution {3} {4}
+640|❌ {0} : ce n'est pas la bonne équipe ! La plainte est partie au mauvais service.
+641|Aucune équipe libre : {0}. Embauchez ou attendez son retour.
+642|{0} : problème réglé {1}. Merci @{2}mairie 👏
+643|le jour même
+644|Notre problème à {0} est réglé, merci aux équipes 🙏 #MerciLaMairie
+645|J'ai porté plainte et le lendemain, {0}, l'équipe était là. Ça, c'est du service ! 💯
+646|Des semaines qu'on se plaint : « {0} ». Personne n'est venu ! C'est ça, une mairie ? {1} #Démission
+647|🚨 CRISE : {0} !
+648|🚨 FLASH INFO | {1} à {0} ! {2} {3}
+649|C'est vraiment grave ici
+650|Nous attendons de l'aide
+651|Où est la mairie ?!
+652|Prenez soin de vous
+653|Aucune 🚒 équipe d'urgence libre ! Embauchez dans l'onglet Équipes ou faites appel à une entreprise.
+654|Budget insuffisant ! Il faut {0}.
+655|✅ Crise maîtrisée : {0}
+656|Crise résolue : {0}
+657|✅ {0} : les travaux sont terminés. {1} {2}
+658|L'intervention rapide des secours municipaux est saluée.
+659|L'entreprise choisie par la mairie a fini son travail.
+660|Les secours ont travaillé jour et nuit, merci à tous 🚒❤️ {0}
+661|Crise aggravée : {0}
+662|💥 Crise aggravée : {0} ! -{1} satisfaction, -{2} de dégâts
+663|⚠️ {0} : la mairie est très critiquée. Les secours sont arrivés trop tard, les dégâts sont estimés à {1}. {2}
+664|Ils ne savent pas gérer cette ville ! {0} #Démission
+665|En pleine crise, la mairie est introuvable 😡 {0}
+666|On paie des impôts pour ça ? {0}
+667|⚠️ Risque de scandale ↑
+668|+{0} habitants
+669|Gratuit : {0} {1}
+670|Aucun effet
+671|🤫 Offre secrète · À huis clos
+672|⏳ Suite d'une ancienne décision
+673|📁 Sur votre bureau
+674|On parle de certains permis de construire à la mairie... 👀 #Transparence
+675|Comment ce chantier à {0} a-t-il eu son permis ? 🤔 #AffaireDesPermis
+676|Si ce que j'entends est vrai, ça va faire du bruit 🙊
+677|🏛️ Écho de la mairie : {0} aurait refusé cette offre : {1}. #MairieHonnête
+678|Pas de terrain libre : la valeur du bâtiment est versée au budget.
+679|Boom du tourisme en ville !
+680|Recettes d'impôts <b>+20 %</b> cette année.
+681|Les investisseurs du pays choisissent la ville !
+682|Maisons et usines sont <b>25 % moins chères</b> cette année.
+683|L'air du printemps donne le sourire !
+684|Satisfaction <b>+5</b> cette année.
+685|Une année d'économies publiques !
+686|Les salaires des équipes baissent de <b>50 %</b> cette année.
+687|Choc d'inflation !
+688|Tous les chantiers coûtent <b>30 % de plus</b> cette année.
+689|La hausse des prix fait grogner !
+690|Satisfaction <b>-4</b> cette année.
+691|Grève dans les usines !
+692|Les recettes des usines baissent de <b>40 %</b> cette année.
+693|La sécheresse arrive !
+694|Les parcs ont <b>moitié moins</b> d'effet cette année et la pollution s'étend de <b>15 %</b> de plus.
+695|{0} Infos · La une de {1}
+696|{0} L'effet dure <b>12 mois</b>.
+697|Fermer le journal
+698|Premier pas
+699|Touchez <b>Construire</b>, choisissez <b>Maison</b> et placez-la sur un terrain
+700|vert</b>.
+701|Choisissez <b>Maison</b> et placez-la sur un terrain éclairé en
+702|vert</b>, au bord d'une route. Les maisons rapportent des impôts.
+703|Quand un ❗ apparaît sur la carte, envoyez la bonne équipe depuis <b>Alertes</b>.
+704|Une touche de vert
+705|Construisez un <b>Parc</b> près des maisons : satisfaction et impôts augmentent.
+706|Construisez 1 <b>Parc</b> près des maisons : satisfaction et impôts augmentent.
+707|Équilibrer le budget
+708|Construisez une <b>Usine</b> loin des maisons ;
+709|les terrains verts</b> sont les meilleurs.
+710|Construisez 1 <b>Usine</b>. Loin des maisons,
+711|les cases vertes</b> sont les meilleures.
+712|Agrandir et améliorer
+713|Touchez une maison et passez-la au <b>niveau 2</b> : plus d'habitants et d'impôts.
+714|La ville grandit
+715|Atteignez 220 habitants avec ₺3 000 en caisse pour devenir un <b>Bourg</b>.
+716|Construire : {1} ×{0}
+717|Résoudre {0} plaintes
+718|Résoudre une crise
+719|Atteindre {0} % de satisfaction
+720|Dépasser 92 % de qualité de l'air
+721|Nommer une direction
+722|Lancer un projet
+723|Première pierre
+724|Construisez votre premier bâtiment
+725|Coûts de construction -3 %
+726|As du budget
+727|Économisez ₺25 000
+728|Recettes d'impôts +3 %
+729|Ville propre
+730|Dépassez 95 % de qualité de l'air avec 200+ habitants
+731|Entretien des parcs -10 %
+732|Le cœur de la ville
+733|Dépassez 90 % de satisfaction
+734|+3 voix aux élections
+735|Pro des crises
+736|Résolvez 5 crises en tout
+737|Interventions de crise -15 %
+738|Maire honnête
+739|Gagnez une élection sans aucun pot-de-vin
+740|Vers la métropole
+741|Atteignez le rang Métropole
+742|Capacité des logements +5 %
+743|Élan industriel
+744|Construisez 5 usines
+745|Recettes des usines +₺30/mois
+746|À huis clos
+747|Acceptez un premier pot-de-vin
+748|Récompenses des plaintes +10 %
+749|Ceinture verte
+750|Construisez 3 parcs côte à côte
+751|Les parcs purifient 30 % de plus
+752|Grand bâtisseur
+753|Terminez un grand projet
+754|+2 voix aux élections
+755|Renouveau urbain
+756|Améliorez 5 bâtiments
+757|Problèmes réglés
+758|Résolvez 20 plaintes
+759|Salaires des équipes -10 %
+760|As des scénarios
+761|Terminez tous les scénarios
+762|+₺8 000 tout de suite
+763|Maire de la semaine
+764|Terminez 4 missions de la semaine
+765|Maire fidèle
+766|Terminez 7 missions du jour
+767|+₺4 000 tout de suite
+768|Les histoires de la ville
+769|Terminez toutes les histoires d'habitants
+770|Satisfaction +2 pour toujours
+771|Maire à toute épreuve
+772|Gagnez une élection avec au moins un défi
+773|+₺5 000 tout de suite
+774|Imbattable
+775|Gagnez une élection avec plus de 75 % des voix
+776|+₺3 000 tout de suite
+777|Maire de légende
+778|Gagnez une élection au rang Métropole
+779|Fan de béton
+780|Construisez 10+ usines et immeubles
+781|Proche des gens
+782|85 %+ de satisfaction et aucun pot-de-vin
+783|Débuts à la mairie
+784|Atteignez le rang Bourg
+785|Succès : {0}
+786|🏆 Succès : {0} {1} — {2}
+787|🏆 {0} remporte le succès « {1} » à la mairie ! #{2}
+788|🎯 Mission réussie : {0} (+{1})
+789|🎓 Tutoriel terminé ! Vous avez maintenant toujours 3 missions à récompense.
+790|Passer le tutoriel
+791|Passer
+792|🎯 Tutoriel {0}/{1} · <b>{2}</b>
+793|🎁 Aide au démarrage : recettes +{0} %
+794|{0} mois
+795|L'État aide la mairie les premières années ; l'aide diminue peu à peu.
+796|Fermer
+797|{0}<b>Missions</b><i>{1}</i>
+798|▴ Réduire
+799|▾ {0} autres missions et avis
+800|{0}/{1} succès
+801|{0} Votre titre : <b>{1}</b>
+802|🎓 Pas encore de titre. Atteignez le rang Bourg.
+803|Mandat {0} · Promesses électorales
+804|Que promettez-vous aux habitants ?
+805|Choisissez 3 promesses. Le soir du vote, chaque promesse tenue vaut <b>+{0}</b> et chaque promesse rompue <b>{1}</b> points de voix.
+806|Choisissez 3 promesses (0/3)
+807|📢 Annoncer les promesses
+808|Choisissez 3 promesses ({0}/3)
+809|📜 {0} annonce ses promesses pour le mandat {1} : {2}. #Promesses
+810|« {0} : pourquoi la mairie a-t-elle tant tardé ? Les habitants vous tiennent pour responsable. »
+811|La dernière crise
+812|« Que répondez-vous aux accusations de corruption ? Pensez-vous à démissionner ? »
+813|« La pollution de l'air est alarmante. Que respirent nos enfants ? »
+814|« Les plaintes restent sans réponse. La mairie n'entend-elle pas les habitants ? »
+815|« La mairie perd de l'argent chaque mois. Menez-vous la ville vers la dette ? »
+816|« La ville a beaucoup progressé. Et maintenant ? »
+817|Parler des nouveaux projets et de votre vision
+818|Partager le mérite avec les équipes et les habitants
+819|Lancer une pique à vos rivaux
+820|Assumer et présenter un plan concret
+821|Accuser l'État et l'ancienne équipe
+822|Esquiver et reparler des succès
+823|Conférence de presse · {0}
+824|Les micros sont à vous
+825|Une foule de journalistes attend devant la mairie. {0} Infos pose la première question :<br><br><i>{1}</i>
+826|🎙️ Votre porte-parole a tout préparé : un bon résultat est plus probable.
+827|🎙️ {0} ({1}{2} satisfaction)
+828|Votre déclaration a été bien reçue
+829|Votre déclaration est critiquée
+830|🎙️ {0} en conférence de presse : « {1}. » {2} #ConférenceDePresse
+831|La déclaration a été bien reçue.
+832|Elle est critiquée sur les réseaux sociaux.
+833|La déclaration de la mairie m'a plu 👍 #ConférenceDePresse
+834|Des mots clairs, bravo. #ConférenceDePresse
+835|C'est quoi cette déclaration ? 🤦 #ConférenceDePresse
+836|Beaucoup de mots, peu d'actes ! #ConférenceDePresse
+837|Vous avez déjà tenu votre conférence de presse cette année. Attendez l'an prochain.
+838|Collecte des données… le graphique arrivera dans quelques mois.
+839|Seuil de l'élection : 50 %
+840|Accusations de corruption à la une !
+841|Le journal local publie des documents : la mairie aurait reçu de l'argent sous forme de « dons » contre des permis. Les réseaux s'enflamment, l'opposition demande votre démission.
+842|S'excuser et rendre l'argent
+843|Le risque de scandale tombe à zéro
+844|Tout nier, crier au « complot »
+845|Le risque est divisé par deux
+846|Renvoyer la direction de l'urbanisme
+847|Le risque tombe à 1/3
+848|Scandale de corruption →
+849|excuses présentées
+850|tout nié
+851|direction renvoyée
+852|📰 EXCLUSIF | Accusations de corruption à la mairie de {0} ! {1} : {2} #ScandaleÀLaMairie
+853|« Nous avons eu tort, nous nous excusons. »
+854|« C'est un pur complot. »
+855|« La direction responsable a été renvoyée. »
+856|Pendant qu'on paie nos impôts... 😡 #ScandaleÀLaMairie
+857|Démission, tout de suite ! #Démission #ScandaleÀLaMairie
+858|Pauvre ville 💔 #ScandaleÀLaMairie
+859|On s'en souviendra aux élections 🗳️ #ScandaleÀLaMairie
+860|🎉 C'est officiel. Nouveau rang de {0} : {1} ! La carte passe à {2}×{3}. #{4}{5}
+861|{0} Nouveau rang de {1} : {2} ! Quelle fierté 🥳 #MaVilleGrandit
+862|Nouveau rang · Prestige {0}/{1}
+863|{0}, nouveau rang : {1} !
+864|Grâce à votre réussite, la ville monte d'un rang. Votre carte passe à <b>{0}×{1}</b> et de nouvelles options s'ouvrent :
+865|Super, on continue !
+866|💰 Caisse
+867|📢 Plaintes résolues
+868|⌛ Plaintes manquées
+869|🚒 Crises résolues
+870|💥 Crises aggravées
+871|🌫️ Qualité de l'air
+872|🤫 Pots-de-vin
+873|Satisfaction <b>{0} %</b> {1} Promesses <b>{2}</b>{3}{4}{5} = Votre score <b>{6} %</b>
+874|✅ Tenue +
+875|❌ Rompue
+876|{0} Débat <b>{1}</b>
+877|{0} Groupes d'électeurs <b>{1}</b>
+878|+ Bonus <b>{0}</b>
+879|Alliance de la ville (maire en poste)
+880|« Toujours à votre service ! »
+881|Élections locales {0} · Fin du mandat {1}
+882|Soirée électorale
+883|Les bureaux de vote sont fermés, toute la ville retient son souffle. Il faut <b>au moins 50 %</b> des voix pour gagner. Voici le bilan de votre mandat {0} :
+884|0 % des urnes dépouillées
+885|{0} % des urnes dépouillées
+886|
+887|
+888|🎉 Bravo ! Réélection avec {0} % !
+889|😞 Vous restez à {0} %. Les habitants voulaient du changement.
+890|📤 Partager le bilan de l'élection
+891|Commencer le mandat {0} (+{1} de bonus de victoire)
+892|Passer la main
+893|Élection {0} : {1} % des voix, {2}
+894|gagnée
+895|🗳️ RÉSULTATS | {0} garde la mairie avec {1} % des voix ! #Élection{2}
+896|Toujours à notre service ! 🎉 Bravo #Élection{0}
+897|🗳️ RÉSULTATS | {0} gagne, la page {1} se tourne. #Élection{2}
+898|Élection perdue
+899|Vous finissez avec {0} % des voix. Les habitants voulaient du changement ; il est temps de remettre les clés du bureau.
+900|📨 Vos {0} messages en attente sont partis. Merci !
+901|🐞 Bug
+902|💡 Idée
+903|❤️ J'aime
+904|Le jeu rame / est lent
+905|L'argent arrive trop lentement
+906|L'argent arrive trop vite
+907|La carte est trop petite
+908|Je n'ai pas compris quoi faire
+909|Le texte est petit / illisible
+910|Les élections sont trop dures
+911|Le jeu lasse au bout d'un moment
+912|Donner son avis · Version {0}
+913|Améliorons le jeu ensemble
+914|Écrivez tout ce qui vous manque, vous fait envie ou vous plaît. Votre message arrive directement au développeur.
+915|🔒 Seuls l'état du jeu (version, population, budget, satisfaction) et le type d'appareil/navigateur accompagnent le message. Ni votre nom, ni celui de la ville, ni vos données personnelles ne sont envoyés.
+916|Sujet
+917|Votre note
+918|Choix rapides (facultatif)
+919|Votre message
+920|Ex. : j'aimerais aussi améliorer les usines…
+921|📨 Envoyer
+922|📋 Copier le texte
+923|Annuler
+924|{0} étoiles
+925|Pour votre premier avis, un bonus « Habitant attentif » de <b>₺500</b> est versé au budget.
+929|Ajoutez un sujet, une note ou un message.
+930|Général
+931|Maire {0} · {1}{2}
+932|(pas de message)
+933|Note : {0}{1} ({2}/5)
+934|Choix :
+935|— Infos du jeu (automatique) —
+936|Version : {0} · Rang : {1} · Date : {2} · Mandat : {3}
+937|Population : {0} · Caisse : {1} · Satisfaction : {2} % · Carte : {3}×{4}
+938|📋 Message copié.
+939|Copie impossible ; appuyez longuement sur le texte pour le copier.
+940|hors ligne
+941|📨 Votre avis est arrivé au développeur. Merci !
+942|📶 Envoi impossible pour l'instant ; votre avis est gardé et partira dès que vous serez en ligne.
+943|📋 Le service d'avis n'est pas encore prêt ; votre message est gardé.
+944|🎖️ Bonus Habitant attentif : +₺500. Merci !
+945|Une petite question
+946|Le jeu vous plaît ?
+947|Première élection terminée ! Votre avis façonnera la prochaine version.
+948|Pas maintenant
+949|Vous pouvez écrire à tout moment avec le bouton 💬 en haut.
+951|À la mairie : <b>{0} {0#an|ans}</b> · Mandat {1} · Rang : <b>{2} {3}</b>
+952|Élections gagnées : <b>{0}</b>
+953|Plaintes résolues : <b>{0}</b> · Manquées : <b>{1}</b>
+954|Crises résolues : <b>{0}</b> · Aggravées : <b>{1}</b>
+955|Pots-de-vin acceptés : <b>{0}</b> · Refusés : <b>{1}</b>
+956|Record d'habitants : <b>{0}</b>
+957|🏛️ Se représenter
+958|📤 Partager votre bilan
+959|🏛️ Voir le musée de la ville
+960|💬 Donner son avis sur le jeu
+961|{0} Infos
+962|Service de presse de la mairie
+963|Notre ville devient vraiment belle, merci à tous 👏 #MaBelleVille
+964|Balade du soir au bord de l'eau... Il fait bon vivre ici ✨
+965|Cette fois, la mairie fait vraiment son travail. Bravo.
+966|Bus à l'heure, rues propres. Continuez ! #MerciLaMairie
+967|{place} est méconnaissable, bravo la mairie 🙌
+968|Une ville où mes enfants grandissent en sécurité 💙
+969|Rien ne va dans cette ville 😤 #Démission
+970|Les impôts montent, pas les services !
+971|Impossible de joindre la mairie, le 153 sonne occupé 📞
+972|On se voit aux élections... 🗳️ #IlFautChanger
+973|Les loyers explosent, que fait la mairie ? #CriseDesLoyers
+974|{place}, le quartier oublié ? Les mêmes problèmes depuis des années 😒
+975|Le vendeur de simit est à son coin de rue, belle journée qui commence ☕
+976|J'ai acheté des tomates au marché, encore hors de prix 🍅
+977|Plus une place pour réviser à la bibliothèque 📚
+978|{place} : il y a une kermesse ce week-end, venez ! 🧁
+979|Au travail à pied ce matin, encore des bouchons 🚶
+980|Un café avec des prises pour travailler ? Des idées ? ☕💻
+981|Il a neigé, les routes sont une patinoire ❄️ #Hiver
+982|Les radiateurs ne suffisent pas, on gèle 🥶
+983|On a fait un bonhomme de neige ⛄ Les enfants sont ravis
+984|La facture de gaz est arrivée, j'ai pleuré 😭 #Hiver
+985|Les pruniers sont en fleurs 🌸 Le printemps est là !
+986|Après la pluie, les rues sont des lacs 🌧️
+987|La saison des pique-niques est ouverte 🧺 #Printemps
+988|On étouffe, pas un coin d'ombre dans les parcs 🥵 #Été
+989|Concert au parc ce soir, c'était magique 🎶
+990|Les climatiseurs tournent, la facture va s'envoler ⚡
+991|Il y a la queue chez le glacier 🍦
+992|Les feuilles tombent, les rues sont orange et or 🍂
+993|C'est la rentrée, tout est bouché ! 🚗 #Bouchons
+994|Les rues sentent les marrons grillés 🌰 #Automne
+995|Encore une coupure ! Tout le frigo est perdu 😡 #CoupureDeCourant
+996|Dîner aux chandelles... pas romantique, juste agaçant 🕯️ #CoupureDeCourant
+997|Coincés dans l'ascenseur, plus de courant ! #CoupureDeCourant
+998|On ne respire plus avec la fumée des usines 🏭 #AirPur
+999|Impossible d'étendre le linge dehors, il devient noir ! #Pollution
+1000|L'asthme de mon enfant est revenu, c'est quoi cet air ? 😷 #AirPur
+1001|Je cherche du travail depuis 6 mois, il n'y en a pas ici 😞 #Chômage
+1002|Études finies, pas d'emploi. On part dans une plus grande ville ? #Chômage
+1003|On parle de certains marchés publics à la mairie... 👀 #Transparence
+1004|Comment ce chantier a-t-il eu son permis ? 🤔 #AffaireDesPermis
+1005|Des dîners avec les promoteurs... ceux qui savent savent 🙊
+1006|L'air est si pur ici, respirez à fond 🌿 #AirPur
+1007|Café au balcon, chants d'oiseaux et air frais ☕🐦
+1008|La promesse « {0} » est tenue, bravo 👏 #PromesseTenue
+1009|« {0} », nous a-t-on promis. On va voir 🤨 #Promesses
+1010|L'équipe est là, voyons si ça s'arrange 🤞
+1011|Toujours personne !
+1012|{0} {1} : la ville est paralysée ! {2} {3}
+1013|Les équipes sont sur place, vivement la fin 🙏
+1014|Où est la mairie ?! 🚨
+1015|L'équipe actuelle a ruiné la ville !
+1016|Une meilleure ville est possible !
+1017|Nous allons de porte en porte, les gens veulent du changement.
+1018|Parole donnée : les habitants d'abord !
+1019|{0} a rencontré des habitants à {1} aujourd'hui 🤝
+1020|À {0}, les services continuent sans pause. Pour vos plaintes, appelez le 153 🙏
+1021|Nous travaillons pour l'avenir de notre ville 💪 #{0}
+1022|📊 Dernier sondage : {0} obtient {1} %. #Sondage
+1023|📈 {0} compte maintenant {1} habitants.
+1024|💼 Le budget net mensuel de la mairie est de {0}{1}. Les experts {2}.
+1025|saluent sa rigueur
+1026|s'inquiètent du déficit
+1028|Maint.
+1029|Niveau
+1030|La carte 3D n'a pas pu s'ouvrir
+1031|Les images de la carte n'ont pas pu se charger
+1032|Simple
+1033|Moyen
+1034|Élevé
+1036|(station)
+1037|(centre)
+1038|Démolir
+1039|50 % rendus
+1041|🔒 {0} : disponible au rang {1}.
+1042|Il n'y a plus de terrain à acheter
+1043|OK
+1044|Votre ville a atteint sa plus grande taille, bravo ! Continuez à grandir en transformant les maisons en immeubles et les immeubles en tours.
+1045|La carte s'agrandit à chaque rang ; au rang <b>Métropole</b>, {0} terrains de plus sont en vente.
+1046|Acheter un terrain · {0}/{1}
+1047|Agrandir la carte {0}×{1} → {2}×{3}
+1048|Un terrain de l'État passe à la mairie : <b>{0} nouvelles parcelles</b> à droite et en bas de la carte. Vous les gardez en changeant de rang.
+1049|Prix
+1050|Budget insuffisant (il manque {0})
+1051|🗺️ Payer {0} et agrandir
+1052|Terrain acheté : carte {0}×{1}
+1053|🗺️ La mairie de {0} a acheté un terrain à l'État ; la ville passe à {1}×{2}. #{3}
+1054|🗺️ La carte fait maintenant {0}×{1} ! Les nouvelles parcelles sont à droite et en bas.
+1055|Terrain libre
+1056|Pas de route : faites-en une à côté
+1057|Collé à une usine/centrale : bruit et pollution
+1058|Zone où l'air est pollué
+1059|À côté d'un parc : bonus d'impôts
+1060|Près d'une école/d'un hôpital : satisfaction
+1061|Convient
+1062|Trop près des maisons : ça pollue
+1063|Loin des maisons : bon endroit
+1064|Près des maisons/de la pollution : très efficace
+1065|Sert les maisons
+1066|Pas de maison à proximité
+1067|Relié à une route
+1068|Choisissez un bâtiment et touchez un terrain libre. Les bâtiments doivent être <b>au bord d'une route</b>.
+1069|<b>Démolir</b> · touchez le bâtiment (50 % rendus)
+1070|<b>Route</b> · tracez avec le doigt
+1071|<b>{0}</b> · touchez un terrain vert
+1072|{0} {1} est un monument de la ville, on ne peut pas le démolir.
+1073|🗑️ Démoli : {0}
+1074|Budget insuffisant ! Il manque {0}.
+1075|🏗️ Construit : {0}{1}
+1076|⚠️ Ce bâtiment n'est relié à aucune route ! Faites-en une à côté.
+1077|c'est ouvert
+1078|C'est très réussi 😍
+1079|Félicitations 🎉
+1080|Enfin !
+1081|🛣️ Route · relie les bâtiments.
+1082|👥 Capacité d'accueil
+1083|🏘️ Taxe foncière
+1084|/mois
+1085|💰 Recettes
+1086|💼 Emplois
+1087|⚡ Production
+1088|🔧 Entretien
+1089|🏛️ Monument d'un grand projet terminé. Indestructible et sans entretien.
+1090|Ce bâtiment ne peut pas être amélioré.
+1091|★★ Niveau maximal !
+1092|🔒 Il faut le rang <b>Bourg</b> pour le niveau 3.
+1093|⬆️ Passer au niveau {0} · {1}
+1094|2
+1095|3
+1096|🏗️ Transformer en {0} · {1}
+1097|Sur la même parcelle vivent <b>{1} personnes</b> au lieu de {0}. Le niveau est gardé ; l'énergie ({2} → {3} MW) et les besoins en parcs et hôpitaux augmentent.
+1098|immeuble
+1099|tour
+1100|· 🚫 Pas de route
+1101|{0} : niveau {1}
+1102|⬆️ Niveau
+1103|⬆️ {0} : niveau {1} !
+1104|Renouveau urbain : {0} → {1}
+1105|🏗️ {0} → {1} : le nouveau bâtiment est là !
+1106|Disponible au rang {0}
+1107|Retirer un bâtiment
+1108|Résultat du mois {0} → {1}
+1109|Équipes : {0} · {1} libre(s) · {2}/mois
+1110|− Retirer
+1111|Personne
+1112|Les équipes 👮🧹🔧🤝 traitent les plaintes, les 🚒 équipes d'urgence les crises. Chaque équipe coûte {0} par mois. Avec une de plus : {1}
+1113|🔒 Au rang {0}
+1114|✅ En poste · {0}/mois
+1115|Salaire : {0}/mois<br>{1}
+1116|Renvoyer
+1117|Réseau ferré
+1118|Satisfaction +8, transport +6, billets +₺600 par mois
+1119|Études et plans
+1120|Transport +3
+1121|Creusement des tunnels
+1122|Recettes des entreprises +5 %
+1123|Ouverture des lignes
+1124|Satisfaction +8, transport +6, +₺600/mois
+1125|Grand hôpital de la ville
+1126|Satisfaction +10, +4 voix aux élections
+1127|Terrain et fondations
+1128|Subvention du ministère +₺3 000
+1129|Gros œuvre et équipement
+1130|Interventions de crise -20 %
+1131|Grande ouverture
+1132|Centre logistique et portuaire
+1133|+₺2 800 de commerce extérieur par mois, impôts +5 %
+1134|Remblai et digue
+1135|Quais et entrepôts
+1136|Recettes du port +₺800/mois
+1137|Douane et liaisons
+1138|+₺2 000/mois, impôts +5 %
+1139|Ville intelligente
+1140|Entretien de tous les bâtiments <b>-10 %</b>.
+1141|Mouvement Ville verte
+1142|Satisfaction <b>+4</b>, pollution <b>-20 %</b>, recettes des entreprises <b>-5 %</b>.
+1143|Réforme fiscale
+1144|Recettes d'impôts <b>+8 %</b>, satisfaction <b>-2</b>.
+1145|Élan touristique
+1146|Recettes des entreprises <b>+12 %</b>.
+1147|Mairie solidaire
+1148|<b>+3 voix</b> aux élections, récompenses des plaintes <b>+15 %</b>.
+1149|Ordre et sécurité
+1150|Salaires des équipes <b>-15 %</b>, délai des plaintes <b>+20 %</b>.
+1151|Soutien à l'industrie
+1152|Recettes des usines <b>+₺55</b>/usine, pollution <b>+25 %</b>.
+1153|Capitale de la culture
+1154|Satisfaction <b>+5</b>, <b>+₺300</b>/mois grâce aux festivals.
+1155|Mesures d'économie
+1156|Construction et améliorations <b>-12 %</b>, satisfaction <b>-1</b>.
+1157|Comment allez-vous régler la circulation et le stationnement ?
+1158|Les transports publics seront gratuits pendant un an.
+1159|Budget -₺1 500
+1160|Nous bâtirons des parkings à étages dans les quartiers.
+1161|Transport +1
+1162|L'entrée en voiture au centre sera payante.
+1163|Pollution -5 %
+1164|Allez-vous augmenter les impôts pour combler le déficit ?
+1165|Jamais ! Nous stopperons le gaspillage.
+1166|Budget -5 %
+1167|Les grandes entreprises paieront plus.
+1168|Recettes des entreprises -3 %
+1169|Une hausse générale des tarifs est inévitable.
+1170|Impôts +5 %
+1171|Allez-vous augmenter les aides sociales ?
+1172|Nous doublerons les marchés et l'aide alimentaire.
+1173|Budget -₺1 000
+1174|Plutôt que des aides, du travail pour tous.
+1175|Recettes des entreprises +2 %
+1176|Le budget est serré, les aides actuelles suffisent.
+1177|Satisfaction -3
+1178|Votre rival vous accuse de bétonner la ville. Votre réponse ?
+1179|Nous créons des parcs et des espaces verts dans chaque quartier.
+1180|Satisfaction +1
+1181|Pas du béton : un renouveau moderne et de grands projets !
+1182|Construction -2 %
+1183|Ces accusations sont de la pure calomnie.
+1184|✅ Terminé ·
+1185|🏗️ Étape {0} : {1} · encore <b>{2} mois</b>
+1186|Étape {0} : <b>{1}</b> · {2} · {3} mois<br>Récompense : {4}
+1187|Grande récompense : {0}
+1188|Lancer
+1189|🏗️ Grands projets · des objectifs sur plusieurs années
+1190|📐 Projets uniques
+1191|{0} Pas de terrain pour le monument. Il apparaîtra dès qu'une parcelle sera libre.
+1192|{0} {1} se dresse sur la carte !
+1193|{0} : « {1} » terminé
+1194|{0} {1} : « {2} » terminé ! {3}
+1195|🎊 GRANDE OUVERTURE | {0} {1} ! {2} : « Cette ville n'est plus la même. » #{3}
+1196|{0} {1}, c'est ouvert, je n'y crois pas ! 😍 #{2}
+1197|🏗️ {0} : étape {1} terminée. Ensuite : {2}. #{3}
+1198|Mandat {0} · Privilège du mandat
+1199|Choisissez la vision du nouveau mandat
+1200|Votre victoire vous donne un privilège. Choisissez <b>une</b> de ces cartes ; son effet dure toute la partie.
+1201|Vision du mandat : {0}
+1202|{0} {1} : c'est choisi !
+1203|📣 {0} dévoile la vision du nouveau mandat : « {1} ». #{2}
+1204|En direct · Débat terminé
+1205|Effet du débat selon les sondages :
+1206|{0}{1} voix</b>. Ces points s'ajoutent à votre score le soir du vote.
+1207|Quitter le studio
+1208|Vous avez gagné le débat !
+1209|Un débat au coude à coude
+1210|Votre rival a pris l'avantage
+1211|📺 Le débat est terminé : selon les sondages, {0} a une longueur d'avance. #Débat
+1212|Débat électoral · Question {0}/{1}
+1213|Face à vous : <b>{0}</b> ({1}). Les projecteurs sont sur vous, des millions de gens regardent.
+1214|{0} · {1}{2} voix
+1215|👏 Le public applaudit
+1216|😬 Murmures dans le studio
+1217|✅ Terminé (permanent)
+1218|Les projets sont des investissements uniques qui donnent un bonus permanent à la ville.
+1219|Aucune plainte en attente. La ville est calme !
+1220|{0} {1} sur place…
+1221|Envoyer : {0}
+1222|Il y a une file d'attente, tout est occupé : {0}. Vous pouvez embaucher dans <b>Équipes</b>.
+1223|<b>{0}</b> en poste, les équipes partent toutes seules.
+1224|<b>Trop de plaintes ?</b> Ouvrez ce poste : {0}. La bonne équipe partira pour vous. Salaire {1}/mois.
+1225|Intervenir ›
+1226|Sans intervention : -{0} satisfaction, -{1} de dégâts
+1227|🚒 Équipe d'urgence sur place…
+1228|🚒 Envoyer l'équipe d'urgence · {0}
+1229|🏗️ Faire appel à une entreprise · {0} (immédiat)
+1231|({0}/{1} libres)
+1232|Le fil se charge…
+1233|{0}₺{1} M
+1234|{0}{1} / mois</i>
+1235|{0}{1}/mois</i>
+1236|Capacité {0} · Emplois {1}</i>
+1237|Élection dans {0}</i>
+1238|{0} {0#jour|jours}
+1239|{0} {0#an|ans}
+1240|Vote : {0}j
+1241|{0}m
+1242|🚨 <b>ÉLECTION DANS {0} {0#JOUR|JOURS} !</b> Remontez la satisfaction et tenez vos promesses.
+1243|🗳️ Élection dans <b>{0} {0#jour|jours}</b> {1}
+1244|· Promesses : {0}/{1} tenues
+1245|Pour {0} : {1} habitants et {2} de budget
+1246|Rang maximal</i>
+1247|{0} {1} {2} · {3}{4} · mandat {5}{6}
+1248|Satisfaction visée
+1249|🏠 Recettes d'impôts
+1250|🌳 Bonus des parcs (inclus dans les impôts)
+1251|🏭 Recettes des entreprises
+1252|🏗️ Grands projets et festivals
+1253|🎁 Aide au démarrage
+1254|🎁 Aide au village
+1255|🔧 Entretien
+1256|🏙️ Services urbains
+1257|🔥 Chauffage d'hiver
+1258|👷 Salaires des équipes
+1259|🎖️ Salaires de la direction
+1260|Net / mois
+1261|Chômage :
+1262|{0} %</b> · Énergie fournie :
+1263|🚫 {0} bâtiments sans route
+1264|Alliance de la ville
+1265|👥 Groupes d'électeurs ·
+1266|{0}{1} voix
+1267|{0} % des électeurs
+1268|Sondage {0} · marge d'erreur ±3 · Votre score = satisfaction + promesses + groupes d'électeurs ; il faut <b>50 %</b> pour gagner.{1}
+1269|⚠️ Risque de scandale : {0} %/mois
+1270|📜 Promesses du mandat {0} ·
+1271|❌ Rompue
+1272|🤝 Vous tenez parole
+1273|✅ Fait
+1274|La conférence de presse de l'année est déjà faite
+1275|<b>{0} Prochain rang : {1}</b><br>👥 Population {2} / {3} {4}<br>💰 Budget {5} / {6} {7}
+1276|<b>👑 Vous êtes au rang le plus haut !</b>
+1277|<b>🎁 Départ facile :</b> recettes +{0} %, récompenses des plaintes +{1} %, crises rares. L'aide s'arrête dans {2} mois.
+1278|<b>📈 Difficulté : {0} %</b>. Entretien +{1} %, attentes -{2} satisfaction, crises plus fréquentes.
+1279|✅ Plaintes résolues
+1280|⌛ Plaintes manquées
+1281|🤫 Pots-de-vin pris / refusés
+1282|Rien à signaler pour l'instant. Vos décisions, crises, élections et grands projets seront notés ici.
+1287|BILAN DU MAIRE
+1289|des voix, réélection 🎉
+1290|des voix, pas assez
+1291|de satisfaction
+1292|🌫️ Air
+1293|🗳️ Élections gagnées
+1294|Groupes d'électeurs
+1296|Le bilan n'a pas pu être créé.
+1297|Je dirige la mairie de {0} ! {1}. Essayez aussi : {2}
+1298|Élection avec {0} % des voix : {1}
+1299|gagnée
+1300|Les habitants sont satisfaits à {0} %
+1301|Bilan du maire
+1302|Partager votre bilan
+1303|Bilan partagé
+1304|📥 L'image du bilan est téléchargée et le texte copié dans le presse-papiers.
+1306|Je joue à Maire : jeu de ville. Bâtissez votre ville, gérez les crises, gagnez l'élection ! Essayez aussi : {0}
+1307|Conseiller le jeu à des amis
+1308|📋 Texte copié, collez-le pour vos amis.
+1309|Le partage n'est pas possible sur cet appareil.
+1310|Nous créons ce jeu avec vous ! 💙 Notez-le sur Google Play et dites-nous ce que vous aimeriez y voir. Vos idées guident les prochaines versions.
+1311|⭐ Noter
+1312|Votre ville grandit avec vous
+1313|Améliorons-le ensemble
+1314|Plus tard
+1315|Merci beaucoup !
+1316|Une note sur Google Play aussi ?
+1317|{0}Votre note sur le Play Store aide le jeu à toucher plus de monde. Cela prend quelques secondes.
+1318|⭐ Noter sur le Play Store
+1319|💬 D'abord donner mon avis
+1320|Vous avez donné {0} étoiles.
+1321|Vous quittez la mairie ?
+1322|Quitter le jeu ?
+1323|Votre partie est sauvegardée ; {0} vous attendra.
+1324|🏛️ Revenir au jeu
+1325|🚪 Quitter
+1326|{0} · Mandat {1}
+1327|Bilan du maire
+1328|📤 Partager (WhatsApp, Instagram…)
+1330|Un autre bâtiment occupe déjà ce terrain, impossible d'annuler.
+1331|↩ C'est annulé.
+1332|jours
+1333|« Tout le quartier est content de vous et vous salue ! » — Fatma 🌷
+1334|« Les enfants du parc criaient votre nom. » — Ali, gardien du parc 🎉
+1335|« Très bon mois pour nous, les commerçants, merci ! » — Recep, épicier 🛒
+1336|« Tout s'est bien passé sans vous, mais le lampadaire est encore éteint. » — Murat 💡
+1337|« Les bus ont un peu de retard, si vous pouviez voir ça. » — Zeynep, étudiante 🚌
+1338|« Du monde au marché, tant mieux, mais il faut un parking. » — Kemal, commerçant 🧺
+1339|« Où étiez-vous ? Les plaintes s'accumulent ! » — Hüseyin, chef de quartier 📢
+1340|« Les poubelles débordent, l'odeur est terrible. » — Gülsüm 🗑️
+1341|« Ça ne peut pas durer, l'élection approche ! » — Hasan, cafetier 😤
+1342|Bon retour à la mairie
+1343|Pendant ce temps à {0}…
+1344|Vous étiez loin de la mairie pendant <b>{0}</b>. Les équipes ont continué le travail :
+1345|📢 Plaintes en attente
+1346|😊 Satisfaction
+1347|💰 Impôts encaissés
+1348|Aucune recette, car le budget est en déficit</b>
+1349|📅 Mission du jour : {0}
+1350|💰 Encaisser {0} et continuer
+1351|🏛️ Reprendre le travail
+1352|{0} encaissés à votre retour
+1353|Résoudre 3 plaintes
+1354|Construire 5 bâtiments (hors routes)
+1355|Améliorer 2 bâtiments
+1356|Construire 2 parcs
+1357|Poser 8 cases de route
+1358|Gagner 5 points de satisfaction
+1359|Augmenter la population de 10 %
+1360|Résoudre 1 crise
+1361|📅 Mission du jour réussie ! +{0} · Une nouvelle vous attend demain.
+1362|Mission du jour : {0}
+1363|📅 Mission du jour réussie ✅
+1364|La suite demain
+1365|📅 Mission du jour : </i>{0} {1}
+1366|Récompense du jour
+1367|Passez chaque jour à la mairie et les récompenses grandissent. Un jour manqué, et la série recommence.
+1368|💰 Récompense d'aujourd'hui
+1369|Prendre la récompense
+1370|Septième jour : la grande récompense !
+1372|<b>{0}</b>Jour {1}
+1373|❤️ L'affection des habitants
+1374|+1 voix aux élections</b>
+1375|Récompense du jour (jour {0}) : +{1}
+1376|Résoudre 15 plaintes
+1377|Construire 20 bâtiments (hors routes)
+1378|Améliorer 6 bâtiments
+1379|Construire 5 parcs
+1380|Augmenter la population de 30 %
+1381|Résoudre 3 crises
+1382|🏅 Mission de la semaine réussie ! +{0} · Vos badges : {1}
+1383|Mission de la semaine : {0}
+1384|🏅 Mission de la semaine réussie ✅
+1385|La suite lundi
+1386|🏅 Mission de la semaine : {0} {1}
+1387|encore {0} {0#jour|jours} · badges : {1}
+1388|Un petit service
+1389|Un petit avis sur Google Play ?
+1390|Ce jeu est créé par un tout petit studio d'une seule personne. Votre note et votre avis l'aident à se faire connaître, et nous lisons vos idées pour la prochaine mise à jour.
+1391|⭐ Noter et commenter sur Google Play
+1392|Ne plus demander
+1393|🏛️ La mairie vous attend
+1394|{1} plaintes attendent une réponse à {0}. Votre récompense du jour est prête aussi !
+1395|Votre récompense du jour est prête. {0} vous réclame !
+1396|📢 Du travail vous attend en ville
+1397|{0} attend sa mairie depuis trois jours. Revenez avant la fin de votre série !
+1398|🔔 Rappels activés. Une fois par jour au plus, à 19 h.
+1399|🔕 Les notifications sont refusées. Vous pouvez les activer à tout moment dans les réglages.
+1400|Tutoriel terminé, bravo !
+1401|On vous prévient s'il se passe quelque chose ?
+1402|Quand les plaintes s'accumulent ou que votre récompense est prête, nous envoyons un court rappel à 19 h. Une fois par jour au plus, à couper quand vous voulez dans les réglages.
+1403|🔔 Oui, prévenez-moi
+1404|Non, merci
+1405|Pamuk, le chat perdu
+1406|Tante Ayşe
+1407|Pamuk a disparu !
+1408|Tante Ayşe est arrivée en larmes à la mairie : « Pamuk, mon chat de 12 ans, a disparu depuis trois jours. Aidez-moi, je vous en prie ! »
+1409|Envoyer la police municipale chercher
+1410|Publier sur le compte de la mairie
+1411|Ce n'est pas le travail de la mairie
+1412|Tante Ayşe est blessée. Le quartier dit que la mairie n'a « pas de cœur ».
+1413|Pamuk est retrouvé ! 🎉
+1414|La police municipale a trouvé Pamuk en haut d'un arbre du parc. La vidéo du sauvetage fait le tour du web !
+1415|Remettre une plaque à l'équipe
+1416|On ne parle que de l'« Opération Pamuk ». Tante Ayşe apporte des feuilletés à la mairie chaque jour 🥧
+1417|Un enfant a trouvé Pamuk
+1418|Efe, 9 ans, a vu l'annonce, trouvé Pamuk dans la cour de l'école et l'a ramené à Tante Ayşe.
+1419|Nommer Efe « Petit héros de la ville »
+1420|Le sourire d'Efe à la cérémonie a fait la une 📰
+1421|Le remercier au téléphone
+1422|Efe et Tante Ayşe sont devenus les meilleurs amis. Pamuk aussi.
+1423|Le café d'Oncle Hasan
+1424|Hasan, cafetier
+1425|Un café de 40 ans
+1426|La nouvelle route traverse le café d'Oncle Hasan, ouvert depuis 40 ans. « Il me vient de mon père. S'il vous plaît, n'y touchez pas. »
+1427|Faire passer la route autour
+1428|Le classer « lieu historique »
+1429|Indemniser et faire la route
+1430|Oncle Hasan offre le thé !
+1431|Oncle Hasan vous invite au café. Chefs de quartier, commerçants et retraités ont tous quelque chose à raconter.
+1432|S'asseoir et écouter des heures
+1433|On l'appelle désormais « la table du maire ». Il y a même eu un tournoi de backgammon 🎲
+1434|Les touristes découvrent le café
+1435|Le « café historique » est dans les guides de voyage. Le week-end, il y a la queue !
+1436|Créer un marché de souvenirs autour
+1437|Les touristes et le café rapportent de nouvelles recettes à la ville ☕
+1438|Oncle Hasan a déménagé
+1439|Oncle Hasan a rouvert à l'autre bout de la ville, avec « Malgré la mairie » sur l'enseigne.
+1440|Envoyer des fleurs pour l'ouverture
+1441|Les fleurs l'ont fait sourire. L'enseigne est toujours là, mais il en rit maintenant 🌸
+1442|Ignorer
+1443|Au café, on critique la mairie tous les soirs. Ils s'en souviendront au vote.
+1444|Les enfants veulent un terrain
+1445|Les enfants du quartier
+1446|Une lettre aux 250 signatures
+1447|Les enfants ont apporté une lettre écrite à la main et 250 signatures : « Nous n'avons nulle part où jouer au ballon. Les voitures les crèvent ! »
+1448|Faisons un terrain tout de suite
+1449|C'est promis, bientôt
+1450|Désolé, pas de budget
+1451|Les enfants ont affiché la lettre sur la porte de la mairie, avec un grand visage triste ☹️
+1452|La coupe du quartier !
+1453|La première « Coupe de la mairie » se joue sur le nouveau terrain. Les enfants vous veulent comme arbitre !
+1454|Prendre le sifflet et arbitrer
+1455|Score final : 7-6. Les vainqueurs vous ont porté en triomphe 🏆
+1456|« Et votre promesse ? »
+1457|Les enfants sont revenus, avec une photo de votre promesse.
+1458|Je tiens parole : construisons le terrain
+1459|Promesse tenue. Les enfants ont donné votre nom au terrain ⚽
+1460|Encore un peu de patience
+1461|« Promesse non tenue », tout le monde en parle. Les enfants n'oublient pas.
+1462|Le mystérieux donateur
+1463|Un don anonyme
+1464|Une enveloppe à la porte
+1465|Une enveloppe sans nom a été laissée à la mairie. Dedans : ₺5 000 et un mot, « Une bibliothèque irait bien à cette ville. »
+1466|Accepter, promettre une bibliothèque
+1467|Combler le déficit avec
+1468|Origine inconnue, le rendre
+1469|Le don est mis de côté. Votre honnêteté est saluée.
+1470|La bibliothèque ouvre
+1471|La bibliothèque est prête ! Une vieille professeure est venue à l'ouverture : le don, c'était elle.
+1472|Donner son nom à la bibliothèque
+1473|La « bibliothèque Nazmiye » est devenue l'endroit préféré de la ville 📚
+1474|La donatrice se montre
+1475|La donatrice a appris que l'argent a servi au déficit et l'a raconté à un journal.
+1476|S'excuser et bâtir la bibliothèque
+1477|La bibliothèque a ouvert, un peu tard ; la confiance n'est pas tout à fait revenue.
+1478|Ne rien dire
+1479|« Où est l'argent de la bibliothèque ? » est devenu un sujet de campagne.
+1480|Deniz, musique de rue
+1481|Deniz, musique
+1482|Une guitare sur la place
+1483|Deniz joue chaque soir sur la place. Le public adore, mais des commerçants se plaignent du bruit et la police municipale prépare une amende.
+1484|Lui construire une petite scène
+1485|Autoriser jusqu'à 21 h
+1486|Le compromis plaît à tous. Le soir, la place est pleine 🎶
+1487|Interdire
+1488|La place est devenue silencieuse. Un peu trop.
+1489|Deniz est une star ! 🌟
+1490|La vidéo sur scène a fait des millions de vues, et Deniz veut offrir à la ville un concert de remerciement.
+1491|Organiser un concert gratuit
+1492|Des dizaines de milliers de personnes sont venues. Record pour les commerces, tout le pays parle de la ville 🎤
+1493|Faire un festival payant
+1494|Le festival a rapporté de l'argent. Deniz a promis de revenir chaque année.
+1495|Histoire d'habitant · {0} · partie {1}
+1496|{0} L'histoire continue… suite dans {1} mois.
+1497|Histoire terminée · {0}/{1}
+1498|Continuer
+1499|mois avant la suite
+1500|bientôt
+1501|Il pleut, tant pis pour ceux sans parapluie ☔
+1502|Avec cette pluie, les rues sont des lacs, venez voir 🌧️
+1503|Les parcs sentent si bon après la pluie 🌿
+1504|Nous manquons d'énergie ! Une partie des bâtiments est dans le noir. Il faut une <b>centrale</b> ou un <b>parc éolien</b>.
+1505|Avec une caisse dans le rouge, impossible de bâtir. <b>Réduire une équipe</b> libre économise un salaire chaque mois, et retirer un bâtiment rend la moitié de son prix.
+1506|La caisse perd <b>{0}</b> par mois. Une <b>usine</b> ou un <b>marché</b> rapporte ; les maisons aussi, par l'impôt.
+1507|Bâtiments sans route : <b>{0}</b>. Ils ne servent à rien. On pose un bout de route à côté ?
+1508|Il y a {0} maisons collées à l'usine, les plaintes arrivent ! Un <b>parc</b> entre les deux ferait du bien.
+1509|Plaintes en attente : <b>{0}</b>. Les gens demandent « où est la mairie ? »
+1510|Chômage : {0} %. Les jeunes cherchent du travail ; ouvrons un <b>marché</b> ou une <b>usine</b>.
+1511|Qualité de l'air : {0} %. Les écologistes préparent des banderoles ; il faut des <b>parcs</b> et de l'énergie propre.
+1512|L'élection est dans <b>{0} mois</b> et la satisfaction à {1} %. À ce rythme, nous perdrons la mairie !
+1513|{0} : ils nous boudent ({1} %). {2}.
+1514|regardent
+1515|Il y a de l'argent en caisse. En <b>améliorant</b> une maison, population et impôts augmentent.
+1516|Les terrains libres se font rares. On transforme : {0} → {1} ? Touchez le bâtiment et choisissez <b>transformer</b>.
+1517|La ville est à l'étroit et la caisse est pleine. On <b>achète un terrain</b> pour s'agrandir ?
+1518|Mission du jour : <b>{0}</b>. Récompense : {1} !
+1519|Tout va bien. Les habitants vous aiment, profitons-en pour grandir !
+1520|Il y avait des fleurs devant la mairie ce matin. Je crois que tout va bien 🌷
+1521|Au café, on dit du bien de vous. Même Oncle Hasan est content !
+1522|Une journée calme. Un petit thé et un coup d'œil à la carte ?
+1523|Personne ne s'est plaint aujourd'hui. C'est sûrement un record !
+1524|Les chefs de quartier vous saluent, la ville est paisible.
+1525|👇 Ici
+1526|Voici, mes notes sont prêtes :
+1527|Bienvenue ! Voici l'état de la ville :
+1528|En résumé :
+1529|Mairie · Selin, conseillère 👩‍💼
+1530|Merci, Selin
+1531|📍 Montrer
+1532|Quartier de vie
+1533|Zone industrielle
+1534|Recettes de l'industrie +10 %
+1535|Pôle commercial
+1536|Recettes du commerce +10 %
+1537|Quartier du campus
+1538|Satisfaction +1,5
+1562|Musée de la ville
+1563|Vos anciennes villes
+1564|Votre ville actuelle : {0} habitants{1}
+1565|👥 Record d'habitants<b>{0}</b>
+1566|🗳️ Le plus de victoires<b>{0}</b>
+1567|⏳ Le plus long mandat<b>{0} {0#an|ans}</b>
+1568|<br>⏎{0} · {1} {1#an|ans} · mandat {2} · {3} {3#victoire|victoires} · {4} hab. · {5} succès{6}{7}⏎{8}
+1569|Le musée est encore vide. Quand votre temps dans une ville s'achève (élection, faillite ou nouveau poste), elle entre ici pour toujours ; à vous de battre ses records.
+1570|record battu !</b>
+1571|Ville d'usines
+1572|Les cheminées fument, on respire mal. Nettoyez la ville et faites-la grandir.
+1573|Air 75 %+ et 450+ habitants
+1574|Dans les dettes
+1575|L'ancienne équipe est partie en vidant la caisse. Redressez la mairie sans faire faillite.
+1576|Économiser ₺60 000
+1577|Après le séisme
+1578|La terre a tremblé, la moitié des bâtiments est tombée. Aidez les habitants à se relever.
+1579|700+ habitants et 65 %+ de satisfaction
+1580|Capitale verte
+1581|Vous visez le prix de la ville la plus verte du pays.
+1582|6 parcs, air 90 %+ et 600+ habitants
+1583|Élection anticipée
+1584|Le conseil a avancé l'élection. Vous avez 2 ans pour convaincre et gagner.
+1585|Gagner l'élection dans 24 mois
+1586|{0} Scénario terminé : {1} ✅
+1587|Scénario terminé : {0}
+1588|Scénario terminé !
+1589|Objectif atteint avec <b>{0}</b> mois d'avance. Récompense : <b>+₺5 000</b>. Vous pouvez continuer librement dans votre ville.
+1590|Continuer
+1591|Temps écoulé
+1592|Objectif : {0}. Pas cette fois, mais vous pouvez continuer dans votre ville ou recommencer le scénario.
+1593|🔁 Rejouer le scénario
+1594|🏛️ Continuer en partie libre
+1595|Nouveau poste
+1596|Comment voulez-vous commencer ?
+1597|🌾 Partie libre
+1598|D'un petit village à la métropole : la carrière classique.
+1599|🔥 Mandat difficile
+1600|Austérité, zone de crise, habitants exigeants… et de plus grandes récompenses.
+1601|{0} <b>Objectif :</b> {1} · {2} mois
+1602|Réglages du jeu
+1603|💾 Exporter la partie : copiez ce code et gardez-le en lieu sûr (utile si vous changez de téléphone)
+1604|📋 Copier le code
+1605|📥 Importer une partie : collez ici le code copié
+1606|Collez votre code…
+1607|Charger la partie
+1608|❓ Comment jouer ?
+1609|⏭️ Passer l'année
+1610|Va au début de l'année suivante.
+1611|💬 Envoyer un avis ou une idée
+1612|Un bug, une envie, un compliment : tout arrive directement au développeur.
+1613|📲 Conseiller le jeu à des amis
+1614|Partagez-le sur WhatsApp, Instagram ou l'application de votre choix.
+1615|↺ Commencer une nouvelle partie
+1616|Les personnes, institutions, partis, informations et messages de ce jeu sont entièrement fictifs et sans lien avec des personnes ou organisations réelles. Le jeu ne collecte aucune donnée personnelle ; quand vous donnez votre avis, seuls votre message et l'état du jeu (version, rang, type d'appareil) sont transmis au développeur. · Version {0} · Yılmaz Creative
+1617|🔊 Effets sonores : oui
+1618|🔇 Effets sonores : non
+1619|📳 Vibration : oui
+1620|📴 Vibration : non
+1621|Vous prévient quand du travail s'accumule ou que votre récompense du jour est prête.
+1622|🔔 Rappels : oui
+1623|🔕 Rappels : non
+1624|🌗 Thème : automatique (clair le jour, sombre le soir)
+1625|☀️ Thème : toujours clair
+1626|🌙 Thème : toujours sombre
+1627|🖼️ Graphismes : {0}
+1628|Si le téléphone chauffe ou saccade, choisissez un niveau plus bas.
+1629|Automatique ({0})
+1630|📋 Code copié.
+1631|Copie impossible ; appuyez longuement sur le code pour le copier.
+1632|📥 Partie chargée. Bon retour à la mairie !
+1633|Ce code n'est pas une partie valide.
+1634|Bienvenue à la mairie
+1635|Votre nom
+1636|Ex. : Alex Martin
+1637|Nom de la ville
+1638|Ex. : Valverte
+1639|Bâtissez votre ville et rendez ses habitants heureux. Dans 5 ans, on <b>vote</b>.
+1640|🗳️ <b>Tous les 5 ans, soirée électorale</b> : avec <b>50 % de satisfaction ou plus</b>, vous restez en poste.
+1641|🛣️ Tous les bâtiments doivent être <b>au bord d'une route</b>. 🌦️ Les saisons jouent sur les recettes, les dépenses et l'énergie.
+1642|📢 Envoyez la <b>bonne équipe</b> pour chaque plainte (👮 🧹 🔧 🤝). 🚨 Pour une crise, 🚒 l'équipe d'urgence ou une entreprise.
+1643|🎯 Réussissez les <b>missions</b> au-dessus de la carte, gagnez 🏆 succès et titres. 📰 Une grande nouvelle donne le ton de chaque année.
+1644|☎️ Le <b>Bureau des plaintes</b> envoie la bonne équipe à votre place.
+1645|🎖️ Nommez une direction pour des bonus et lancez des 📐 projets pour des progrès permanents.
+1646|🤫 Les pots-de-vin rapportent vite, mais risquent de finir en <b>scandale</b>.
+1647|🌾→🏘️→🏙️→🌆 Avec la population et le budget, la ville monte en rang et la carte grandit.
+1648|📜 À chaque mandat, vous faites 3 <b>promesses</b> : tenues, elles rapportent des voix ; rompues, elles en coûtent.
+1649|🌫️ Les usines polluent autour d'elles ; éloignez les maisons et mettez des parcs. Le bouton <b>Pollution</b> le montre.
+1650|💼 Réglez à part les impôts du logement, du commerce et de l'industrie. 🎙️ Une conférence de presse par an.
+1651|⏳ Attention : certaines décisions reviennent <b>des années plus tard</b>.
+1652|Prendre ses fonctions
+1653|Les personnes, institutions et partis du jeu sont fictifs.
+1654|🏛️ Une nouvelle ère à la mairie de {0} ! {1} prend ses fonctions. Première élection dans 5 ans. #NouvelleÈre
+1656|Sauvegardé ✓
+1657|⚠️ Sauvegarde impossible ! La mémoire est peut-être pleine. Vous pouvez exporter la partie dans les réglages.
+1658|sauvegarde invalide
+1659|🛟 La sauvegarde était abîmée ; la dernière copie a été chargée.
+1661|⚠️ Sauvegarde illisible, une nouvelle partie commence. (L'ancienne n'est pas supprimée, elle est gardée à part.)
+1662|Austérité
+1663|Caisse de départ ₺3 500, aide au démarrage divisée par deux.
+1664|Zone de crise
+1665|Crises 40 % plus fréquentes.
+1666|Habitants exigeants
+1667|De grandes attentes dès le départ : satisfaction −6.
+1668|Mandat difficile · élections gagnées : {0}
+1669|Comment commencer ce nouveau poste ?
+1670|Choisissez des défis si vous voulez. Chacun donne <b>+25 % de bonus de victoire</b>, et gagner avec au moins un débloque le succès <b>🔥 Maire à toute épreuve</b>.
+1671|🔥 Commencer avec {0} {0#défi|défis}
+1672|🏛️ Départ normal
+1673|Vraiment ?
+1674|Votre ville et tous vos progrès seront effacés. C'est définitif.
+1675|Oui, commencer un nouveau poste
+1676|Départ vers un nouveau poste
+1677|Mandat difficile :
+1678|Scénario lancé :
+1679|Scénario
+1680|<b>Objectif :</b> {0}<br><b>Durée :</b> {1} mois
+1681|Prendre ses fonctions
+1683|⏭ Saut en {0} · Budget {1}{2} · {3} problèmes non résolus
+1685|{0} {1} : effectif renforcé.
+1686|{0} {1} : poste pourvu !
+1687|📌 Nomination à la mairie de {0} : {1}. #Mairie
+1688|{0} : fin de poste.
+1689|{0} : « {1} » lancé
+1690|{0} {1} : « {2} » lancé ({3} mois).
+1691|🏗️ À {0}, l'étape {2} du projet {1} commence : {3}. #{4}
+1692|Projet terminé : {0}
+1693|{0} {1} : terminé !
+1694|🎊 À {0}, le projet {1} est terminé ! {2} a coupé le ruban. #{3}
+1695|{0} {1} : c'est superbe ! Nos impôts servent enfin à quelque chose 👏
+1699|Tutoriel passé. Bonne chance !
+1701|Votre mandat était terminé
+1702|Votre dernière partie s'était terminée. Vous pouvez prendre un nouveau poste.
+1703|💾 Votre ville est chargée. Reprenez où vous en étiez !
+Dil / Language⇒Langue / Language
+bir saatte⇒en une heure
+hemen⇒tout de suite
+Mutluluk {0}{1}⇒Satisfaction {0}{1}
+🎖️ Yeni unvan: {0} {1}⇒🎖️ Nouveau titre : {0} {1}
+🎲 Riskli: %{0} ihtimalle +{1}, aksi halde {2}⇒🎲 Risqué : {0} % de chances de +{1}, sinon {2}
+Skandal · {0}⇒Scandale · {0}
+(Sen)⇒(Vous)
+servis yok⇒pas de service
+Cihaz: {0}⇒Appareil : {0}
+Oyun Bitti · {0}⇒Partie terminée · {0}
+Haritan <b>{0}×{1}</b>. {2}⇒Votre carte : <b>{0}×{1}</b>. {2}
+Seviye {0}⇒Niveau {0}
+· Kirlilik: {0}⇒· Pollution : {0}
+Yeni {0} {1}! {2} #{3}⇒Nouveau : {0}, {1} ! {2} #{3}
+hizmete girdi⇒en service
+Seviye {0}{1}{2}⇒Niveau {0}{1}{2}
+Ata · {0}⇒Nommer · {0}
+Ek etki: {0}⇒Effet en plus : {0}
+Maliyet: {0}⇒Coût : {0}
+Oy: {0}y{1}⇒Vote : {0}a{1}
+zirve</i>⇒max</i>
+{0} · Harita {1}×{2}⇒{0} · Carte {1}×{2}
+kaybettim⇒perdue
+{0} dakika⇒{0} min
+{0} saat⇒{0} h
+{0} gün⇒{0} j
+{0}. gün⇒Jour {0}
+{0} Hikâye: {1}⇒{0} Histoire : {1}
+serbest oyun⇒partie libre
+{0} Senaryo: {1} {2}⇒{0} Scénario : {1} {2}
+Atama: {0}⇒Poste pourvu : {0}
+B⇒k
+ve⇒et
+Başkan {0}⇒{0}
+@{0}haber⇒@{0}infos
+@{0}bld⇒@{0}mairie
+{0} · {1}. dönem · {2}⇒{0} · Mandat {1} · {2}

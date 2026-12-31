@@ -1,0 +1,497 @@
+1|Mayor
+2|Mayor: City Management
+4|Mayor: City Game
+5|Music on/off
+6|▶ Take Office
+7|: City Management
+8|Pause (Space)
+9|Pause
+10|Slow
+15|Change game speed
+16|Jump to the start of next year
+17|Skip year
+18|Skip Year
+19|Autosave
+20|Send us your feedback and ideas
+21|Send feedback
+22|How to play
+23|Settings
+24|New game
+25|New Game
+26|Budget
+27|0 / mo
+28|Population
+29|Capacity 0
+30|Power (MW)
+31|January 2026
+32|Winter
+33|Election in 5 years
+34|Public Happiness
+35|City Tier
+36|Village
+37|🏗️ Build
+38|👷 Crews
+39|🎖️ Directors
+40|📐 Projects
+41|🚨 Crisis Desk
+42|🗺️ City Map
+43|Pick a building and tap an empty lot. Buildings must be
+44|next to a road
+45|.
+46|✕ Cancel
+47|Show the air pollution map
+48|Pollution
+49|Add new land to the map
+50|Buy land
+51|Land
+52|Zoom out
+53|Zoom in
+54|City map
+55|🏗️ Getting your city ready…
+56|Build
+57|🚫 No road access
+58|❗ Complaint
+59|🔴 Crisis area
+60|Grey: not enough power
+61|😊 What Affects Happiness
+62|💼 Taxes & Monthly Budget
+63|🏠 Housing
+64|🏬 Trade
+65|🏭 Industry
+66|Housing tax affects happiness and migration, trade tax affects happiness a little, and industry tax affects investor interest. 10% is neutral.
+67|📊 Polls & Promises
+68|Hold one press conference a year
+69|🎙️ Press Conference
+70|🌦️ Season & Records
+71|📖 Town Hall Journal
+72|last 20 events
+73|🏆 Achievements & Title
+74|Your past cities and records
+75|🏛️ City Museum
+76|Share a summary card of your city
+77|📤 Mayor's Report Card
+78|📈 City History
+79|👥 Population
+80|😊 Happiness
+81|💰 Budget
+82|🌫️ Air Quality
+83|📢 Citizen Complaints
+84|📱 City Feed · Live
+85|● LIVE
+86|Pulse
+87|Map
+88|Manage
+89|Events
+90|Feed
+91|Report
+92|↩ Undo
+93|January
+94|February
+95|March
+96|April
+97|May
+98|June
+99|July
+100|August
+101|September
+102|October
+103|November
+104|December
+105|Heating raises power use by <b>30%</b> and snow clearing raises upkeep by <b>15%</b>, plus a heating cost per person. Parks draw fewer visitors.
+106|Spring
+107|More people move in (population growth <b>+30%</b>). Everyone is cheerful: happiness <b>+2</b>.
+108|Summer
+109|Air conditioners are running: power use <b>+12%</b>. Everyone wants parks: their effect is <b>×1.5</b>, and cities short on green space swelter (<b>-3</b>). Tourism brings <b>+5%</b> tax.
+110|Autumn
+111|Tax collection season: tax income <b>+8%</b>. Traffic gets busier as schools open.
+112|Town
+113|City
+114|Metropolis
+115|Road
+116|Connects buildings
+117|Transport ↑
+118|House
+119|+45 people
+120|Tax
+122|Public Market
+123|+₺120/mo
+124|14 jobs
+125|No pollution
+126|Park / Green Space
+127|Happiness ↑↑
+128|Cleans the air
+129|×1.5 in summer
+130|Factory / Workplace
+131|+₺260/mo
+132|35 jobs
+133|Pollutes the area
+135|Power Plant
+137|8 jobs
+138|Pollutes a little
+139|Apartments
+140|+110 people
+142|School
+143|Happiness ↑
+144|Migration ↑
+145|20 jobs
+146|Shopping Mall
+147|+₺200/mo
+148|45 jobs
+150|Wind Farm
+152|Clean energy
+153|Residence Tower
+154|+240 people
+156|Hospital
+157|70 jobs
+158|Tech Park
+159|+₺650/mo
+160|90 jobs
+161|No pollution
+162|Metro Station
+163|Transport ↑↑
+164|Stadium
+165|Happiness ↑↑↑
+166|+₺250/mo
+167|Geothermal Plant
+169|Town Hall
+170|Your advisor is here
+171|Central Rail Station
+172|Mega project landmark
+173|City Hospital Campus
+174|Port & Logistics Centre
+175|Finance Centre
+176|+₺1,600/mo
+177|150 jobs
+179|Municipal Police
+180|Cleaning Crew
+181|Public Works Crew
+182|Social Services
+183|Emergency Crew
+184|Public Works Director
+185|Roads are <b>50%</b> cheaper, other buildings <b>15%</b> cheaper. Public works crews are 30% faster.
+186|Press Officer
+187|Softens the public impact of bad news by <b>40%</b>. Calms social media.
+188|Municipal Police Chief
+189|Municipal police crews are <b>40%</b> faster, complaint rewards <b>+25%</b>.
+190|Complaints Desk Chief
+191|<b>Sends the right free crew by themselves</b> when a complaint comes in. If all crews are busy, it joins the queue.
+192|Finance Director
+193|Tax income <b>+12%</b>.
+194|Disaster & Emergency Coordinator
+195|Crisis response costs <b>35%</b> less, emergency crews are <b>40%</b> faster.
+196|Energy Efficiency Director
+197|The city's power use drops by <b>15%</b>.
+198|153 Help Centre
+199|Time limit for solving complaints is <b>35%</b> longer.
+200|Town Square Renewal
+201|Permanent happiness <b>+4</b>.
+202|Public Transport Line
+203|Permanent transport score <b>+4</b>.
+204|Zero Waste & Recycling
+205|Pollution from industry and power plants drops by <b>35%</b>.
+206|Smart Traffic System
+207|Transport <b>+5</b>, business income <b>+8%</b>.
+208|International Expo Centre
+209|All business income <b>+15%</b>, tax <b>+5%</b>.
+210|City Forest
+211|Permanent happiness <b>+6</b>, pollution effect drops by <b>15%</b>.
+212|Unlicensed street stalls are blocking the pavement
+213|There is an illegal building in the neighbourhood
+214|A venue is playing loud music in the middle of the night
+215|Cars parked on the pavement are blocking the way
+216|A business is operating without a licence
+217|A shop is overcharging and has no price tags
+218|Illegal signs cover the front of the buildings
+219|The rubbish hasn't been collected for days
+220|The streets are filthy after market day
+221|Rubble has been dumped on an empty lot
+222|The bins are overflowing and the smell is unbearable
+223|The storm drains are clogged with leaves
+224|A deep pothole on the main street is damaging cars
+225|The street lights have been out for weeks
+226|The sewer overflowed and the street is a lake
+227|The paving stones outside the school are broken
+228|The traffic light at the junction is broken
+229|An elderly resident living alone needs help
+230|Stray animals are hungry and neglected
+231|A homeless resident is out in the cold
+232|There is no ramp for people with disabilities
+233|A family in need is asking for food aid
+234|#WhereAreThePolice
+235|#RubbishProblem
+236|#FixOurStreets
+237|Heavy Snowfall
+238|The main roads are closed and ambulances can't reach the neighbourhoods. Salting and snow clearing crews are needed.
+239|Black Ice Pile-Up
+240|Black ice sent 14 cars crashing into each other on the ring road. People are hurt.
+241|#BlackIceWarning
+242|Water Main Burst
+243|The city's main water line burst. Three neighbourhoods have no water and the roads are flooded.
+244|#NoWater
+245|Gas Line Leak
+246|A gas pipe was pierced during digging. The area is being evacuated!
+247|#GasLeak
+248|Flood
+249|The creek overflowed after heavy rain. Underpasses and basements are under water.
+250|Heatwave
+251|Thermometers read 43°C. Elderly people are at risk and cooling centres are needed.
+252|#Heatwave
+253|Forest Fire Nears the City
+254|A fire fanned by the wind is moving towards the northern neighbourhoods!
+255|#Wildfire
+256|Major Crash at the Junction
+257|A bus and a lorry collided and traffic in the centre is at a standstill.
+258|#Gridlock
+259|Substation Fire
+260|A fire at the main substation has left half the city in the dark.
+261|#Blackout
+262|Moderate Earthquake
+263|A magnitude 5.4 earthquake caused panic. Damage checks and tent areas are needed.
+264|Tower Permit on Green Space
+265|A well-known developer wants to build a 14-storey tower on land set aside for a park. They leave a sealed envelope on the desk: "a contribution to your campaign."
+266|Take the envelope, grant the permit
+267|Refuse and show them the door
+268|Report it to the prosecutor
+269|Ignore the Environmental Report
+270|A holding company offers the town hall a generous donation if the bad environmental report on its new factory is "forgotten".
+271|Accept the donation, allow the factory
+272|Allow it only on legal terms
+273|Absolutely not
+274|Amnesty for Illegal Floors
+275|A group of developers wants an amnesty for the illegal floors they added, in exchange for a "fee". Engineers say the buildings won't withstand an earthquake.
+276|Grant the amnesty, collect the fees
+277|Demolish the illegal floors
+278|Allow it if they reinforce the buildings
+279|The Shady Asphalt Tender
+280|A company owner offers a serious donation to "your charity" in return for the city's asphalt contract. Their bid is 40% above market price.
+281|Award the contract, take the donation
+282|Hold an open tender
+283|Luxury Hotel on the Shore
+284|A foreign investor wants to build a luxury hotel with a private beach on the public shore, and is ready to donate to the town hall "for the paperwork".
+285|Grant the permit, take the donation
+286|The shore belongs to the people, refuse
+287|Allow it if the beach stays public
+288|A Favour for the Family
+289|An influential party figure wants a relative appointed to a senior post at the town hall. In return they promise to arrange "extra funding" from the ministry.
+290|Make the appointment
+291|Jobs go to those who earn them
+292|The Fare Increase Row
+293|Rising fuel prices mean public transport fares need to go up. People are upset.
+294|No increase, the town hall will pay
+295|Exempt students and pensioners
+296|Raise the fares
+297|City Festival
+298|The culture department suggests a big music and food festival for the summer.
+299|Hold a grand festival
+300|A modest event with sponsors
+301|No festival this year
+302|Municipal Workers on Strike
+303|Municipal workers walked out after pay talks stalled. Rubbish is starting to pile up.
+304|Meet all their demands
+305|Meet in the middle
+306|Bring in a contractor
+307|Development Agency Grant
+308|The regional development agency set aside a grant for your city. You decide how to use it.
+309|Put it straight into the budget
+310|Social aid package
+311|Build a new park
+312|A Wave of Newcomers
+313|An economic crisis in the neighbouring region means hundreds of families want to settle in your city.
+314|Open the doors
+315|Welcome them gradually
+316|Turn them down
+317|Animal Shelter Campaign
+318|Animal lovers collected signatures for a modern shelter and feeding stations.
+319|Build the shelter
+320|Work together with volunteers
+321|There's no budget
+322|A Home for the New Teacher
+323|Elif, the school's new teacher, is looking for a place to stay. The old staff house has a leaky roof but solid walls. The children have already written "Welcome" on the door.
+324|Restore the house beautifully
+325|Fix it together with the neighbours
+326|Not in this year's budget
+327|Our Grandparents' Fountain
+328|The hundred-year-old fountain in the square has run dry. Rıza the stonemason says "Its water will sing again." A company suggests a rented kiosk in its place.
+329|Restore the fountain faithfully
+330|Just get the water flowing
+331|Put up a kiosk, collect rent
+332|A Shared Tractor
+333|Farmers want a tractor they can take turns using. "We'll pay for fuel, the town hall buys the tractor," they say.
+334|The town hall buys the tractor
+335|The co-op pays half
+336|Rent out the town hall's tractor
+337|The Beekeepers' Request
+338|Beekeepers want lavender and thyme planted along the roads instead of weedkiller. "It smells lovely and we'll have plenty of honey," they say.
+339|Line the roads with flowers
+340|Try it on one street
+341|Leave it as it is for now
+342|Library on Wheels
+343|Nermin, a retired librarian, wants to fill an old minibus with books and take it from neighbourhood to neighbourhood.
+344|Restore the minibus, fill the shelves
+345|Start a book donation drive
+346|Sell the minibus for the budget
+347|A Wedding in the Square
+348|Ayşe and Murat want to marry in the square where they met. The musicians are ready, and all eyes are on the town hall.
+349|Decorate the square, the wedding's on us
+350|Let them use the square for free
+351|Rent out the square
+352|A TV Crew Is in Town
+353|A TV crew wants to film on your streets. A few roads will close for two weeks, but everyone dreams of being an extra.
+354|Allow it at full price
+355|A lower fee, extras from our town
+356|Keep the streets quiet
+357|Sledding Hill
+358|It snowed, and the children ran to the slope with washing-up tubs. Families want a safe sledding run and a hot drinks corner.
+359|Build a run and a hot drinks corner
+360|Just close the slope to traffic
+361|Salt the roads first
+362|Harvest Festival
+363|This year's apples are bending the branches. Growers want a harvest festival in the square, with jam and grape molasses to taste.
+364|The town hall hosts the festival
+365|Set up stalls, charge a small rent
+366|Not this year
+367|Health at Your Door
+368|Nurse Zeynep wants to visit elderly people at home to check their blood pressure. All she needs is a vehicle and a few supplies.
+369|Provide a vehicle and supplies
+370|Start with one day a week
+371|Postpone it for now
+372|The Storks on the Pole
+373|This spring the storks built their nest on an electricity pole. The neighbours have even named them: Hacı and Leyla.
+374|Put up a nesting pole next to it
+375|Make the pole safe
+376|Let the power company handle it
+377|A Sapling for Every Baby
+378|Families suggest planting a sapling for every baby born. An empty lot could become a little grove.
+379|Create the grove, plant the saplings
+380|Give the saplings to the families
+381|Rent the lot out as a car park
+382|A Roof for the Market
+383|When it rains, stallholders cover their stalls with plastic sheets. A nice roof would protect both them and their customers.
+384|Build a wooden roof
+385|Split the cost with the traders
+386|Raise the stall rent
+387|The Bike Path
+388|Students want to cycle to school. The path would take a row of parking spaces on the main street, and shopkeepers are a little worried.
+389|Build it along the main street
+390|Route it through the back streets
+391|Keep the parking spaces
+392|The Old Open-Air Cinema
+393|The screen of the closed open-air cinema is still standing. Kemal, its projectionist, has kept the projector gleaming at home for years.
+394|Reopen the cinema
+395|Show films on a few summer nights
+396|Rent out the site
+397|Handmade Workshop
+398|A group of women formed a co-op to sell the things they knit and sew. Now they're looking for a workshop.
+399|Give them a workshop and a shop
+400|Give them a free market stall
+401|Offer a place at a fair rent
+402|Our Team Is in the Final
+403|The amateur team has reached the final for the first time in years. It's an away game and all the fans want to go.
+404|The town hall provides the buses
+405|Put a giant screen in the square
+406|Send the team a good luck message
+407|Street Musicians
+408|Young musicians want to play in the bazaar. Most shopkeepers are delighted, but the neighbours upstairs go to bed early.
+409|Build a small stage
+410|Allow it until eight in the evening
+411|Keep the bazaar quiet
+412|An Ideas Workshop for the Young
+413|University students want to turn the old warehouse into a shared workspace. "Give us tables and internet, we'll do the rest," they say.
+414|Renovate the warehouse completely
+415|Provide tables and internet
+416|Rent the warehouse to a company
+417|The Night Bus
+418|Nurses, bakers and waiters struggle to get home after night shifts. They're asking for a night line.
+419|Run it every night
+420|Weekends only
+421|Daytime lines are enough for now
+422|Solar Panels on the Roofs
+423|Engineers suggest putting solar panels on school roofs. Costly in the first year, plenty of sunshine after that.
+424|Fit them on every school
+425|Try it at one school
+426|Rent the roofs for adverts
+427|A Letter from a Sister City
+428|A faraway seaside city wants to be your sister city. They've enclosed pictures drawn by their children.
+429|Host each other's children
+430|Make a trade agreement
+431|Write a kind letter
+432|Colour for the Grey Walls
+433|Artists want to paint the city's story on the grey walls of the main avenues. An advertising company wants the same walls.
+434|The walls go to the artists
+435|Half art, half adverts
+436|Give them all to adverts
+437|The Youth Games
+438|The games for young athletes from all over the country need a host. Your city is at the top of the list.
+439|Let's host them
+440|Take only the swimming races
+441|Let another city do it this year
+442|Elif's Classroom
+443|The pupils of Elif, whose house you restored, won the quiz championship. They wanted you to be the first to see the cup.
+444|Buy new books for the class
+445|Celebrate the cup together
+446|Everyone's Talking About the Fountain
+447|The fountain you restored made the cover of a travel magazine. Visitors drink its water and take photos, and the bazaar has come alive.
+448|Give Rıza a plaque of thanks
+449|The Golden Honey Award
+450|The honey from your flowered roads came first in the country. The beekeepers left the first jar at your office.
+451|Hold a honey festival
+452|Plant new flowers with the income
+453|From the Workshop to the World
+454|The handmade workshop you gave a home got an order from abroad. The co-op donated part of its first earnings to the city.
+455|Add the donation to the budget
+456|Use it for a childcare corner
+457|Success from the Warehouse
+458|The app made by the young people in your renovated warehouse is a hit. They've decided to start their company in this city.
+459|Welcome them
+460|The Sun Paid the Bill
+461|The panels on the school roofs covered the electricity bill this year, and even left a profit.
+462|Add the profit to the budget
+463|Build labs for the schools
+464|The Legacy of the Games
+465|After the Youth Games, the sports halls are packed. Visitors are still talking about the city.
+466|Add the tourism income to the budget
+467|Open the halls to children for free
+468|The Tower Caused a Flood
+469|The tower you allowed on park land years ago narrowed the creek bed. After heavy rain the basements are under water, and residents blame the town hall.
+470|Pay compensation, restore the creek bed
+471|Blame the developer
+472|Building with Illegal Floors Collapsed!
+473|A building whose illegal floors were legalised by the amnesty collapsed in a mild tremor. It's national news and all eyes are on you.
+474|Inspect every building in the amnesty
+475|Deny responsibility
+476|Disaster-Resilient City Award
+477|Your decision years ago to demolish the illegal floors has paid off: the ministry gave the city its "Disaster-Resilient City" award and a grant.
+478|Accept the award
+479|Festival Tourism Is Booming
+480|Your grand festival made the national press, and tourist numbers broke records this year.
+481|Put the tourism income into the budget
+482|Turn the festival into a tradition
+483|Animal-Friendly City
+484|Thanks to the shelter you built, your city was named "Animal-Friendly City" and the number of volunteers doubled.
+485|Hold a thank-you event for volunteers
+486|The Asphalt Fell Apart in One Winter
+487|The asphalt from the shady tender is full of holes after a single winter. The roads need to be redone.
+488|Rebuild the roads
+489|Patch it and make do
+490|Your Honesty Is in the Headlines
+491|The person whose bribe you refused years ago was detained in a corruption investigation. It came out that you had turned the offer down.
+492|Make a press statement
+493|Reach {0} parks/green spaces
+494|Raise the population to {0}
+495|Save up {0}
+496|Solve 25 complaints this term
+497|Raise happiness above 70%
+498|Keep air quality above 85%
+499|Never accept a bribe
+500|Don't let any crisis escalate
+501|Bring the city to {0} tier
+502|Reach {0} schools
+503|Workers
+504|Cares about jobs, unemployment and housing tax
+505|Traders
+506|Cares about trade tax, markets/malls and power cuts
+507|Pensioners
+508|Cares about hospitals, parks, unsolved complaints and peace
+509|Greens
+510|Cares about air quality, parks, clean energy and factories
+511|⚠️ {0} {1} are losing patience with you ({2}%)
